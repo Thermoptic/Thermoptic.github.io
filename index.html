@@ -66,17 +66,20 @@ h2{font-size:30px}
 .title{display:flex;align-items:center;gap:18px}
 .ico{flex:none;width:64px;height:64px;object-fit:contain}
 .px{image-rendering:pixelated}
+.ico.big{transform:scale(1.25)}
 .rows{
   display:grid;
   grid-template-columns:minmax(0,300px) minmax(0,1fr);
   column-gap:40px;
   row-gap:10px;
+  align-items:start;
   max-width:1000px;
 }
 .item{display:flex;align-items:center;gap:12px}
 .item svg{flex:none}
 .meta{color:var(--muted)}
 .desc{font-size:13px;color:var(--muted)}
+.desc b{font-weight:500;color:var(--ink)}
 footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-left:4px}
 footer .note{margin-left:0}
 
@@ -88,6 +91,8 @@ footer .note{margin-left:0}
   .title{gap:14px}
   .ico{width:48px;height:48px}
   .rows{grid-template-columns:minmax(0,1fr)}
+  .meta{order:1}
+  .desc{order:2}
   .program::before{top:23px}
 }
 </style>
@@ -105,14 +110,17 @@ footer .note{margin-left:0}
 
     <section class="program" aria-labelledby="tlf">
       <div class="title">
-        <img class="ico" src="icon-thelastfolder.png" alt="The Last Folder icon" width="64" height="64">
+        <img class="ico big" src="icon-thelastfolder.png" alt="The Last Folder icon" width="64" height="64">
         <h2 id="tlf">TheLastFolder/</h2>
       </div>
       <div class="rows">
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/TheLastFolder">repo.github</a></div>
-        <div class="meta">v0.4.0 · 2026-11-23</div>
-        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/TheLastFolder/releases/latest">TheLastFolder.exe</a></div>
-        <div class="desc"># A small Windows background utility that keeps your last folder one step away.</div>
+        <div class="meta">The Last Folder · v0.4.0 · 2026-11-23</div>
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/TheLastFolder/releases">TheLastFolder.exe</a></div>
+        <div class="desc"><b># The Open and Save As dialog finally knows where you were headed. Use Explorer, Total Commander or Double Commander, switch back to the dialog, and it jumps to the folder you just left.</b><br>
+          # No hotkey, no overlay, no window. It only acts if you actually used a file manager since the dialog appeared.<br>
+          # One portable exe of about 180 KB, no installer. Event-driven, so idle means idle. No config files, no telemetry, no network access.<br>
+          # Tray menu: Run at Startup and a custom .ico tray icon. Native C++ and plain Win32.</div>
       </div>
     </section>
 
@@ -124,9 +132,12 @@ footer .note{margin-left:0}
       </div>
       <div class="rows">
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/HotlineDirectory">repo.github</a></div>
-        <div class="meta">v0.4.1 · 2026-11-28</div>
-        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="#">HotlineDirectory.exe</a></div>
-        <div class="desc"># Ctrl+middle-click in Explorer or Total Commander, pick a saved folder, jump. Portable, settings live in an INI next to the exe.</div>
+        <div class="meta">Hotline Directory · v0.4.1 · 2026-11-28</div>
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/HotlineDirectory/releases">HotlineDirectory.exe</a></div>
+        <div class="desc"><b># Total Commander's Ctrl+D directory hotlist, available everywhere. Ctrl+middle-click in Explorer (incl. Windows 11 tabs), Total Commander or an Open/Save dialog, pick a folder, and that window jumps there.</b><br>
+          # Multi-level submenus, number keys 1-9, a Recent list, a checkmark on the current folder, and Shift+click to copy the path instead.<br>
+          # Settings with drag-and-drop tree editor, import from Total Commander's wincmd.ini, per-app on/off and an exclusion list, light/dark and per-monitor DPI.<br>
+          # A single exe of about 260 KB. Fully portable: everything lives in an INI next to it. No registry, no telemetry, no network access.</div>
       </div>
     </section>
 
@@ -138,9 +149,12 @@ footer .note{margin-left:0}
       </div>
       <div class="rows">
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/Hide-Icons-Plus">repo.github</a></div>
-        <div class="meta">v1.9.0 · 2026-11-26</div>
-        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/Hide-Icons-Plus/releases/latest">HideIconsPlus.exe</a></div>
-        <div class="desc"># A lightweight Windows tray app to show or hide desktop icons. Global hotkey, auto-start, custom tray icon. Enhanced fork of Hide Icons.</div>
+        <div class="meta">Hide Icons Plus · v1.9.0 · 2026-11-26</div>
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/Hide-Icons-Plus/releases">HideIconsPlus.exe</a></div>
+        <div class="desc"><b># A lightweight tray app to show or hide your desktop icons with one click or a global hotkey. Runs as a standard user, no admin needed. Enhanced fork of emp0ry's Hide Icons.</b><br>
+          # New in Plus: Hide on Exec hides the icons again when you launch something from the desktop. Countdown Timer hides them after a set number of seconds.<br>
+          # Hide Windows works like Win+D: icons appear and all windows minimize, then everything is restored on the next click.<br>
+          # Also: run at startup, custom tray icon, remembered settings, auto-update from this repository. Windows 10 22H2 and Windows 11.</div>
       </div>
     </section>
   </main>

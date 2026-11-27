@@ -23,7 +23,7 @@ TheLastFolder, HotlineDirectory, Hide-Icons-Plus. (tr3wave är borttaget från s
 - HotlineDirectory har inga releaser: version/datum (v0.4.1 · 2026-11-28) är platshållare och .exe-länken är `#`.
 - HotlineDirectory är ett privat repo: repo.github-länken ger 404 för besökare. Beskrivningen är den gamla HotlineJump-texten.
 - Filnamnen `TheLastFolder.exe`, `HotlineDirectory.exe` och `HideIconsPlus.exe` är gissade och ska matcha de riktiga filerna i varje release.
-- TheLastFolder och Hide-Icons-Plus länkar till `.../releases/latest`. Versionsraderna (v0.4.0 · 2026-11-23 och v1.9.0 · 2026-11-26) är hämtade från deras riktiga releaser.
+- TheLastFolder och Hide-Icons-Plus länkar till `.../releases` (alla tre exe-länkar går till respektive releases-sida). Versionsraderna (v0.4.0 · 2026-11-23 och v1.9.0 · 2026-11-26) är hämtade från deras riktiga releaser.
 
 ## Regler
 - Håll det en enda `index.html` utan build-steg.
