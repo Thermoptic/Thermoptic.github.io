@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thermoptic/</title>
+<meta name="description" content="Small tools for people who live in folders. Windows programs by Thermoptic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Cpath d='M1 3a2 2 0 0 1 2-2h10l3 4h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z' fill='%231f3f57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f3f57;
+  --ink-hover:#0b2132;
+  --muted:#4d6677;
+  --line:#98a5ad;
+  --bg:#e8ebea;
+  --pad:56px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  font-weight:300;
+  font-size:16px;
+  line-height:1.9;
+}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+a:hover{color:var(--ink-hover)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.page{
+  max-width:1280px;
+  margin:0 auto;
+  padding:56px 64px 64px;
+  display:flex;
+  flex-direction:column;
+  gap:40px;
+}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+h1,h2{margin:0;font-weight:300;line-height:1.2}
+h1{font-size:28px}
+h2{font-size:30px}
+.note{font-size:13px;color:var(--muted);margin-left:12px}
+.tree{
+  margin-left:22px;
+  border-left:2px solid var(--line);
+  padding-left:var(--pad);
+  display:flex;
+  flex-direction:column;
+  gap:48px;
+}
+.program{position:relative;display:flex;flex-direction:column;gap:14px}
+.program::before{
+  content:"";
+  position:absolute;
+  left:calc(-1 * var(--pad) - 1px);
+  top:27px;
+  width:calc(var(--pad) - 20px);
+  height:2px;
+  background:var(--line);
+}
+.title{display:flex;align-items:center;gap:18px}
+.title svg{flex:none}
+.rows{
+  display:grid;
+  grid-template-columns:minmax(0,300px) minmax(0,1fr);
+  column-gap:40px;
+  row-gap:10px;
+  max-width:1000px;
+}
+.item{display:flex;align-items:center;gap:12px}
+.item svg{flex:none}
+.meta{color:var(--muted)}
+.desc{font-size:13px;color:var(--muted)}
+footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-left:4px}
+footer .note{margin-left:0}
+
+@media (max-width:760px){
+  :root{--pad:32px}
+  .page{padding:36px 20px 44px}
+  .tree{margin-left:10px}
+  h2{font-size:24px}
+  .title{gap:14px}
+  .title svg{width:44px;height:44px}
+  .rows{grid-template-columns:minmax(0,1fr)}
+  .program::before{top:21px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <svg aria-hidden="true" viewBox="0 0 36 28" width="44" height="34"><path d="M1 3a2 2 0 0 1 2-2h10l3 4h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#1f3f57"/><path d="M1 9h34" stroke="#e8ebea" stroke-width="1.5"/></svg>
+    <h1>thermoptic/</h1>
+    <span class="note"># small tools for people who live in folders</span>
+  </header>
+
+  <main class="tree">
+
+    <section class="program" aria-labelledby="tlf">
+      <div class="title">
+        <svg role="img" aria-label="The Last Folder icon" viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges"><rect x="1" y="3" width="6" height="2" fill="#7c4dff"/><rect x="1" y="4" width="14" height="10" fill="#7c4dff"/><rect x="3" y="6" width="10" height="6" fill="#1b1036"/><rect x="4" y="7" width="3" height="1" fill="#c6f27c"/><rect x="4" y="9" width="5" height="1" fill="#c6f27c"/><rect x="5" y="14" width="6" height="1" fill="#4a2aa8"/></svg>
+        <h2 id="tlf">TheLastFolder/</h2>
+      </div>
+      <div class="rows">
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/TheLastFolder">repo.github</a></div>
+        <div class="meta">v1.2.0 · 2026-11-28</div>
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/TheLastFolder/releases/latest">TheLastFolder.exe</a></div>
+        <div class="desc"># A small Windows background utility that keeps your last folder one step away.</div>
+      </div>
+    </section>
+
+    <section class="program" aria-labelledby="hj">
+      <div class="title">
+        <svg role="img" aria-label="Hotline Jump icon" viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges"><rect x="1" y="2" width="14" height="10" fill="#ff6fb5"/><rect x="2" y="3" width="12" height="8" fill="#5fe3e8"/><rect x="4" y="6" width="5" height="2" fill="#1d1d3a"/><rect x="9" y="5" width="1" height="4" fill="#1d1d3a"/><rect x="10" y="6" width="1" height="2" fill="#1d1d3a"/><rect x="6" y="12" width="4" height="2" fill="#c94b8c"/><rect x="4" y="14" width="8" height="1" fill="#c94b8c"/></svg>
+        <h2 id="hj">HotlineJump/</h2>
+      </div>
+      <div class="rows">
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="#">repo.github</a></div>
+        <div class="meta">v0.4.1 · 2026-11-28</div>
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="#">HotlineJump.exe</a></div>
+        <div class="desc"># Ctrl+middle-click in Explorer or Total Commander, pick a saved folder, jump. Portable, settings live in an INI next to the exe.</div>
+      </div>
+    </section>
+
+    <section class="program" aria-labelledby="m3">
+      <div class="title">
+        <svg role="img" aria-label="MP3 Tree icon" viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges"><rect x="1" y="3" width="6" height="2" fill="#f2a93b"/><rect x="1" y="4" width="14" height="10" fill="#f2a93b"/><rect x="9" y="6" width="1" height="5" fill="#2a1a05"/><rect x="10" y="6" width="2" height="1" fill="#2a1a05"/><rect x="12" y="7" width="1" height="1" fill="#2a1a05"/><rect x="7" y="10" width="3" height="2" fill="#2a1a05"/></svg>
+        <h2 id="m3">Mp3Tree/</h2>
+      </div>
+      <div class="rows">
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="#">repo.github</a></div>
+        <div class="meta">v0.1.0 · 2026-11-28</div>
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="#">Mp3Tree.exe</a></div>
+        <div class="desc"># Folder-first MP3 player: tree, folder contents, tracks. Explorer feel, nicer look. Coming soon.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg>
+    <a href="https://github.com/Thermoptic">main.github</a>
+    <span class="note"># All repositories</span>
+  </footer>
+</div>
+</body>
+</html>
