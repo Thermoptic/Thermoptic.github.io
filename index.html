@@ -58,13 +58,14 @@ h2{font-size:30px}
   content:"";
   position:absolute;
   left:calc(-1 * var(--pad) - 1px);
-  top:27px;
+  top:31px;
   width:calc(var(--pad) - 20px);
   height:2px;
   background:var(--line);
 }
 .title{display:flex;align-items:center;gap:18px}
-.title svg{flex:none}
+.ico{flex:none;width:64px;height:64px;object-fit:contain}
+.px{image-rendering:pixelated}
 .rows{
   display:grid;
   grid-template-columns:minmax(0,300px) minmax(0,1fr);
@@ -85,9 +86,9 @@ footer .note{margin-left:0}
   .tree{margin-left:10px}
   h2{font-size:24px}
   .title{gap:14px}
-  .title svg{width:44px;height:44px}
+  .ico{width:48px;height:48px}
   .rows{grid-template-columns:minmax(0,1fr)}
-  .program::before{top:21px}
+  .program::before{top:23px}
 }
 </style>
 </head>
@@ -104,20 +105,21 @@ footer .note{margin-left:0}
 
     <section class="program" aria-labelledby="tlf">
       <div class="title">
-        <svg role="img" aria-label="The Last Folder icon" viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges"><rect x="1" y="3" width="6" height="2" fill="#7c4dff"/><rect x="1" y="4" width="14" height="10" fill="#7c4dff"/><rect x="3" y="6" width="10" height="6" fill="#1b1036"/><rect x="4" y="7" width="3" height="1" fill="#c6f27c"/><rect x="4" y="9" width="5" height="1" fill="#c6f27c"/><rect x="5" y="14" width="6" height="1" fill="#4a2aa8"/></svg>
+        <img class="ico" src="icon-thelastfolder.png" alt="The Last Folder icon" width="64" height="64">
         <h2 id="tlf">TheLastFolder/</h2>
       </div>
       <div class="rows">
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/TheLastFolder">repo.github</a></div>
-        <div class="meta">v1.2.0 · 2026-11-28</div>
+        <div class="meta">v0.4.0 · 2026-11-23</div>
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/TheLastFolder/releases/latest">TheLastFolder.exe</a></div>
         <div class="desc"># A small Windows background utility that keeps your last folder one step away.</div>
       </div>
     </section>
 
+
     <section class="program" aria-labelledby="hj">
       <div class="title">
-        <svg role="img" aria-label="Hotline Jump icon" viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges"><rect x="1" y="2" width="14" height="10" fill="#ff6fb5"/><rect x="2" y="3" width="12" height="8" fill="#5fe3e8"/><rect x="4" y="6" width="5" height="2" fill="#1d1d3a"/><rect x="9" y="5" width="1" height="4" fill="#1d1d3a"/><rect x="10" y="6" width="1" height="2" fill="#1d1d3a"/><rect x="6" y="12" width="4" height="2" fill="#c94b8c"/><rect x="4" y="14" width="8" height="1" fill="#c94b8c"/></svg>
+        <svg class="ico" role="img" aria-label="Hotline Jump icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="14" height="10" fill="#ff6fb5"/><rect x="2" y="3" width="12" height="8" fill="#5fe3e8"/><rect x="4" y="6" width="5" height="2" fill="#1d1d3a"/><rect x="9" y="5" width="1" height="4" fill="#1d1d3a"/><rect x="10" y="6" width="1" height="2" fill="#1d1d3a"/><rect x="6" y="12" width="4" height="2" fill="#c94b8c"/><rect x="4" y="14" width="8" height="1" fill="#c94b8c"/></svg>
         <h2 id="hj">HotlineJump/</h2>
       </div>
       <div class="rows">
@@ -128,16 +130,31 @@ footer .note{margin-left:0}
       </div>
     </section>
 
-    <section class="program" aria-labelledby="m3">
+
+    <section class="program" aria-labelledby="tr3">
       <div class="title">
-        <svg role="img" aria-label="MP3 Tree icon" viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges"><rect x="1" y="3" width="6" height="2" fill="#f2a93b"/><rect x="1" y="4" width="14" height="10" fill="#f2a93b"/><rect x="9" y="6" width="1" height="5" fill="#2a1a05"/><rect x="10" y="6" width="2" height="1" fill="#2a1a05"/><rect x="12" y="7" width="1" height="1" fill="#2a1a05"/><rect x="7" y="10" width="3" height="2" fill="#2a1a05"/></svg>
-        <h2 id="m3">Mp3Tree/</h2>
+        <img class="ico" src="icon-tr3wave.svg" alt="tr3wave icon" width="64" height="64">
+        <h2 id="tr3">tr3wave/</h2>
       </div>
       <div class="rows">
-        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="#">repo.github</a></div>
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/tr3wave">repo.github</a></div>
         <div class="meta">v0.1.0 · 2026-11-28</div>
-        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="#">Mp3Tree.exe</a></div>
-        <div class="desc"># Folder-first MP3 player: tree, folder contents, tracks. Explorer feel, nicer look. Coming soon.</div>
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="#">tr3wave.exe</a></div>
+        <div class="desc"># A desktop music player in the spirit of Winamp 2: main window, 10-band equalizer and playlist, with skins. Written in Rust.</div>
+      </div>
+    </section>
+
+
+    <section class="program" aria-labelledby="hip">
+      <div class="title">
+        <img class="ico px" src="icon-hide-icons-plus.png" alt="Hide Icons Plus icon" width="64" height="64">
+        <h2 id="hip">Hide-Icons-Plus/</h2>
+      </div>
+      <div class="rows">
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/Hide-Icons-Plus">repo.github</a></div>
+        <div class="meta">v1.9.0 · 2026-11-26</div>
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/Hide-Icons-Plus/releases/latest">HideIconsPlus.exe</a></div>
+        <div class="desc"># A lightweight Windows tray app to show or hide desktop icons. Global hotkey, auto-start, custom tray icon. Enhanced fork of Hide Icons.</div>
       </div>
     </section>
   </main>
