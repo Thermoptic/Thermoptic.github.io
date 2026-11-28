@@ -72,6 +72,10 @@ h2{font-size:30px}
   height:2px;
   background:var(--line);
 }
+h2{flex:none}
+.slogan{min-width:0;font-size:13px;line-height:1.4;color:var(--muted)}
+.slogan.typing::after{content:"";display:inline-block;width:7px;height:1em;margin-left:2px;vertical-align:text-bottom;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .title{display:flex;align-items:center;gap:18px}
 .ico{flex:none;width:64px;height:64px;object-fit:contain}
 .px{image-rendering:pixelated}
@@ -99,6 +103,8 @@ footer .note{margin-left:0}
   h2{font-size:24px}
   .title{gap:14px}
   .ico{width:48px;height:48px}
+  .title{flex-wrap:wrap;row-gap:4px}
+  .slogan{flex-basis:100%}
   .rows{grid-template-columns:minmax(0,1fr)}
   .meta{order:1}
   .desc{order:2}
@@ -117,10 +123,11 @@ footer .note{margin-left:0}
 
   <main class="tree">
 
-    <section class="program" aria-labelledby="tlf">
+    <section class="program" aria-labelledby="tlf" data-slogan="# Open and Save As dialogs jump to the folder you just left.">
       <div class="title">
         <img class="ico big" src="icon-thelastfolder.png" alt="The Last Folder icon" width="64" height="64">
         <h2 id="tlf">TheLastFolder/</h2>
+        <span class="slogan"></span>
       </div>
       <div class="rows">
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/TheLastFolder">repo.github</a></div>
@@ -134,10 +141,11 @@ footer .note{margin-left:0}
     </section>
 
 
-    <section class="program" aria-labelledby="hd">
+    <section class="program" aria-labelledby="hd" data-slogan="# Your folder shortcuts, one middle-click away.">
       <div class="title">
         <img class="ico px" src="icon-hotlinedirectory.png" alt="Hotline Directory icon" width="64" height="64">
         <h2 id="hd">HotlineDirectory/</h2>
+        <span class="slogan"></span>
       </div>
       <div class="rows">
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/HotlineDirectory">repo.github</a></div>
@@ -151,10 +159,11 @@ footer .note{margin-left:0}
     </section>
 
 
-    <section class="program" aria-labelledby="hip">
+    <section class="program" aria-labelledby="hip" data-slogan="# Hide your desktop icons with one click.">
       <div class="title">
         <img class="ico px" src="icon-hide-icons-plus.png" alt="Hide Icons Plus icon" width="64" height="64">
         <h2 id="hip">Hide-Icons-Plus/</h2>
+        <span class="slogan"></span>
       </div>
       <div class="rows">
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/Hide-Icons-Plus">repo.github</a></div>
@@ -174,5 +183,27 @@ footer .note{margin-left:0}
     <span class="note"># All repositories</span>
   </footer>
 </div>
+<script>
+(function(){
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.program[data-slogan]').forEach(function(sec){
+    var out=sec.querySelector('.slogan'),text=sec.dataset.slogan,started=false;
+    function start(){
+      if(started)return;started=true;
+      if(reduced){out.textContent=text;return}
+      var i=0;out.classList.add('typing');
+      (function tick(){
+        out.textContent=text.slice(0,i);
+        if(i++<text.length)setTimeout(tick,35+Math.random()*55);
+        else out.classList.remove('typing');
+      })();
+    }
+    sec.querySelectorAll('.ico,h2,.item,.meta,.desc').forEach(function(el){
+      el.addEventListener('pointerenter',start);
+    });
+    sec.addEventListener('focusin',start);
+  });
+})();
+</script>
 </body>
 </html>

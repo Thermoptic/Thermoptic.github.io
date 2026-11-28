@@ -13,6 +13,7 @@ Live: https://thermoptic.github.io – publiceras av GitHub Pages från `main` i
 - Ska fungera på mobil (brytpunkt 760 px).
 - Varje program är en `<section class="program">` med: ikon (64x64, mobil 48x48), rubrik "Namn/", rad 1 `repo.github` (länk) + version och datum, rad 2 nedladdningslänk med pilikon + beskrivning som börjar med "# ".
 - Footern länkar till https://github.com/Thermoptic.
+- Hover-effekt: när man håller musen över ett programs ikon/rubrik/text skrivs en kort slogan fram som med ett tangentbord (`data-slogan` på `<section>`, `.slogan` efter `<h2>`, litet inbäddat `<script>`). Den stannar kvar tills sidan laddas om.
 
 ## Program just nu
 TheLastFolder, HotlineDirectory, Hide-Icons-Plus. (tr3wave är borttaget från sidan.)
