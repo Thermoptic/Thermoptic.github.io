@@ -186,6 +186,13 @@ footer .note{margin-left:0}
 <script>
 (function(){
   var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pause(ch){
+    var r=Math.random(),d=16+r*r*40;
+    if(ch===' ')d+=15+Math.random()*30;
+    else if('.,'.indexOf(ch)>-1)d+=120+Math.random()*100;
+    if(Math.random()<0.03)d+=150+Math.random()*150;
+    return d;
+  }
   document.querySelectorAll('.program[data-slogan]').forEach(function(sec){
     var out=sec.querySelector('.slogan'),text=sec.dataset.slogan,started=false;
     function start(){
@@ -194,8 +201,9 @@ footer .note{margin-left:0}
       var i=0;out.classList.add('typing');
       (function tick(){
         out.textContent=text.slice(0,i);
-        if(i++<text.length)setTimeout(tick,18+Math.random()*28);
-        else out.classList.remove('typing');
+        if(i>=text.length){out.classList.remove('typing');return}
+        var ch=text.charAt(i++);
+        setTimeout(tick,pause(ch));
       })();
     }
     sec.querySelectorAll('.ico,h2,.item,.meta,.desc').forEach(function(el){
