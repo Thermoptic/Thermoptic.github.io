@@ -124,7 +124,7 @@ footer .note{margin-left:0}
 
   <main class="tree">
 
-    <section class="program" aria-labelledby="tlf" data-slogan="# Open and Save As dialogs jump to the folder you just left.">
+    <section class="program" aria-labelledby="tlf" data-repo="Thermoptic/TheLastFolder" data-slogan="# Open and Save As dialogs jump to the folder you just left.">
       <div class="title">
         <img class="ico big" src="icon-thelastfolder.png" alt="The Last Folder icon" width="64" height="64">
         <h2 id="tlf">TheLastFolder/</h2>
@@ -132,7 +132,7 @@ footer .note{margin-left:0}
       </div>
       <div class="rows">
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/TheLastFolder">repo.github</a></div>
-        <div class="meta">The Last Folder · v0.4.0 · 2026-11-23</div>
+        <div class="meta">The Last Folder · <span class="ver">v0.4.0</span> · <span class="date">2026-11-23</span></div>
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/TheLastFolder/releases">TheLastFolder.exe</a></div>
         <div class="desc"><b># The Open and Save As dialog finally knows where you were headed. Use Explorer, Total Commander or Double Commander, switch back to the dialog, and it jumps to the folder you just left.</b><br>
           # No hotkey, no overlay, no window. It only acts if you actually used a file manager since the dialog appeared.<br>
@@ -142,7 +142,7 @@ footer .note{margin-left:0}
     </section>
 
 
-    <section class="program" aria-labelledby="hd" data-slogan="# Your folder shortcuts, one middle-click away.">
+    <section class="program" aria-labelledby="hd" data-repo="Thermoptic/HotlineDirectory" data-slogan="# Your folder shortcuts, one middle-click away.">
       <div class="title">
         <img class="ico px" src="icon-hotlinedirectory.png" alt="Hotline Directory icon" width="64" height="64">
         <h2 id="hd">HotlineDirectory/</h2>
@@ -150,7 +150,7 @@ footer .note{margin-left:0}
       </div>
       <div class="rows">
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/HotlineDirectory">repo.github</a></div>
-        <div class="meta">Hotline Directory · v0.4.1 · 2026-11-28</div>
+        <div class="meta">Hotline Directory · <span class="ver">v0.4.1</span> · <span class="date">2026-11-28</span></div>
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/HotlineDirectory/releases">HotlineDirectory.exe</a></div>
         <div class="desc"><b># Total Commander's Ctrl+D directory hotlist, available everywhere. Ctrl+middle-click in Explorer (incl. Windows 11 tabs), Total Commander or an Open/Save dialog, pick a folder, and that window jumps there.</b><br>
           # Multi-level submenus, number keys 1-9, a Recent list, a checkmark on the current folder, and Shift+click to copy the path instead.<br>
@@ -160,7 +160,7 @@ footer .note{margin-left:0}
     </section>
 
 
-    <section class="program" aria-labelledby="hip" data-slogan="# Hide your desktop icons with one click.">
+    <section class="program" aria-labelledby="hip" data-repo="Thermoptic/Hide-Icons-Plus" data-slogan="# Hide your desktop icons with one click.">
       <div class="title">
         <img class="ico px" src="icon-hide-icons-plus.png" alt="Hide Icons Plus icon" width="64" height="64">
         <h2 id="hip">Hide-Icons-Plus/</h2>
@@ -168,7 +168,7 @@ footer .note{margin-left:0}
       </div>
       <div class="rows">
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/Hide-Icons-Plus">repo.github</a></div>
-        <div class="meta">Hide Icons Plus · v1.9.0 · 2026-11-26</div>
+        <div class="meta">Hide Icons Plus · <span class="ver">v1.9.1</span> · <span class="date">2026-11-28</span></div>
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/Hide-Icons-Plus/releases">HideIconsPlus.exe</a></div>
         <div class="desc"><b># A lightweight tray app to show or hide your desktop icons with one click or a global hotkey. Runs as a standard user, no admin needed. Enhanced fork of emp0ry's Hide Icons.</b><br>
           # New in Plus: Hide on Exec hides the icons again when you launch something from the desktop. Countdown Timer hides them after a set number of seconds.<br>
@@ -216,6 +216,32 @@ footer .note{margin-left:0}
     });
     sec.addEventListener('focusin',function(){over++;start();cursor()});
     sec.addEventListener('focusout',function(){over=Math.max(0,over-1);cursor()});
+  });
+})();
+(function(){
+  var TTL=36e5;
+  function get(repo){
+    var key='rel:'+repo,hit=null;
+    try{hit=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+    if(hit&&Date.now()-hit.t<TTL)return Promise.resolve(hit.d);
+    return fetch('https://api.github.com/repos/'+repo+'/releases?per_page=5',{headers:{Accept:'application/vnd.github+json'}})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(list){
+        var rel=list.filter(function(x){return !x.draft})[0];
+        if(!rel)throw 0;
+        var d={v:rel.tag_name,date:(rel.published_at||rel.created_at||'').slice(0,10)};
+        try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:d}))}catch(e){}
+        return d;
+      });
+  }
+  document.querySelectorAll('.program[data-repo]').forEach(function(sec){
+    var ver=sec.querySelector('.meta .ver'),date=sec.querySelector('.meta .date');
+    if(!ver||!date)return;
+    get(sec.dataset.repo).then(function(d){
+      if(!d.v||!/^\d{4}-\d{2}-\d{2}$/.test(d.date))return;
+      ver.textContent=/^\d/.test(d.v)?'v'+d.v:d.v;
+      date.textContent=d.date;
+    }).catch(function(){});
   });
 })();
 </script>

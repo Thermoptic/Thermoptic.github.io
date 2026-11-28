@@ -15,6 +15,8 @@ Live: https://thermoptic.github.io – publiceras av GitHub Pages från `main` i
 - Footern länkar till https://github.com/Thermoptic.
 - Hover-effekt: när man håller musen över ett programs ikon/rubrik/text skrivs en kort slogan fram som med ett tangentbord (`data-slogan` på `<section>`, `.slogan` efter `<h2>`, litet inbäddat `<script>`). Den stannar kvar tills sidan laddas om.
 
+- Versionsrad: `data-repo` på varje `<section>`; ett inbäddat skript hämtar senaste releasen från GitHubs API (`/releases`, inkl. prereleases, cache 1 h i localStorage) och skriver över `.ver` och `.date`. Den statiska texten i HTML är reserv (privata repon som HotlineDirectory ger 404 och behåller den).
+
 ## Program just nu
 TheLastFolder, HotlineDirectory, Hide-Icons-Plus. (tr3wave är borttaget från sidan.)
 - Ikonerna är kopior av bilden högst upp i varje programs README. HotlineDirectory-ikonen kommer från `Icons/bubblegum_ikoner/bubblegum_64x64_4x.png` i dess repo.
