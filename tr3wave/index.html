@@ -97,6 +97,68 @@ button{font-family:inherit}
 .minibtn:hover{color:#d63a1f}
 .minibtn.strong{color:#7f1d12;font-weight:700}
 
+/* ---------- copy to device section ---------- */
+main{overflow-x:clip}
+#copy .cpgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;text-align:left}
+#copy .cpart{position:relative;height:480px;min-width:0}
+#copy .cpghost{position:absolute;left:-90px;top:6px;width:400px;height:380px;background:#f2f2f2;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 14px 30px -14px rgba(0,0,0,.28);overflow:hidden;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
+#copy .cpbar{height:34px;display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 14px;color:#868686}
+#copy .cpbody{margin:0 8px 8px;background:#fdfdfd;border:1px solid #e5e5e5;border-radius:8px;padding:12px 0 0;height:calc(100% - 42px)}
+#copy .cphead{padding:0 12px 8px;color:#868686;border-bottom:1px solid #e5e5e5}
+#copy .cprow{padding:7px 12px;color:#2a2a2a}
+#copy .cprow.cpplay{color:#e8532a}
+#copy .cpdlgpos{position:absolute;right:0;top:56px;width:min(440px,100%)}
+#copy .cpfly{opacity:0;transform:translateX(-110px);transition:transform 1s cubic-bezier(.16,.84,.24,1) var(--d,0s),opacity .6s ease var(--d,0s)}
+#copy .cppop{opacity:0;transform:translateY(16px);transition:transform .7s cubic-bezier(.16,.84,.24,1) var(--d,0s),opacity .6s ease var(--d,0s)}
+#copy.is-in .cpfly,#copy.is-in .cppop{opacity:1;transform:none}
+#copy .cpeyebrow{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e8532a;margin:0 0 14px}
+#copy .cph{font-size:clamp(26px,3.4vw,38px);line-height:1.12;font-weight:700;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+#copy .cplead{color:#4a443f;font-size:17px;line-height:1.6;margin:0 0 22px;max-width:46ch}
+#copy .cpsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px}
+#copy .cpsteps li{display:flex;align-items:center;gap:12px;color:#868686;transition:color .3s}
+#copy .cpsteps li i{font-style:normal;width:24px;height:24px;border-radius:50%;border:1px solid #e5e5e5;display:grid;place-items:center;font-size:11px;transition:all .3s}
+#copy .cpsteps li.is-on{color:#1b1917}
+#copy .cpsteps li.is-on i{background:#e8532a;border-color:#e8532a;color:#fff}
+#copy .cpsteps li.is-past i{background:#fde6df;border-color:#fde6df;color:#e8532a}
+#copy .cpdlg{width:100%;background:#f2f2f2;border:1px solid #d9d9d9;border-radius:12px;padding:22px 24px 20px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;line-height:1.5;color:#2a2a2a;text-align:left;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 18px 36px -16px rgba(0,0,0,.28),0 4px 10px -4px rgba(0,0,0,.1)}
+#copy .cpd-title{font-weight:600}
+#copy .cpd-sub{color:#868686;margin:6px 0 18px}
+#copy .cpd-label{font-size:10.5px;letter-spacing:.06em;color:#868686;margin:0 0 6px}
+#copy .cpd-row{display:flex;gap:8px;margin-bottom:18px}
+#copy .cpd-input{flex:1;min-width:0;height:34px;background:#fdfdfd;border:1px solid #e8532a;border-radius:8px;display:flex;align-items:center;padding:0 10px;white-space:pre;overflow:hidden}
+#copy .cpd-caret{width:1px;height:16px;background:#e8532a;margin-left:1px;animation:cpblink 1s steps(1) infinite}
+@keyframes cpblink{50%{opacity:0}}
+#copy .cpd-btn{height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;background:#e9e9e9;border-radius:8px;white-space:nowrap}
+#copy .cpd-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9e9e9;border-radius:8px;padding:3px;margin-bottom:10px}
+#copy .cpseg{font:inherit;border:0;background:transparent;color:#868686;height:28px;border-radius:6px;cursor:default;transition:background .25s,color .25s,box-shadow .25s}
+#copy .cpseg.is-on{background:#fdfdfd;color:#2a2a2a;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+#copy .cpd-prev{background:#fdfdfd;border:1px solid #e5e5e5;border-radius:8px;padding:9px 12px;display:grid;gap:5px;font-size:11px;margin-bottom:12px}
+#copy .cppv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr);gap:8px;align-items:center}
+#copy .cppv .a{color:#868686;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#copy .cppv b{color:#e8532a;font-weight:400}
+#copy .cppv .z{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+#copy .cppv .z.is-flash{color:#e8532a}
+#copy .cpd-foot{color:#868686;margin:0 0 14px}
+#copy .cpd-actions{display:flex;justify-content:flex-end;gap:8px}
+#copy .cpd-copy{position:relative;overflow:hidden;height:34px;min-width:150px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border-radius:8px;background:#dcdcdc;color:#9a9a9a;transition:background .3s,color .3s,transform .12s;white-space:nowrap;--p:0}
+#copy .cpd-copy::before{content:"";position:absolute;inset:0;background:#e8532a;transform-origin:left;transform:scaleX(var(--p));transition:transform .16s linear}
+#copy .cpd-copy span{position:relative}
+#copy .cpd-copy.is-ready{background:#e8532a;color:#fff}
+#copy .cpd-copy.is-ready::before{background:rgba(0,0,0,.18)}
+#copy .cpd-copy.is-pressed{transform:scale(.96)}
+#copy .cpd-copy.is-done{background:#2d2d2d;color:#fff}
+#copy .cpd-copy.is-done::before{opacity:0}
+@media (max-width:760px){
+  #copy .cpgrid{grid-template-columns:minmax(0,1fr);gap:28px}
+  #copy .cpart{height:auto}
+  #copy .cpghost{display:none}
+  #copy .cpdlgpos{position:static;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  #copy .cpfly,#copy .cppop{transition:none}
+  #copy .cpd-caret{animation:none}
+}
+
 @media (max-width:760px){
   .navlinks{display:none !important}
   .bigdl{display:none !important}
@@ -121,7 +183,7 @@ button{font-family:inherit}
   <!-- NAV -->
   <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 1180px; margin: 0 auto; padding: 22px 24px 0; box-sizing: border-box">
     <a href="#top" aria-label="tr3wave, back to top" style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 24px; font-weight: 500; letter-spacing: .02em">
-      <svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true"><defs><clipPath id="logoL"><rect x="0" y="0" width="128" height="256"/></clipPath><clipPath id="logoR"><rect x="128" y="0" width="128" height="256"/></clipPath></defs><g clip-path="url(#logoL)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff5a5f" fill-rule="evenodd"/></g><g clip-path="url(#logoR)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#f50057" fill-rule="evenodd"/></g><path d="M72 128 A56 56 0 0 1 184 128 A56 56 0 0 1 72 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff9a5c" fill-rule="evenodd"/></svg>
+      <svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true"><defs><clipPath id="logoL"><rect x="0" y="0" width="128" height="256"></rect></clipPath><clipPath id="logoR"><rect x="128" y="0" width="128" height="256"></rect></clipPath></defs><g clip-path="url(#logoL)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff5a5f" fill-rule="evenodd"></path></g><g clip-path="url(#logoR)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#f50057" fill-rule="evenodd"></path></g><path d="M72 128 A56 56 0 0 1 184 128 A56 56 0 0 1 72 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff9a5c" fill-rule="evenodd"></path></svg>
       <span aria-hidden="true" style="display: inline-flex; align-items: center; width: calc(8ch + 6px); white-space: pre"><span style="display: inline-grid"><span class="gbase" style="grid-area: 1 / 1; opacity: {{baseOp}}">{{logoText}}</span><span class="gtext {{shineCls}}" style="grid-area: 1 / 1">{{logoText}}</span></span><span class="caret {{caretCls}}"></span></span>
     </a>
     <nav class="navlinks" style="display: flex; align-items: center; gap: 6px" aria-label="Main">
@@ -144,30 +206,30 @@ button{font-family:inherit}
 
           <!-- title row: logo, menu, window controls -->
           <div class="titlebar">
-            <svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><defs><clipPath id="wl"><rect x="0" y="0" width="128" height="256"/></clipPath><clipPath id="wr"><rect x="128" y="0" width="128" height="256"/></clipPath></defs><g clip-path="url(#wl)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff5a5f" fill-rule="evenodd"/></g><g clip-path="url(#wr)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#f50057" fill-rule="evenodd"/></g><path d="M72 128 A56 56 0 0 1 184 128 A56 56 0 0 1 72 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff9a5c" fill-rule="evenodd"/></svg>
+            <svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><defs><clipPath id="wl"><rect x="0" y="0" width="128" height="256"></rect></clipPath><clipPath id="wr"><rect x="128" y="0" width="128" height="256"></rect></clipPath></defs><g clip-path="url(#wl)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff5a5f" fill-rule="evenodd"></path></g><g clip-path="url(#wr)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#f50057" fill-rule="evenodd"></path></g><path d="M72 128 A56 56 0 0 1 184 128 A56 56 0 0 1 72 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff9a5c" fill-rule="evenodd"></path></svg>
             <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Playback</span><span>Tools</span><span>Help</span></div>
             <div class="wc" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1.2"/></svg>
-              <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.2"/></svg>
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1.2"></path></svg>
+              <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"></rect></svg>
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.2"></path></svg>
             </div>
           </div>
 
           <!-- toolbar -->
           <div class="toolbar">
-            <span class="tb red" style="width: 82px"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true"><path d="M1 .5l8.500 5-8.500 5z" fill="#fff"/></svg>Play</span>
-            <span class="tb {{addBtnCls}}" style="width: 142px; margin-left: 4px"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.2"/></svg>Add to playlist</span>
+            <span class="tb red" style="width: 82px"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true"><path d="M1 .5l8.500 5-8.500 5z" fill="#fff"></path></svg>Play</span>
+            <span class="tb {{addBtnCls}}" style="width: 142px; margin-left: 4px"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.2"></path></svg>Add to playlist</span>
             <span class="tb" style="width: 110px; margin-left: 4px">Clear</span>
-            <span class="tb ghost" style="width: 34px; margin-left: 22px" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M14 7H2M6 2.500L1.500 7 6 11.500" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="tb ghost" style="width: 34px" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M2 7h12M10 2.500L14.500 7 10 11.500" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="tb ghost" style="width: 34px" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 14V2M2.500 6L7 1.500 11.500 6" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="tb ghost" style="width: 34px; margin-left: 22px" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M14 7H2M6 2.500L1.500 7 6 11.500" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="tb ghost" style="width: 34px" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M2 7h12M10 2.500L14.500 7 10 11.500" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="tb ghost" style="width: 34px" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 14V2M2.500 6L7 1.500 11.500 6" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
             <span style="flex: 1"></span>
-            <span class="tb" style="width: 30px; color: #666666" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="1" y="1" width="14" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="1.300"/><circle cx="5.500" cy="6" r="1.800" fill="currentColor"/></svg></span>
-            <span class="tb" style="width: 30px; color: #666666" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 12V7M7 12V2M11 12V5" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg></span>
-            <span class="tb" style="width: 150px; justify-content: space-between; padding: 0 14px">Presets<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="#666666" stroke-width="1.300"/></svg></span>
+            <span class="tb" style="width: 30px; color: #666666" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="1" y="1" width="14" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="1.300"></rect><circle cx="5.500" cy="6" r="1.800" fill="currentColor"></circle></svg></span>
+            <span class="tb" style="width: 30px; color: #666666" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 12V7M7 12V2M11 12V5" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"></path></svg></span>
+            <span class="tb" style="width: 150px; justify-content: space-between; padding: 0 14px">Presets<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="#666666" stroke-width="1.300"></path></svg></span>
             <span style="width: 8px; display: flex; justify-content: center; align-self: center" aria-hidden="true"><i style="width: 4px; height: 4px; border-radius: 50%; background: #999999"></i></span>
-            <span class="tb" style="width: 30px; color: #3a3a3a" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M11.500 8.500A5 5 0 0 1 5.500 2.500 5 5 0 1 0 11.500 8.500z" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round"/></svg></span>
-            <span class="tb" style="width: 30px; color: #3a3a3a" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1.500 5V1.500H5M9 1.500h3.500V5M12.500 9v3.500H9M5 12.500H1.500V9" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/></svg></span>
+            <span class="tb" style="width: 30px; color: #3a3a3a" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M11.500 8.500A5 5 0 0 1 5.500 2.500 5 5 0 1 0 11.500 8.500z" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round"></path></svg></span>
+            <span class="tb" style="width: 30px; color: #3a3a3a" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1.500 5V1.500H5M9 1.500h3.500V5M12.500 9v3.500H9M5 12.500H1.500V9" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"></path></svg></span>
           </div>
 
           <!-- panes -->
@@ -176,15 +238,15 @@ button{font-family:inherit}
             <!-- folders -->
             <div class="pane" style="width: 213px">
               <div class="phead" style="justify-content: space-between; padding-right: 12px"><span>Folders</span>
-                <span class="plus {{plusCls}}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.400"/></svg></span>
+                <span class="plus {{plusCls}}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.400"></path></svg></span>
               </div>
               <div class="hint" style="top: 48px; opacity: {{treeHintOp}}">Add a folder with +</div>
               <div style="padding-top: 3px">
                 <sc-for list="{{ treeRows }}" as="r" hint-placeholder-count="4">
                   <div class="sadd" style="max-height: {{r.h}}px; opacity: {{r.op}}">
                     <div class="sitem {{r.cls}}">
-                      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="color: #868686; flex: none"><path d="M3 1.500l3.500 3.500L3 8.500" fill="none" stroke="currentColor" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                      <span class="fo"><svg width="15" height="13" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="currentColor"/></svg></span>
+                      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="color: #868686; flex: none"><path d="M3 1.500l3.500 3.500L3 8.500" fill="none" stroke="currentColor" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                      <span class="fo"><svg width="15" height="13" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="currentColor"></path></svg></span>
                       <span>{{r.name}}</span>
                     </div>
                   </div>
@@ -200,7 +262,7 @@ button{font-family:inherit}
               <div>
                 <sc-for list="{{ fileRows }}" as="r" hint-placeholder-count="12">
                   <div class="row frow {{r.cls}}" style="opacity: {{r.op}}; transform: translateY({{r.ty}}px); transition-delay: {{r.delay}}ms">
-                    <span class="ic"><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M5.500 2.500v7.200A2.100 2.100 0 1 1 4.200 7.800V1.500l7-1.500v8.200A2.100 2.100 0 1 1 9.900 6.300V2.500z" fill="currentColor" transform="translate(0 1)"/></svg></span>
+                    <span class="ic"><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M5.500 2.500v7.200A2.100 2.100 0 1 1 4.200 7.800V1.500l7-1.500v8.200A2.100 2.100 0 1 1 9.900 6.300V2.500z" fill="currentColor" transform="translate(0 1)"></path></svg></span>
                     <span class="nm">{{r.name}}</span>
                   </div>
                 </sc-for>
@@ -215,7 +277,7 @@ button{font-family:inherit}
               <div>
                 <sc-for list="{{ listRows }}" as="r" hint-placeholder-count="9">
                   <div class="row prow {{r.cls}}" style="opacity: {{r.op}}; transform: translateY({{r.ty}}px); transition-delay: {{r.delay}}ms">
-                    <span class="no"><span style="display: {{r.numDisp}}">{{r.n}}</span><svg width="14" height="12" viewBox="0 0 12 10" aria-hidden="true" style="display: {{r.icoDisp}}; color: #e8532a"><path d="M0 3.500h2.500L6 .5v9L2.500 6.500H0z" fill="currentColor"/><path d="M8 2.500c1.200 1.200 1.200 3.800 0 5M9.800 1c2 2 2 6 0 8" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
+                    <span class="no"><span style="display: {{r.numDisp}}">{{r.n}}</span><svg width="14" height="12" viewBox="0 0 12 10" aria-hidden="true" style="display: {{r.icoDisp}}; color: #e8532a"><path d="M0 3.500h2.500L6 .5v9L2.500 6.500H0z" fill="currentColor"></path><path d="M8 2.500c1.200 1.200 1.200 3.800 0 5M9.800 1c2 2 2 6 0 8" fill="none" stroke="currentColor" stroke-width="1"></path></svg></span>
                     <span class="nm">{{r.name}}</span>
                     <span class="tm">{{r.time}}</span>
                     <span class="tm" style="text-align: right">{{r.mod}}</span>
@@ -227,24 +289,24 @@ button{font-family:inherit}
 
           <!-- player bar -->
           <div class="player">
-            <svg class="abs" width="30" height="27" viewBox="0 0 22 20" aria-hidden="true" style="left: 22px; top: 19px"><path d="M11 18.500S1.500 12.800 1.500 6.700C1.500 3.900 3.600 2 6 2c2 0 3.900 1.100 5 3 1.100-1.900 3-3 5-3 2.400 0 4.500 1.900 4.500 4.700 0 6.100-9.500 11.800-9.500 11.800z" fill="none" stroke="{{heartColor}}" stroke-width="1.500" stroke-linejoin="round"/></svg>
+            <svg class="abs" width="30" height="27" viewBox="0 0 22 20" aria-hidden="true" style="left: 22px; top: 19px"><path d="M11 18.500S1.500 12.800 1.500 6.700C1.500 3.900 3.600 2 6 2c2 0 3.900 1.100 5 3 1.100-1.900 3-3 5-3 2.400 0 4.500 1.900 4.500 4.700 0 6.100-9.500 11.800-9.500 11.800z" fill="none" stroke="{{heartColor}}" stroke-width="1.500" stroke-linejoin="round"></path></svg>
             <div class="abs" style="left: 74px; top: 17px; line-height: 16px; white-space: nowrap; color: {{nowColor}}">{{nowTitle}}</div>
             <div class="abs" style="left: 74px; top: 32px; line-height: 16px; white-space: nowrap; color: #868686">{{nowSub}}</div>
 
-            <svg class="abs" width="18" height="15" viewBox="0 0 13 11" aria-hidden="true" style="left: 457px; top: 20px; color: #3a3a3a"><path d="M0 2.500h2.500c2 0 3 1 4 3s2 3 4 3H12M0 8.500h2.500c1.200 0 2-.4 2.700-1.200M7 3.300c.8-.5 1.600-.8 3-.8H12M10.500 .5l2 2-2 2M10.500 6.500l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.100"/></svg>
-            <svg class="abs" width="12" height="12" viewBox="0 0 10 10" aria-hidden="true" style="left: 496px; top: 21px; color: #2a2a2a"><path d="M1 0v10M9 0L3 5l6 5z" fill="currentColor"/></svg>
+            <svg class="abs" width="18" height="15" viewBox="0 0 13 11" aria-hidden="true" style="left: 457px; top: 20px; color: #3a3a3a"><path d="M0 2.500h2.500c2 0 3 1 4 3s2 3 4 3H12M0 8.500h2.500c1.200 0 2-.4 2.700-1.200M7 3.300c.8-.5 1.600-.8 3-.8H12M10.500 .5l2 2-2 2M10.500 6.500l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.100"></path></svg>
+            <svg class="abs" width="12" height="12" viewBox="0 0 10 10" aria-hidden="true" style="left: 496px; top: 21px; color: #2a2a2a"><path d="M1 0v10M9 0L3 5l6 5z" fill="currentColor"></path></svg>
             <span class="abs pbtn {{playBtnCls}}" style="left: 522px; top: 7px">
-              <sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.500" y="1" width="3" height="10" fill="#fff"/><rect x="7.500" y="1" width="3" height="10" fill="#fff"/></svg></sc-if>
-              <sc-if value="{{ paused }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 1l8.500 5-8.500 5z" fill="#fff"/></svg></sc-if>
+              <sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.500" y="1" width="3" height="10" fill="#fff"></rect><rect x="7.500" y="1" width="3" height="10" fill="#fff"></rect></svg></sc-if>
+              <sc-if value="{{ paused }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 1l8.500 5-8.500 5z" fill="#fff"></path></svg></sc-if>
             </span>
-            <svg class="abs" width="12" height="12" viewBox="0 0 10 10" aria-hidden="true" style="left: 576px; top: 21px; color: #2a2a2a"><path d="M9 0v10M1 0l6 5-6 5z" fill="currentColor"/></svg>
-            <svg class="abs" width="18" height="15" viewBox="0 0 13 11" aria-hidden="true" style="left: 609px; top: 20px; color: #e8532a"><path d="M1.500 5.500v-1A2 2 0 0 1 3.500 2.500h8M9.500 .5l2 2-2 2M11.500 5.500v1a2 2 0 0 1-2 2h-8M3.500 10.500l-2-2 2-2" fill="none" stroke="currentColor" stroke-width="1.100"/></svg>
+            <svg class="abs" width="12" height="12" viewBox="0 0 10 10" aria-hidden="true" style="left: 576px; top: 21px; color: #2a2a2a"><path d="M9 0v10M1 0l6 5-6 5z" fill="currentColor"></path></svg>
+            <svg class="abs" width="18" height="15" viewBox="0 0 13 11" aria-hidden="true" style="left: 609px; top: 20px; color: #e8532a"><path d="M1.500 5.500v-1A2 2 0 0 1 3.500 2.500h8M9.500 .5l2 2-2 2M11.500 5.500v1a2 2 0 0 1-2 2h-8M3.500 10.500l-2-2 2-2" fill="none" stroke="currentColor" stroke-width="1.100"></path></svg>
 
             <span class="abs" style="left: 290px; width: 64px; top: 46px; line-height: 18px; text-align: right; color: #868686">{{curTime}}</span>
             <span class="seek"><i style="width: {{progress}}%"></i></span>
             <span class="abs" style="left: 739px; top: 46px; line-height: 18px; color: #868686">{{totalTime}}</span>
 
-            <svg class="abs" width="14" height="12" viewBox="0 0 12 10" aria-hidden="true" style="left: 956px; top: 28px; color: #4a4a4a"><path d="M0 3.500h2.500L6 .5v9L2.500 6.500H0z" fill="currentColor"/><path d="M8 2.500c1.200 1.200 1.200 3.800 0 5" fill="none" stroke="currentColor"/></svg>
+            <svg class="abs" width="14" height="12" viewBox="0 0 12 10" aria-hidden="true" style="left: 956px; top: 28px; color: #4a4a4a"><path d="M0 3.500h2.500L6 .5v9L2.500 6.500H0z" fill="currentColor"></path><path d="M8 2.500c1.200 1.200 1.200 3.800 0 5" fill="none" stroke="currentColor"></path></svg>
             <span class="abs" style="left: 980px; top: 32px; width: 90px; height: 4px; border-radius: 2px; background: #e4e4e4"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 79%; background: #1a1a1a; border-radius: 2px"></span><span style="position: absolute; left: 79%; top: -3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #1a1a1a"></span></span>
           </div>
 
@@ -256,10 +318,10 @@ button{font-family:inherit}
             <div style="height: 44px; display: flex; align-items: center; padding: 0 20px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #e6e6e6; flex: none">Add folder</div>
             <div style="height: 44px; display: flex; align-items: center; padding: 0 20px; flex: none"><span style="flex: 1; height: 28px; border-radius: 8px; background: #f0f0f0; display: flex; align-items: center; padding: 0 10px; font-size: 12px; color: #666666">D:\Music</span></div>
             <div class="dlist" style="flex: 1">
-              <div class="drow"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#868686"/></svg>DnB</div>
-              <div class="drow {{dialogPickCls}}"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#f47c60"/></svg>Summer Mix</div>
-              <div class="drow"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#868686"/></svg>UK hardcore</div>
-              <div class="drow"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#868686"/></svg>Soundtracks</div>
+              <div class="drow"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#868686"></path></svg>DnB</div>
+              <div class="drow {{dialogPickCls}}"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#f47c60"></path></svg>Summer Mix</div>
+              <div class="drow"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#868686"></path></svg>UK hardcore</div>
+              <div class="drow"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#868686"></path></svg>Soundtracks</div>
             </div>
             <div style="height: 56px; flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 16px; border-top: 1px solid #e6e6e6">
               <span class="tb" style="height: 30px; width: 80px">Cancel</span>
@@ -269,7 +331,7 @@ button{font-family:inherit}
 
           <!-- cursor -->
           <span class="ripple {{rippleCls}}" style="left: {{cx}}px; top: {{cy}}px"></span>
-          <svg class="cursor" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true" style="left: {{cursorLeft}}px; top: {{cursorTop}}px; opacity: {{cursorOp}}"><path d="M2 2L2 18L6.500 14L9.500 21L12.500 19.700L9.600 12.800L15.500 12.500Z" fill="#1b1917" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></svg>
+          <svg class="cursor" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true" style="left: {{cursorLeft}}px; top: {{cursorTop}}px; opacity: {{cursorOp}}"><path d="M2 2L2 18L6.500 14L9.500 21L12.500 19.700L9.600 12.800L15.500 12.500Z" fill="#1b1917" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"></path></svg>
         </div>
       </div>
     </section>
@@ -295,6 +357,33 @@ button{font-family:inherit}
       <div style="display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 8px">
         <sc-if value="{{ touring }}" hint-placeholder-val="{{ false }}"><button class="minibtn" onClick="{{ onReplay }}">↻ Replay</button></sc-if>
         <button class="minibtn strong" onClick="{{ onNext }}">{{nextLabel}}</button>
+      </div>
+    </section>
+
+    <!-- COPY TO DEVICE -->
+    <section id="copy" aria-label="Copy playlist to device" style="width: 100%; max-width: 1060px; padding: 110px 24px 0; box-sizing: border-box">
+      <div class="cpgrid">
+        <div class="cpart">
+          <div class="cpghost cpfly" style="--d: 0s" aria-hidden="true">
+            <div class="cpbar"><span>—</span><span>▢</span><span>✕</span></div>
+            <div class="cpbody">
+              <div class="cphead">Playlist · 9 tracks · 34:12</div>
+              <div class="cprow">Return To Shore</div><div class="cprow">Galaxy Lines</div><div class="cprow">Power Of Tonight</div>
+              <div class="cprow cpplay">Fly Away</div><div class="cprow">Make Your Own Way</div><div class="cprow">Cloudy Days</div>
+            </div>
+          </div>
+          <div class="cpdlgpos cpfly" style="--d: .45s" id="cp-dlg"></div>
+        </div>
+        <div>
+          <p class="cpeyebrow cppop" style="--d: 1.3s">Copy playlist to device</p>
+          <h2 class="cph cppop" style="--d: 1.45s">Your old MP3 player called. It wants a tidy playlist.</h2>
+          <p class="cplead cppop" style="--d: 1.6s">Pick a folder on your iPod Shuffle, a USB stick or that random player from 2004. tr3wave copies the playlist over in order, with file names the player can sort.</p>
+          <ol class="cpsteps cppop" style="--d: 1.75s" id="cp-steps">
+            <li><i>1</i>Pick the device folder</li>
+            <li><i>2</i>Choose how files are named</li>
+            <li><i>3</i>Copy 9 files</li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -523,6 +612,74 @@ class Component extends DCLogic {
     this.schedule();
     this.startTyping();
     this.startSilk();
+    this.startCopy();
+  }
+
+  // "Copy playlist to device" section: windows fly in on scroll, then the dialog plays a copy
+  startCopy() {
+    const root = document.getElementById('copy');
+    const holder = document.getElementById('cp-dlg');
+    if (!root || !holder) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const TRACKS = ['Return To Shore', 'Galaxy Lines'];
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    holder.innerHTML =
+      '<div class="cpdlg"><div class="cpd-title">9 songs to copy</div><div class="cpd-sub">Pick a folder, then how the files are named.</div>' +
+      '<div class="cpd-label">SAVE TO</div><div class="cpd-row"><div class="cpd-input"><span class="cpd-path"></span><i class="cpd-caret"></i></div><div class="cpd-btn">Browse…</div></div>' +
+      '<div class="cpd-label">FILE NAMES</div><div class="cpd-seg"><button type="button" class="cpseg is-on" data-k="keep" tabindex="-1">Keep filenames</button><button type="button" class="cpseg" data-k="order" tabindex="-1">Playlist order</button></div>' +
+      '<div class="cpd-prev"><div class="cppv"><span class="a">Return To Shore.mp3</span><b>→</b><span class="z" data-i="0"></span></div><div class="cppv"><span class="a">Galaxy Lines.mp3</span><b>→</b><span class="z" data-i="1"></span></div></div>' +
+      '<div class="cpd-foot">9 files in the playlist.</div><div class="cpd-actions"><div class="cpd-copy"><span>Copy 9 files</span></div><div class="cpd-btn">Cancel</div></div></div>';
+    const q = (s) => holder.querySelector(s);
+    const path = q('.cpd-path'), copy = q('.cpd-copy'), label = copy.firstChild;
+    const zs = holder.querySelectorAll('.z'), segs = holder.querySelectorAll('.cpseg');
+    const lis = document.querySelectorAll('#cp-steps li');
+    const PATH = 'E:\\SHUFFLE';
+    const setNames = (mode) => {
+      segs.forEach((s) => s.classList.toggle('is-on', s.getAttribute('data-k') === mode));
+      zs.forEach((z) => {
+        const i = +z.getAttribute('data-i');
+        z.textContent = (mode === 'order' ? pad(i + 1) + ' ' : '') + TRACKS[i] + '.mp3';
+        z.classList.add('is-flash');
+        setTimeout(() => z.classList.remove('is-flash'), 500);
+      });
+    };
+    const step = (n) => lis.forEach((l, i) => { l.className = i < n ? 'is-past' : (i === n ? 'is-on' : ''); });
+    setNames('keep');
+    const start = () => {
+      root.classList.add('is-in');
+      if (reduce) {
+        path.textContent = PATH; setNames('order');
+        copy.className = 'cpd-copy is-done'; copy.style.setProperty('--p', 1); label.textContent = 'Copied 9 files ✓';
+        lis.forEach((l) => { l.className = 'is-past'; });
+        return;
+      }
+      let t = 1500;
+      const T = (fn, ms) => setTimeout(fn, ms);
+      T(() => step(0), t);
+      for (let i = 0; i < PATH.length; i++) T(() => { path.textContent = PATH.slice(0, i + 1); }, t + i * 85);
+      t += PATH.length * 85 + 600;
+      T(() => { step(1); setNames('order'); }, t);
+      t += 1000;
+      T(() => copy.classList.add('is-ready'), t);
+      t += 500;
+      T(() => { step(2); copy.classList.add('is-pressed'); }, t);
+      t += 160;
+      T(() => { copy.classList.remove('is-pressed'); label.textContent = 'Copying…'; }, t);
+      for (let k = 1; k <= 9; k++) T(() => copy.style.setProperty('--p', k / 9), t + 200 + k * 170);
+      t += 200 + 9 * 170 + 350;
+      T(() => {
+        copy.classList.remove('is-ready'); copy.classList.add('is-done'); label.textContent = 'Copied 9 files ✓';
+        lis.forEach((l) => { l.className = 'is-past'; });
+      }, t);
+    };
+    if (window.IntersectionObserver) {
+      const io = new IntersectionObserver((es) => {
+        if (es[0].isIntersecting) { io.disconnect(); start(); }
+      }, { threshold: 0.35 });
+      io.observe(root);
+    } else {
+      start();
+    }
   }
 
   // Oscilloscope waveform painted behind the app window (canvas id is historical)
