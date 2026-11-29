@@ -536,20 +536,20 @@ class Component extends DCLogic {
     let w = 0, h = 0, T = 2200, last = performance.now(), visible = true;
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      // one oscilloscope line with two faint echoes, pulsing on a 600 ms beat.
-      // It runs the full width, so it only shows where the window doesn't cover it.
+      // one smooth oscilloscope line with two faint echoes: harmonically related
+      // travelling waves at constant speed, with a slow breathing amplitude (no beat jolts).
       const cy = h / 2;
-      const kick = Math.exp(-((T % 600) / 600) * 4.5);
-      const env = 0.55 + 0.45 * kick;
       const alphas = [0.7, 0.25, 0.18], widths = [2.2, 1.2, 1.2];
+      const t = T * 0.001;
+      const breathe = 0.85 + 0.15 * Math.sin(t * 0.9);
       for (let l = 0; l < 3; l++) {
         ctx.beginPath();
-        const kl = Math.exp(-(((T + l * 40) % 600) / 600) * 4.5);
+        const lag = l * 0.35;
         for (let x = 0; x <= w; x += 3) {
-          const u = x / w, ph = T * 0.0021 * (1 + l * 0.12) - l * 0.5;
-          const y = cy + Math.sin(u * 22 - ph * 3) * h * 0.07 * env
-            + Math.sin(u * 9 + ph * 1.6) * h * 0.10 * (0.6 + 0.4 * Math.sin(T * 0.0008))
-            + Math.sin(u * 47 + ph * 5) * h * 0.018 * kl;
+          const u = x / w;
+          const y = cy + Math.sin(u * 6.283 * 2 - (t - lag) * 1.6) * h * 0.10 * breathe
+            + Math.sin(u * 6.283 * 4 - (t - lag) * 3.2 + 1.2) * h * 0.04 * breathe
+            + Math.sin(u * 6.283 * 8 - (t - lag) * 4.8) * h * 0.012;
           if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y);
         }
         const g = ctx.createLinearGradient(0, 0, w, 0);
