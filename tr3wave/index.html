@@ -21,8 +21,8 @@ button{font-family:inherit}
 .pill{display:inline-flex;align-items:center;gap:8px;background:#d63a1f;color:#fff;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px;min-height:44px;box-sizing:border-box}
 .pill:hover{background:#b92f17;color:#fff}
 
-/* ---------- app window (native 1100x700, drawn to match the real tr3wave UI) ---------- */
-.win{position:relative;width:1100px;height:700px;overflow:hidden;background:#f2f2f2;border-radius:10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#2a2a2a;cursor:pointer;user-select:none;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 14px 30px -14px rgba(0,0,0,.28),0 4px 10px -4px rgba(0,0,0,.12)}
+/* ---------- app window (native 1100x630, drawn to match the real tr3wave UI) ---------- */
+.win{position:relative;width:1100px;height:630px;overflow:hidden;background:#f2f2f2;border-radius:10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#2a2a2a;cursor:pointer;user-select:none;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 14px 30px -14px rgba(0,0,0,.28),0 4px 10px -4px rgba(0,0,0,.12)}
 .titlebar{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 12px}
 .menubar{display:flex;align-items:center;gap:22px;margin-left:16px;font-size:12px;color:#3a3a3a;flex:1}
 .wc{display:flex;gap:32px;color:#3a3a3a}
@@ -31,8 +31,8 @@ button{font-family:inherit}
 .tb.red{background:#e8532a;color:#fff}
 .tb.pressed{background:#c9411f;color:#fff;transform:scale(.95)}
 .tb.ghost{background:transparent;color:#c8c8c8}
-.panes{display:flex;gap:8px;padding:0 8px;box-sizing:border-box;height:538px}
-.pane{position:relative;background:#fdfdfd;border:1px solid #e5e5e5;border-radius:10px;overflow:hidden;box-sizing:border-box;height:538px;display:flex;flex-direction:column;flex:none}
+.panes{display:flex;gap:8px;padding:0 8px;box-sizing:border-box;height:468px}
+.pane{position:relative;background:#fdfdfd;border:1px solid #e5e5e5;border-radius:10px;overflow:hidden;box-sizing:border-box;height:468px;display:flex;flex-direction:column;flex:none}
 .phead{height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;flex:none;font-size:12px}
 .phead span{color:#868686}
 .chead{height:34px;margin:0 8px;padding:0 8px;display:grid;align-items:center;color:#868686;font-size:12px;border-bottom:1px solid #e6e6e6;flex:none;box-sizing:border-box}
@@ -54,7 +54,7 @@ button{font-family:inherit}
 .plus{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#666666;transition:background-color .25s,color .25s}
 .plus.hot{background:#fde6df;color:#d63a1f;box-shadow:0 0 0 3px rgba(214,58,31,.15)}
 .hint{position:absolute;left:16px;color:#868686;font-size:12px;white-space:nowrap;transition:opacity .3s}
-.player{position:absolute;left:8px;top:623px;width:1084px;height:68px;box-sizing:border-box;background:#fdfdfd;border:1px solid #e5e5e5;border-radius:10px}
+.player{position:absolute;left:8px;top:553px;width:1084px;height:68px;box-sizing:border-box;background:#fdfdfd;border:1px solid #e5e5e5;border-radius:10px}
 .player .abs{position:absolute}
 .pbtn{width:40px;height:40px;border-radius:50%;background:#e8532a;color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .2s,background-color .25s}
 .pbtn.pressed{transform:scale(.9);background:#c9411f}
@@ -830,7 +830,7 @@ class Component extends DCLogic {
     const playlistVisible = idle || s >= 3 || (s === 2 && p >= 4);
     const playing = idle || (s === 3 && p >= 2);
 
-    // ----- cursor (native window coordinates, 1100 x 700) -----
+    // ----- cursor (native window coordinates, 1100 x 630) -----
     const CUR = [
       [[800, 400], [197, 96], [197, 96], [480, 312], [480, 312], [674, 442], [674, 442]],
       [[674, 442], [112, 134], [112, 134]],
@@ -842,7 +842,7 @@ class Component extends DCLogic {
     const clicking = !idle && CLICKS[s].indexOf(p) >= 0;
 
     // ----- spotlight -----
-    const RINGS = [[8, 75, 213, 538], [229, 75, 299, 538], [4, 36, 1092, 582], [8, 623, 1084, 68]];
+    const RINGS = [[8, 75, 213, 468], [229, 75, 299, 468], [4, 36, 1092, 512], [8, 553, 1084, 68]];
     const ring = RINGS[idle ? 0 : s];
 
     // ----- folder tree -----
@@ -895,7 +895,7 @@ class Component extends DCLogic {
     }));
 
     return {
-      scale, wrapW: 1100 * scale, wrapH: 700 * scale,
+      scale, wrapW: 1100 * scale, wrapH: 630 * scale,
       tagline: this.tagline,
       logoText: this.state.logoText,
       caretCls: this.state.blinking ? 'blink' : '',
