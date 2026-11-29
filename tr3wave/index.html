@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tr3wave – a simple, folder-first music player</title>
+<meta name="description" content="tr3wave is a fast music player for Windows that plays from your folders instead of tags. No cover flow, no tag editing, no fuss.">
+<meta property="og:title" content="tr3wave – a simple, folder-first music player">
+<meta property="og:description" content="tr3wave is a fast music player for Windows that plays from your folders instead of tags. No cover flow, no tag editing, no fuss.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1b1917;text-decoration:none}
+a:hover{color:#d63a1f}
+button{font-family:inherit}
+.navlink{font-size:15px;font-weight:500;color:#1b1917;padding:8px 14px;border-radius:999px}
+.navlink:hover{background:#f1eeeb;color:#1b1917}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#d63a1f;color:#fff;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px;min-height:44px;box-sizing:border-box}
+.pill:hover{background:#b92f17;color:#fff}
+
+/* ---------- app window (native 1100x700, drawn to match the real tr3wave UI) ---------- */
+.win{position:relative;width:1100px;height:700px;overflow:hidden;background:#f2f2f2;border-radius:10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#2a2a2a;cursor:pointer;user-select:none;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 14px 30px -14px rgba(0,0,0,.28),0 4px 10px -4px rgba(0,0,0,.12)}
+.titlebar{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 12px}
+.menubar{display:flex;align-items:center;gap:22px;margin-left:16px;font-size:12px;color:#3a3a3a;flex:1}
+.wc{display:flex;gap:32px;color:#3a3a3a}
+.toolbar{height:37px;display:flex;align-items:flex-start;gap:4px;padding:2px 8px 0;box-sizing:border-box}
+.tb{height:28px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;background:#ebebeb;color:#2a2a2a;font-size:12px;box-sizing:border-box;white-space:nowrap;transition:background-color .25s,color .25s,transform .2s}
+.tb.red{background:#e8532a;color:#fff}
+.tb.pressed{background:#c9411f;color:#fff;transform:scale(.95)}
+.tb.ghost{background:transparent;color:#c8c8c8}
+.panes{display:flex;gap:8px;padding:0 8px;box-sizing:border-box;height:538px}
+.pane{position:relative;background:#fdfdfd;border:1px solid #e5e5e5;border-radius:10px;overflow:hidden;box-sizing:border-box;height:538px;display:flex;flex-direction:column;flex:none}
+.phead{height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;flex:none;font-size:12px}
+.phead span{color:#868686}
+.chead{height:34px;margin:0 8px;padding:0 8px;display:grid;align-items:center;color:#868686;font-size:12px;border-bottom:1px solid #e6e6e6;flex:none;box-sizing:border-box}
+.row{height:28px;margin:0 8px 2px;padding:0 10px;display:grid;align-items:center;column-gap:8px;border-radius:8px;border:1px solid transparent;box-sizing:border-box;font-size:12px;color:#2a2a2a;transition:opacity .4s ease,transform .4s ease,background-color .3s ease,border-color .3s ease,color .3s ease}
+.frow{grid-template-columns:22px minmax(0,1fr)}
+.prow,.phd{grid-template-columns:29px minmax(0,1fr) 80px 90px}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ic{display:flex;align-items:center;color:#e8532a}
+.row .tm{color:#868686}
+.row .no{color:#868686}
+.row.sel{background:#fde6df;border-color:#ee8567}
+.row.play .nm{color:#e8532a}
+.sadd{overflow:hidden;transition:max-height .5s ease,opacity .5s ease}
+.sitem{height:28px;margin:0 8px 2px;padding:0 10px 0 8px;display:flex;align-items:center;gap:8px;border-radius:8px;box-sizing:border-box;font-size:12px;white-space:nowrap;color:#2a2a2a;transition:background-color .3s,color .3s}
+.sitem .fo{color:#868686;display:flex}
+.sitem.on{background:#222222;color:#fff}
+.sitem.on .fo{color:#fff}
+.sitem.flash{background:#fde6df}
+.plus{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#666666;transition:background-color .25s,color .25s}
+.plus.hot{background:#fde6df;color:#d63a1f;box-shadow:0 0 0 3px rgba(214,58,31,.15)}
+.hint{position:absolute;left:16px;color:#868686;font-size:12px;white-space:nowrap;transition:opacity .3s}
+.player{position:absolute;left:8px;top:623px;width:1084px;height:68px;box-sizing:border-box;background:#fdfdfd;border:1px solid #e5e5e5;border-radius:10px}
+.player .abs{position:absolute}
+.pbtn{width:40px;height:40px;border-radius:50%;background:#e8532a;color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .2s,background-color .25s}
+.pbtn.pressed{transform:scale(.9);background:#c9411f}
+.seek{position:absolute;left:363px;top:53px;width:368px;height:4px;border-radius:2px;background:#e4e4e4}
+.seek i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#e8532a;transition:width 1s linear}
+.seek i::after{content:'';position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:#e8532a}
+.dialog{position:absolute;left:350px;top:170px;width:400px;height:300px;background:#fdfdfd;border-radius:12px;box-shadow:0 0 0 1px rgba(27,25,23,.08),0 24px 48px -8px rgba(27,25,23,.35);z-index:10;display:flex;flex-direction:column;overflow:hidden;transition:opacity .35s ease,transform .35s ease}
+.dlist .drow{height:36px;display:flex;align-items:center;gap:10px;padding:0 20px;font-size:12px;transition:background-color .25s}
+.dlist .drow.pick{background:#fde6df}
+.ring{position:absolute;z-index:5;border-radius:10px;pointer-events:none;box-shadow:0 0 0 2px #e8512b,0 0 0 5px rgba(232,81,43,.18),0 0 0 2000px rgba(252,251,250,.62);transition:left .8s cubic-bezier(.65,0,.25,1),top .8s cubic-bezier(.65,0,.25,1),width .8s cubic-bezier(.65,0,.25,1),height .8s cubic-bezier(.65,0,.25,1),opacity .6s ease}
+.cursor{position:absolute;z-index:30;pointer-events:none;transition:left .95s cubic-bezier(.45,0,.2,1),top .95s cubic-bezier(.45,0,.2,1),opacity .5s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.ripple{position:absolute;z-index:29;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #d63a1f;pointer-events:none;opacity:0;transition:left .95s cubic-bezier(.45,0,.2,1),top .95s cubic-bezier(.45,0,.2,1)}
+.ripple.on{animation:rip .65s ease-out}
+.caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;background:#d63a1f;border-radius:1px}
+.gbase{transition:opacity .7s ease}
+.gtext{background-image:linear-gradient(90deg,#ff5a5f 0,#f50057 60px,#ff9a5c 120px,#ff5a5f 180px);background-size:180px 100%;background-repeat:repeat-x;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;opacity:0;transition:opacity .7s ease;animation:pan 2.4s linear infinite}
+.gtext.on{opacity:1}
+@keyframes pan{from{background-position:0 0}to{background-position:180px 0}}
+@media (prefers-reduced-motion:reduce){.gtext{animation:none}}
+.caret.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes rip{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+
+/* ---------- steps ---------- */
+.stepbtn{appearance:none;background:none;border:0;border-top:2px solid #e3dfda;padding:18px 8px 0;cursor:pointer;text-align:center;color:#1b1917;min-height:44px;transition:border-color .3s}
+.stepbtn:hover .stitle{color:#7f1d12}
+.stepbtn.active{border-top-color:#d63a1f}
+.stepbtn:focus-visible,.minibtn:focus-visible{outline:2px solid #d63a1f;outline-offset:3px;border-radius:4px}
+.slabel{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.14em;color:#c2410c;text-transform:uppercase;display:block;opacity:.0;transform:translateY(4px);transition:opacity .4s,transform .4s;height:20px}
+.stepbtn.active .slabel{opacity:1;transform:none}
+.stepbtn.invite .slabel{opacity:1;transform:none;animation:invite 2.6s ease-in-out infinite}
+@keyframes invite{0%,100%{color:#c2410c;text-shadow:0 0 0 rgba(245,0,87,0)}35%{color:#d4145a;text-shadow:0 0 14px rgba(245,0,87,.28)}70%{color:#d9480f;text-shadow:0 0 14px rgba(255,154,92,.4)}}
+@media (prefers-reduced-motion:reduce){.stepbtn.invite .slabel{animation:none}}
+.stitle{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:19px;font-weight:500;letter-spacing:.12em;color:#8a817a;text-transform:uppercase;display:block;margin-top:6px;transition:color .35s}
+.stepbtn.active .stitle{color:#7f1d12}
+.descwrap{display:grid;max-width:640px;margin:0 auto}
+.desc{grid-area:1/1;text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;line-height:1.7;color:#4a443f;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.desc.active{opacity:1;transform:none;pointer-events:auto}
+.minibtn{appearance:none;background:none;border:0;cursor:pointer;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.06em;color:#6b645e;padding:12px 14px;min-height:44px;border-radius:999px}
+.minibtn:hover{color:#d63a1f}
+.minibtn.strong{color:#7f1d12;font-weight:700}
+
+@media (max-width:760px){
+  .navlinks{display:none}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .stitle{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ring,.cursor,.row,.dialog,.desc{transition-duration:.01s !important}
+  .ripple.on{animation:none}
+}
+</style>
+
+<style>sc-for,sc-if{display:contents}</style>
+</head>
+<body>
+<div id="app">
+
+
+
+<div style="min-height: 100vh; background: #ffffff; color: #1b1917; font-family: 'Inter', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <!-- NAV -->
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 1180px; margin: 0 auto; padding: 22px 24px 0; box-sizing: border-box">
+    <a href="#top" aria-label="tr3wave, back to top" style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 24px; font-weight: 500; letter-spacing: .02em">
+      <svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true"><defs><clipPath id="logoL"><rect x="0" y="0" width="128" height="256"/></clipPath><clipPath id="logoR"><rect x="128" y="0" width="128" height="256"/></clipPath></defs><g clip-path="url(#logoL)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff5a5f" fill-rule="evenodd"/></g><g clip-path="url(#logoR)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#f50057" fill-rule="evenodd"/></g><path d="M72 128 A56 56 0 0 1 184 128 A56 56 0 0 1 72 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff9a5c" fill-rule="evenodd"/></svg>
+      <span aria-hidden="true" style="display: inline-flex; align-items: center; width: calc(8ch + 6px); white-space: pre"><span style="display: inline-grid"><span class="gbase" style="grid-area: 1 / 1; opacity: {{baseOp}}">{{logoText}}</span><span class="gtext {{shineCls}}" style="grid-area: 1 / 1">{{logoText}}</span></span><span class="caret {{caretCls}}"></span></span>
+    </a>
+    <nav class="navlinks" style="display: flex; align-items: center; gap: 6px" aria-label="Main">
+      <a class="navlink" href="#how">How it works</a>
+      <a class="navlink" href="#download">Updates</a>
+      <a class="navlink" href="#download">Download</a>
+    </nav>
+    <a class="pill" href="#download">Download for Windows</a>
+  </header>
+
+  <main id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center">
+
+    <p style="margin: 28px 24px 28px; text-align: center; font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: #1b1917">{{tagline}}</p>
+
+    <!-- APP WINDOW -->
+    <section aria-label="tr3wave app window preview" style="position: relative; width: 100%; display: flex; justify-content: center; padding: 70px 24px; margin: -70px 0; box-sizing: border-box; pointer-events: none">
+      <canvas id="silkbg" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
+      <div style="position: relative; z-index: 1; pointer-events: auto; width: {{wrapW}}px; height: {{wrapH}}px">
+        <div class="win" onClick="{{ onWindowClick }}" style="transform: scale({{scale}}); transform-origin: 0 0; position: absolute; left: 0; top: 0">
+
+          <!-- title row: logo, menu, window controls -->
+          <div class="titlebar">
+            <svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><defs><clipPath id="wl"><rect x="0" y="0" width="128" height="256"/></clipPath><clipPath id="wr"><rect x="128" y="0" width="128" height="256"/></clipPath></defs><g clip-path="url(#wl)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff5a5f" fill-rule="evenodd"/></g><g clip-path="url(#wr)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#f50057" fill-rule="evenodd"/></g><path d="M72 128 A56 56 0 0 1 184 128 A56 56 0 0 1 72 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff9a5c" fill-rule="evenodd"/></svg>
+            <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Playback</span><span>Tools</span><span>Help</span></div>
+            <div class="wc" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1.2"/></svg>
+              <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.2"/></svg>
+            </div>
+          </div>
+
+          <!-- toolbar -->
+          <div class="toolbar">
+            <span class="tb red" style="width: 82px"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true"><path d="M1 .5l8.500 5-8.500 5z" fill="#fff"/></svg>Play</span>
+            <span class="tb {{addBtnCls}}" style="width: 142px; margin-left: 4px"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.2"/></svg>Add to playlist</span>
+            <span class="tb" style="width: 110px; margin-left: 4px">Clear</span>
+            <span class="tb ghost" style="width: 34px; margin-left: 22px" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M14 7H2M6 2.500L1.500 7 6 11.500" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="tb ghost" style="width: 34px" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 16 14"><path d="M2 7h12M10 2.500L14.500 7 10 11.500" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="tb ghost" style="width: 34px" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 14V2M2.500 6L7 1.500 11.500 6" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span style="flex: 1"></span>
+            <span class="tb" style="width: 30px; color: #666666" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="1" y="1" width="14" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="1.300"/><circle cx="5.500" cy="6" r="1.800" fill="currentColor"/></svg></span>
+            <span class="tb" style="width: 30px; color: #666666" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 12V7M7 12V2M11 12V5" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg></span>
+            <span class="tb" style="width: 150px; justify-content: space-between; padding: 0 14px">Presets<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="#666666" stroke-width="1.300"/></svg></span>
+            <span style="width: 8px; display: flex; justify-content: center; align-self: center" aria-hidden="true"><i style="width: 4px; height: 4px; border-radius: 50%; background: #999999"></i></span>
+            <span class="tb" style="width: 30px; color: #3a3a3a" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M11.500 8.500A5 5 0 0 1 5.500 2.500 5 5 0 1 0 11.500 8.500z" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round"/></svg></span>
+            <span class="tb" style="width: 30px; color: #3a3a3a" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1.500 5V1.500H5M9 1.500h3.500V5M12.500 9v3.500H9M5 12.500H1.500V9" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/></svg></span>
+          </div>
+
+          <!-- panes -->
+          <div class="panes">
+
+            <!-- folders -->
+            <div class="pane" style="width: 213px">
+              <div class="phead" style="justify-content: space-between; padding-right: 12px"><span>Folders</span>
+                <span class="plus {{plusCls}}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.400"/></svg></span>
+              </div>
+              <div class="hint" style="top: 48px; opacity: {{treeHintOp}}">Add a folder with +</div>
+              <div style="padding-top: 3px">
+                <sc-for list="{{ treeRows }}" as="r" hint-placeholder-count="4">
+                  <div class="sadd" style="max-height: {{r.h}}px; opacity: {{r.op}}">
+                    <div class="sitem {{r.cls}}">
+                      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="color: #868686; flex: none"><path d="M3 1.500l3.500 3.500L3 8.500" fill="none" stroke="currentColor" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <span class="fo"><svg width="15" height="13" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="currentColor"/></svg></span>
+                      <span>{{r.name}}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <!-- contents -->
+            <div class="pane" style="width: 299px">
+              <div class="phead"><span style="color: #2a2a2a">{{midTitle}}</span><span>{{midMeta}}</span></div>
+              <div class="chead" style="grid-template-columns: 1fr"><span>Name</span></div>
+              <div class="hint" style="top: 78px; opacity: {{filesHintOp}}">{{midHint}}</div>
+              <div>
+                <sc-for list="{{ fileRows }}" as="r" hint-placeholder-count="12">
+                  <div class="row frow {{r.cls}}" style="opacity: {{r.op}}; transform: translateY({{r.ty}}px); transition-delay: {{r.delay}}ms">
+                    <span class="ic"><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M5.500 2.500v7.200A2.100 2.100 0 1 1 4.200 7.800V1.500l7-1.500v8.200A2.100 2.100 0 1 1 9.900 6.300V2.500z" fill="currentColor" transform="translate(0 1)"/></svg></span>
+                    <span class="nm">{{r.name}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <!-- playlist -->
+            <div class="pane" style="width: 556px">
+              <div class="phead"><span style="color: #2a2a2a">Playlist</span><span>{{playlistMeta}}</span></div>
+              <div class="chead phd" style="display: grid"><span></span><span>Name</span><span>Time</span><span style="text-align: right">Modified</span></div>
+              <div class="hint" style="top: 78px; opacity: {{playlistHintOp}}">Double-click a file or a folder to play it.</div>
+              <div>
+                <sc-for list="{{ listRows }}" as="r" hint-placeholder-count="9">
+                  <div class="row prow {{r.cls}}" style="opacity: {{r.op}}; transform: translateY({{r.ty}}px); transition-delay: {{r.delay}}ms">
+                    <span class="no"><span style="display: {{r.numDisp}}">{{r.n}}</span><svg width="14" height="12" viewBox="0 0 12 10" aria-hidden="true" style="display: {{r.icoDisp}}; color: #e8532a"><path d="M0 3.500h2.500L6 .5v9L2.500 6.500H0z" fill="currentColor"/><path d="M8 2.500c1.200 1.200 1.200 3.800 0 5M9.800 1c2 2 2 6 0 8" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
+                    <span class="nm">{{r.name}}</span>
+                    <span class="tm">{{r.time}}</span>
+                    <span class="tm" style="text-align: right">{{r.mod}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <!-- player bar -->
+          <div class="player">
+            <svg class="abs" width="30" height="27" viewBox="0 0 22 20" aria-hidden="true" style="left: 22px; top: 19px"><path d="M11 18.500S1.500 12.800 1.500 6.700C1.500 3.900 3.600 2 6 2c2 0 3.900 1.100 5 3 1.100-1.900 3-3 5-3 2.400 0 4.500 1.900 4.500 4.700 0 6.100-9.500 11.800-9.500 11.800z" fill="none" stroke="{{heartColor}}" stroke-width="1.500" stroke-linejoin="round"/></svg>
+            <div class="abs" style="left: 74px; top: 17px; line-height: 16px; white-space: nowrap; color: {{nowColor}}">{{nowTitle}}</div>
+            <div class="abs" style="left: 74px; top: 32px; line-height: 16px; white-space: nowrap; color: #868686">{{nowSub}}</div>
+
+            <svg class="abs" width="18" height="15" viewBox="0 0 13 11" aria-hidden="true" style="left: 457px; top: 20px; color: #3a3a3a"><path d="M0 2.500h2.500c2 0 3 1 4 3s2 3 4 3H12M0 8.500h2.500c1.200 0 2-.4 2.700-1.200M7 3.300c.8-.5 1.600-.8 3-.8H12M10.500 .5l2 2-2 2M10.500 6.500l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.100"/></svg>
+            <svg class="abs" width="12" height="12" viewBox="0 0 10 10" aria-hidden="true" style="left: 496px; top: 21px; color: #2a2a2a"><path d="M1 0v10M9 0L3 5l6 5z" fill="currentColor"/></svg>
+            <span class="abs pbtn {{playBtnCls}}" style="left: 522px; top: 7px">
+              <sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.500" y="1" width="3" height="10" fill="#fff"/><rect x="7.500" y="1" width="3" height="10" fill="#fff"/></svg></sc-if>
+              <sc-if value="{{ paused }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 1l8.500 5-8.500 5z" fill="#fff"/></svg></sc-if>
+            </span>
+            <svg class="abs" width="12" height="12" viewBox="0 0 10 10" aria-hidden="true" style="left: 576px; top: 21px; color: #2a2a2a"><path d="M9 0v10M1 0l6 5-6 5z" fill="currentColor"/></svg>
+            <svg class="abs" width="18" height="15" viewBox="0 0 13 11" aria-hidden="true" style="left: 609px; top: 20px; color: #e8532a"><path d="M1.500 5.500v-1A2 2 0 0 1 3.500 2.500h8M9.500 .5l2 2-2 2M11.500 5.500v1a2 2 0 0 1-2 2h-8M3.500 10.500l-2-2 2-2" fill="none" stroke="currentColor" stroke-width="1.100"/></svg>
+
+            <span class="abs" style="left: 290px; width: 64px; top: 46px; line-height: 18px; text-align: right; color: #868686">{{curTime}}</span>
+            <span class="seek"><i style="width: {{progress}}%"></i></span>
+            <span class="abs" style="left: 739px; top: 46px; line-height: 18px; color: #868686">{{totalTime}}</span>
+
+            <svg class="abs" width="14" height="12" viewBox="0 0 12 10" aria-hidden="true" style="left: 956px; top: 28px; color: #4a4a4a"><path d="M0 3.500h2.500L6 .5v9L2.500 6.500H0z" fill="currentColor"/><path d="M8 2.500c1.200 1.200 1.200 3.800 0 5" fill="none" stroke="currentColor"/></svg>
+            <span class="abs" style="left: 980px; top: 32px; width: 90px; height: 4px; border-radius: 2px; background: #e4e4e4"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 79%; background: #1a1a1a; border-radius: 2px"></span><span style="position: absolute; left: 79%; top: -3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #1a1a1a"></span></span>
+          </div>
+
+          <!-- spotlight -->
+          <div class="ring" style="left: {{ringX}}px; top: {{ringY}}px; width: {{ringW}}px; height: {{ringH}}px; opacity: {{ringOp}}"></div>
+
+          <!-- add-folder dialog -->
+          <div class="dialog" style="opacity: {{dialogOp}}; transform: scale({{dialogScale}}) translateY({{dialogY}}px)">
+            <div style="height: 44px; display: flex; align-items: center; padding: 0 20px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #e6e6e6; flex: none">Add folder</div>
+            <div style="height: 44px; display: flex; align-items: center; padding: 0 20px; flex: none"><span style="flex: 1; height: 28px; border-radius: 8px; background: #f0f0f0; display: flex; align-items: center; padding: 0 10px; font-size: 12px; color: #666666">D:\Music</span></div>
+            <div class="dlist" style="flex: 1">
+              <div class="drow"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#868686"/></svg>DnB</div>
+              <div class="drow {{dialogPickCls}}"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#f47c60"/></svg>Summer Mix</div>
+              <div class="drow"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#868686"/></svg>UK hardcore</div>
+              <div class="drow"><svg width="14" height="12" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 1.500C0 .9.4.5 1 .5h3l1 1.200h5c.6 0 1 .4 1 1V8.500c0 .6-.4 1-1 1H1c-.6 0-1-.4-1-1z" fill="#868686"/></svg>Soundtracks</div>
+            </div>
+            <div style="height: 56px; flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 16px; border-top: 1px solid #e6e6e6">
+              <span class="tb" style="height: 30px; width: 80px">Cancel</span>
+              <span class="tb red {{selectBtnCls}}" style="height: 30px; width: 120px">Select folder</span>
+            </div>
+          </div>
+
+          <!-- cursor -->
+          <span class="ripple {{rippleCls}}" style="left: {{cx}}px; top: {{cy}}px"></span>
+          <svg class="cursor" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true" style="left: {{cursorLeft}}px; top: {{cursorTop}}px; opacity: {{cursorOp}}"><path d="M2 2L2 18L6.500 14L9.500 21L12.500 19.700L9.600 12.800L15.500 12.500Z" fill="#1b1917" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section id="how" aria-label="How it works" style="width: 100%; max-width: 1060px; padding: 56px 24px 0; box-sizing: border-box">
+      <div class="steps" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+          <button class="stepbtn {{st.btnCls}}" onClick="{{ st.pick }}" aria-pressed="{{ st.active }}">
+            <span class="slabel">{{st.label}}</span>
+            <span class="stitle">{{st.title}}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div class="descwrap" style="margin-top: 44px; min-height: 130px">
+        <p class="desc {{introCls}}" style="margin: 0">New here? Press Step one for a 30-second tour: add a folder, pick it, queue up some tracks and hit play.</p>
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+          <p class="desc {{st.cls}}" style="margin: 0">{{st.desc}}</p>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 8px">
+        <sc-if value="{{ touring }}" hint-placeholder-val="{{ false }}"><button class="minibtn" onClick="{{ onReplay }}">↻ Replay</button></sc-if>
+        <button class="minibtn strong" onClick="{{ onNext }}">{{nextLabel}}</button>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section id="download" style="width: 100%; max-width: 1060px; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+      <h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -.02em; font-weight: 700; max-width: 14ch">Your music. Your folders. Nothing in the way.</h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4a443f; max-width: 46ch">tr3wave is a fast, folder-first music player for Windows. Free to try, no account needed.</p>
+      <a class="pill" href="#top" style="font-size: 17px; padding: 15px 30px">Download for Windows</a>
+    </section>
+  </main>
+
+  <footer style="width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 24px 40px; box-sizing: border-box; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid #ece8e4; font-size: 14px; color: #6b645e">
+    <span style="font-family: 'JetBrains Mono', ui-monospace, monospace">tr3wave</span>
+    <span>© 2026 tr3wave. Made for people who love their music folders.</span>
+  </footer>
+</div>
+
+</div>
+<script>
+/* Tiny template binder used by the static build of the tr3wave site.
+   It understands the same markup the design file uses: {{ holes }}, <sc-for>, <sc-if>
+   and onClick="{{ fn }}". The DOM is built once and only updated afterwards, so CSS transitions keep working. */
+(function () {
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+
+  function lookup(expr, sc) {
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    var parts = expr.split('.');
+    for (var s = sc; s; s = s.parent) {
+      if (Object.prototype.hasOwnProperty.call(s.vars, parts[0])) {
+        var v = s.vars[parts[0]];
+        for (var i = 1; i < parts.length && v != null; i++) v = v[parts[i]];
+        return v;
+      }
+    }
+    return undefined;
+  }
+  function interpolate(str, sc) {
+    var m = WHOLE.exec(str);
+    if (m) return lookup(m[1], sc);
+    return str.replace(HOLE, function (_, e) {
+      var v = lookup(e, sc);
+      return v == null ? '' : v;
+    });
+  }
+
+  function bindNode(node) {
+    var ups = [];
+    if (node.nodeType === 3) {
+      if (node.nodeValue.indexOf('{{') >= 0) {
+        var orig = node.nodeValue;
+        ups.push(function (sc) {
+          var v = interpolate(orig, sc);
+          v = v == null ? '' : String(v);
+          if (node.nodeValue !== v) node.nodeValue = v;
+        });
+      }
+      return ups;
+    }
+    if (node.nodeType !== 1) return ups;
+    var tag = node.tagName.toLowerCase();
+
+    if (tag === 'sc-for') {
+      var listExpr = WHOLE.exec(node.getAttribute('list'))[1];
+      var as = node.getAttribute('as');
+      var tpl = document.createDocumentFragment();
+      while (node.firstChild) tpl.appendChild(node.firstChild);
+      var items = [];
+      ups.push(function (sc) {
+        var arr = lookup(listExpr, sc) || [];
+        while (items.length < arr.length) {
+          var frag = tpl.cloneNode(true);
+          var itemUps = [];
+          Array.prototype.slice.call(frag.childNodes).forEach(function (c) {
+            itemUps = itemUps.concat(bindNode(c));
+          });
+          node.appendChild(frag);
+          items.push(itemUps);
+        }
+        for (var i = 0; i < arr.length; i++) {
+          var vars = { $index: i };
+          vars[as] = arr[i];
+          var child = { vars: vars, parent: sc };
+          for (var j = 0; j < items[i].length; j++) items[i][j](child);
+        }
+      });
+      return ups;
+    }
+
+    if (tag === 'sc-if') {
+      var valExpr = WHOLE.exec(node.getAttribute('value'))[1];
+      ups.push(function (sc) {
+        node.style.display = lookup(valExpr, sc) ? 'contents' : 'none';
+      });
+    } else {
+      Array.prototype.slice.call(node.attributes).forEach(function (a) {
+        if (a.value.indexOf('{{') < 0) return;
+        var name = a.name, val = a.value;
+        if (/^on[a-z]+$/.test(name)) {
+          var ex = WHOLE.exec(val)[1];
+          node.removeAttribute(name);
+          node.addEventListener(name.slice(2), function () {
+            var fn = lookup(ex, node.__sc);
+            if (typeof fn === 'function') fn();
+          });
+          ups.push(function (sc) { node.__sc = sc; });
+        } else {
+          ups.push(function (sc) {
+            var v = interpolate(val, sc);
+            v = v == null ? '' : String(v);
+            if (node.getAttribute(name) !== v) node.setAttribute(name, v);
+          });
+        }
+      });
+    }
+    Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+      ups = ups.concat(bindNode(c));
+    });
+    return ups;
+  }
+
+  /* Base class the page's Component extends. */
+  function DCLogic(props) {
+    this.props = props || {};
+    this.state = {};
+  }
+  DCLogic.prototype.setState = function (partial, cb) {
+    this.state = Object.assign({}, this.state, partial);
+    this.forceUpdate();
+    if (cb) cb();
+  };
+  DCLogic.prototype.forceUpdate = function () {
+    if (!this.__ups) return;
+    var sc = { vars: this.renderVals(), parent: null };
+    for (var i = 0; i < this.__ups.length; i++) this.__ups[i](sc);
+  };
+  DCLogic.prototype.mount = function (root) {
+    this.__ups = bindNode(root);
+    this.forceUpdate();
+    if (this.componentDidMount) this.componentDidMount();
+  };
+  window.DCLogic = DCLogic;
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: -1, phase: 0, t: 35, scale: 1, logoText: '', blinking: true, shine: false };
+    this.typeTimer = null;
+    this.WORDS = ['tr3wave', 'mp3wave', 'treewave'];
+    // One of these is picked at random every time the page loads
+    this.TAGLINES = [
+      "A folder is a playlist. You're welcome.",
+      'Your folder structure is the album art.',
+      'Put music in folders. Press play. That\'s the app.',
+      'Open a folder. Hear the music.',
+      'The best database is a folder named "Music".',
+      'Why "organize" your music when it\'s already in folders?',
+      'Every folder is a story. Some are just called "New folder (3)".',
+      'Your music has been sitting in folders this whole time. Let\'s play it.',
+      'Drag. Drop. Done.',
+      'Metadata is a hobby. Listening is the point.',
+      'Stop editing tags. Start listening to music.',
+      'No tag editor. No tag editor tutorial. No tag editor anxiety.',
+      "Your library doesn't need a database. It needs a folder.",
+      'Fix your tags? Fix your dinner plans instead.',
+      '"Unknown Artist" is not a problem here.',
+      'Because "Track 01" by "Unknown Artist" deserves to be played too.',
+      'Garbage tags in, great music out.',
+      'No tags were harmed in the making of this player.'
+    ];
+    this.tagline = this.TAGLINES[Math.floor(Math.random() * this.TAGLINES.length)];
+    this.timer = null;
+    this.tick = null;
+    // ms to wait after each phase before the next one starts (0 = last phase)
+    this.DELAYS = [
+      [500, 1100, 900, 1100, 750, 1000, 0],
+      [500, 1100, 0],
+      [400, 1000, 1300, 1100, 0],
+      [400, 1100, 0]
+    ];
+    this.FILES = [
+      '01 Together Again.mp3', '02 Return To Shore.mp3', '03 Galaxy Lines.mp3', '04 Power Of Tonight.mp3',
+      '05 Fly Away.mp3', '06 Make Your Own Way.mp3', '07 Cloudy Days.mp3', '08 Feel This Way.mp3',
+      '09 Take Me Home.mp3', '10 Liquid Night.mp3', '11 Fairytale.mp3', '12 See Me Through.mp3'
+    ];
+    // playlist = files 02-10, shown by title
+    this.TITLES = ['Return To Shore', 'Galaxy Lines', 'Power Of Tonight', 'Fly Away', 'Make Your Own Way', 'Cloudy Days', 'Feel This Way', 'Take Me Home', 'Liquid Night'];
+    // "Modified" dates are built from today's date, so they stay current whenever the page is opened
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    this.DATES = [0, 0, 0, 1, 1, 2, 3, 5, 9].map((ago) => {
+      const d = new Date();
+      d.setDate(d.getDate() - ago);
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    });
+    this.TIMES = ['4:45', '5:06', '2:44', '2:38', '3:52', '4:03', '4:23', '2:24', '4:17'];
+    this.STEPS = [
+      { label: 'Step one', title: 'Add folder', desc: 'The first step is to locate and add your music folders. Press the + next to Folders, browse to where your music lives and hit Select folder. tr3wave remembers it for next time.' },
+      { label: 'Step two', title: 'Pick a folder', desc: 'Pick any folder in the sidebar and its tracks appear instantly in the browser next to it, sorted the way you like them.' },
+      { label: 'Step three', title: 'Add tracks', desc: 'Select the tracks you want, one by one or a whole run at once, and press Add to playlist. Build as many playlists as you need.' },
+      { label: 'Step four', title: 'Play music', desc: 'Double-click any track in your playlist to start playing. Seek, shuffle and adjust the volume from the player bar at the bottom.' }
+    ];
+    this.onResize = () => {
+      const w = document.documentElement.clientWidth || window.innerWidth || 1440;
+      const s = Math.max(0.3, Math.min(1, (w - 48) / 1100));
+      if (Math.abs(s - this.state.scale) > 0.001) this.setState({ scale: s });
+    };
+  }
+
+  componentDidMount() {
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+    this.tick = setInterval(() => {
+      const { step, phase, t } = this.state;
+      if (step < 0) {
+        this.setState({ t: t >= 157 ? 0 : t + 1 });
+      } else if (step === 3 && phase >= 2 && t < 158) {
+        this.setState({ t: t + 1 });
+      }
+    }, 1000);
+    this.schedule();
+    this.startTyping();
+    this.startSilk();
+  }
+
+  // Oscilloscope waveform painted behind the app window (canvas id is historical)
+  startSilk() {
+    const cv = document.getElementById('silkbg');
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const C1 = [255, 90, 95], C2 = [245, 0, 87], C3 = [255, 154, 92];
+    const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, a) + ')';
+    const K = 0.9;
+    let w = 0, h = 0, T = 2200, last = performance.now(), visible = true;
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      // one oscilloscope line with two faint echoes, pulsing on a 600 ms beat.
+      // It runs the full width, so it only shows where the window doesn't cover it.
+      const cy = h / 2;
+      const kick = Math.exp(-((T % 600) / 600) * 4.5);
+      const env = 0.55 + 0.45 * kick;
+      const alphas = [0.7, 0.25, 0.18], widths = [2.2, 1.2, 1.2];
+      for (let l = 0; l < 3; l++) {
+        ctx.beginPath();
+        const kl = Math.exp(-(((T + l * 40) % 600) / 600) * 4.5);
+        for (let x = 0; x <= w; x += 3) {
+          const u = x / w, ph = T * 0.0021 * (1 + l * 0.12) - l * 0.5;
+          const y = cy + Math.sin(u * 22 - ph * 3) * h * 0.07 * env
+            + Math.sin(u * 9 + ph * 1.6) * h * 0.10 * (0.6 + 0.4 * Math.sin(T * 0.0008))
+            + Math.sin(u * 47 + ph * 5) * h * 0.018 * kl;
+          if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+        }
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, rgba(C1, alphas[l] * K));
+        g.addColorStop(0.5, rgba(C3, alphas[l] * K));
+        g.addColorStop(1, rgba(C2, alphas[l] * K));
+        ctx.strokeStyle = g;
+        ctx.lineWidth = widths[l];
+        ctx.stroke();
+      }
+    };
+    const size = () => {
+      const r = cv.getBoundingClientRect();
+      const d = Math.min(2, window.devicePixelRatio || 1);
+      w = r.width; h = r.height;
+      cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      draw();
+    };
+    size();
+    if (window.ResizeObserver) new ResizeObserver(size).observe(cv);
+    if (window.IntersectionObserver) new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(cv);
+    if (reduce) return;
+    const loop = (now) => {
+      const dt = Math.min(64, now - last);
+      last = now;
+      if (visible) { T += dt * 0.65; draw(); }
+      this.silkRaf = requestAnimationFrame(loop);
+    };
+    this.silkRaf = requestAnimationFrame(loop);
+  }
+
+  startTyping() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      this.setState({ logoText: 'tr3wave', blinking: false });
+      return;
+    }
+    let w = 0, n = 0, dir = 1;
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const run = () => {
+      const word = this.WORDS[w];
+      let delay;
+      let blinking = false;
+      let shine = false;
+      if (dir === 1) {
+        n++;
+        if (n >= word.length) {
+          n = word.length;
+          dir = -1;
+          delay = w === 0 ? 5800 : 1300; // extra long pause on tr3wave, while it shimmers
+          blinking = true;
+          shine = w === 0;
+        } else {
+          delay = rnd(90, 190);
+        }
+      } else {
+        n--;
+        if (n <= 0) {
+          n = 0;
+          dir = 1;
+          w = (w + 1) % this.WORDS.length;
+          delay = 450;
+          blinking = true;
+        } else {
+          delay = rnd(50, 80);
+        }
+      }
+      this.setState({ logoText: word.slice(0, n), blinking, shine });
+      this.typeTimer = setTimeout(run, delay);
+    };
+    this.typeTimer = setTimeout(run, 700);
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this.typeTimer);
+    cancelAnimationFrame(this.silkRaf);
+    window.removeEventListener('resize', this.onResize);
+    clearTimeout(this.timer);
+    clearInterval(this.tick);
+  }
+
+  schedule() {
+    clearTimeout(this.timer);
+    if (this.state.step < 0) return;
+    const d = this.DELAYS[this.state.step][this.state.phase];
+    if (d > 0) {
+      this.timer = setTimeout(() => {
+        this.setState({ phase: this.state.phase + 1 }, () => this.schedule());
+      }, d);
+    }
+  }
+
+  goStep(i) {
+    clearTimeout(this.timer);
+    this.setState({ step: i, phase: 0, t: 0 }, () => this.schedule());
+  }
+
+  maxPhase() {
+    return this.state.step < 0 ? 0 : this.DELAYS[this.state.step].length - 1;
+  }
+
+  fmt(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  renderVals() {
+    const { step: s, phase: p, t, scale } = this.state;
+
+    // ----- derived scene flags -----
+    // s === -1 is the default "lived-in" state shown before the tour starts
+    const idle = s < 0;
+    const dialogOpen = s === 0 && p >= 2 && p <= 5;
+    const dialogPick = s === 0 && p >= 4;
+    const folderAdded = idle || s > 0 || p >= 6;
+    const folderSel = idle || s >= 2 || (s === 1 && p >= 2);
+    const rowsSelected = idle || s >= 3 || (s === 2 && p >= 2);
+    const playlistVisible = idle || s >= 3 || (s === 2 && p >= 4);
+    const playing = idle || (s === 3 && p >= 2);
+
+    // ----- cursor (native window coordinates, 1100 x 700) -----
+    const CUR = [
+      [[800, 400], [197, 96], [197, 96], [480, 312], [480, 312], [674, 442], [674, 442]],
+      [[674, 442], [112, 134], [112, 134]],
+      [[112, 134], [330, 194], [330, 194], [173, 54], [173, 54]],
+      [[173, 54], [780, 254], [780, 254]]
+    ];
+    const CLICKS = [[2, 4, 6], [2], [2, 4], [2]];
+    const c = idle ? [800, 400] : CUR[s][p];
+    const clicking = !idle && CLICKS[s].indexOf(p) >= 0;
+
+    // ----- spotlight -----
+    const RINGS = [[8, 75, 213, 538], [229, 75, 299, 538], [4, 36, 1092, 582], [8, 623, 1084, 68]];
+    const ring = RINGS[idle ? 0 : s];
+
+    // ----- folder tree -----
+    const treeDefs = [
+      { name: 'Summer Mix', show: folderAdded, cls: folderSel ? 'on' : (s === 0 && p >= 6 ? 'flash' : '') },
+      { name: 'DnB', show: idle, cls: '' },
+      { name: 'Triphop', show: idle, cls: '' },
+      { name: '2-Step', show: idle, cls: '' }
+    ];
+    const treeRows = treeDefs.map((r) => ({ name: r.name, cls: r.cls, h: r.show ? 30 : 0, op: r.show ? 1 : 0 }));
+    const treeEmpty = !idle && !folderAdded;
+
+    // ----- rows -----
+    const fileRows = this.FILES.map((name, i) => {
+      const inSel = i >= 1 && i <= 9;
+      const isPlay = playing && i === 4;
+      const sel = rowsSelected && inSel;
+      const vis = folderSel;
+      return {
+        name,
+        cls: (sel ? 'sel ' : '') + (isPlay ? 'play' : ''),
+        op: vis ? 1 : 0,
+        ty: vis ? 0 : 6,
+        delay: (vis && !rowsSelected) || sel ? i * 45 : 0
+      };
+    });
+    const listRows = this.TIMES.map((time, i) => {
+      const isPlay = playing && i === 3;
+      return {
+        n: i + 1, name: this.TITLES[i], time, mod: this.DATES[i],
+        numDisp: isPlay ? 'none' : 'inline',
+        icoDisp: isPlay ? 'inline' : 'none',
+        cls: isPlay ? 'play' : '',
+        op: playlistVisible ? 1 : 0,
+        ty: playlistVisible ? 0 : 6,
+        delay: playlistVisible && s === 2 ? i * 60 : 0
+      };
+    });
+
+    // ----- player -----
+    const progress = playing ? Math.min(100, (t / 158) * 100) : 0;
+
+    // ----- steps -----
+    const steps = this.STEPS.map((st, i) => ({
+      label: st.label, title: st.title, desc: st.desc,
+      active: i === s,
+      cls: i === s ? 'active' : '',
+      btnCls: (i === s ? 'active' : '') + (idle && i === 0 ? ' invite' : ''),
+      pick: () => this.goStep(i)
+    }));
+
+    return {
+      scale, wrapW: 1100 * scale, wrapH: 700 * scale,
+      tagline: this.tagline,
+      logoText: this.state.logoText,
+      caretCls: this.state.blinking ? 'blink' : '',
+      shineCls: this.state.shine ? 'on' : '',
+      baseOp: this.state.shine ? 0 : 1,
+      onWindowClick: () => {
+        if (s < 0) {
+          this.goStep(0);
+        } else if (p < this.maxPhase()) {
+          clearTimeout(this.timer);
+          this.setState({ phase: p + 1 }, () => this.schedule());
+        } else {
+          this.goStep(s);
+        }
+      },
+      onReplay: () => this.goStep(s),
+      onNext: () => this.goStep((s + 1) % 4),
+      nextLabel: idle ? 'Start the tour →' : (s === 3 ? 'Start over →' : 'Next step →'),
+      touring: !idle,
+      introCls: idle ? 'active' : '',
+      ringOp: idle ? 0 : 1,
+      cursorOp: idle ? 0 : 1,
+
+      steps,
+
+      ringX: ring[0], ringY: ring[1], ringW: ring[2], ringH: ring[3],
+      cx: c[0], cy: c[1],
+      cursorLeft: c[0] - 2, cursorTop: c[1] - 2,
+      rippleCls: clicking ? 'on' : '',
+
+      plusCls: s === 0 && (p === 1 || p === 2) ? 'hot' : '',
+      addBtnCls: (s === 2 && p === 4) ? 'pressed' : '',
+      selectBtnCls: (s === 0 && p === 6) ? 'pressed' : '',
+      dialogOp: dialogOpen ? 1 : 0,
+      dialogScale: dialogOpen ? 1 : 0.96,
+      dialogY: dialogOpen ? 0 : 8,
+      dialogPickCls: dialogPick ? 'pick' : '',
+
+      treeRows,
+      treeHintOp: treeEmpty ? 1 : 0,
+      midTitle: folderSel ? 'Summer Mix' : '',
+      midMeta: folderSel ? '12 files' : '',
+      midHint: folderAdded ? 'Pick a folder to see its files.' : 'No folder is added.',
+      fileRows,
+      filesHintOp: folderSel ? 0 : 1,
+      listRows,
+      playlistHintOp: playlistVisible ? 0 : 1,
+      playlistMeta: playlistVisible ? '9 tracks · 34:12' : '',
+
+      playing,
+      paused: !playing,
+      playBtnCls: (s === 3 && p === 2) ? 'pressed' : '',
+      heartColor: playing ? '#e8532a' : '#8a837d',
+      nowColor: playing ? '#2b2724' : '#8a837d',
+      nowTitle: playing ? 'Fly Away' : 'Nothing playing',
+      nowSub: playing ? 'Amber Fields' : '',
+      progress,
+      curTime: this.fmt(playing ? t : 0),
+      totalTime: '2:38'
+    };
+  }
+}
+
+var app = new Component({});
+app.mount(document.getElementById('app'));
+</script>
+</body>
+</html>
