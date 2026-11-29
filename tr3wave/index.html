@@ -99,7 +99,9 @@ button{font-family:inherit}
 
 /* ---------- copy to device section ---------- */
 main{overflow-x:clip}
-#copy .cpgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;text-align:left}
+@media screen{.cpband{width:100%;background:#ececec;margin-top:24px}}
+#copy *{box-sizing:border-box}
+#copy .cpgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:80px;align-items:center;text-align:left}
 #copy .cpart{position:relative;height:480px;min-width:0}
 #copy .cpghost{position:absolute;left:-90px;top:6px;width:400px;height:380px;background:#f2f2f2;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 14px 30px -14px rgba(0,0,0,.28);overflow:hidden;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
 #copy .cpbar{height:34px;display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 14px;color:#868686}
@@ -354,14 +356,17 @@ main{overflow-x:clip}
         </sc-for>
       </div>
 
-      <div style="display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 8px">
-        <sc-if value="{{ touring }}" hint-placeholder-val="{{ false }}"><button class="minibtn" onClick="{{ onReplay }}">↻ Replay</button></sc-if>
-        <button class="minibtn strong" onClick="{{ onNext }}">{{nextLabel}}</button>
-      </div>
+      <sc-if value="{{ touring }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 8px">
+          <button class="minibtn" onClick="{{ onReplay }}">↻ Replay</button>
+          <button class="minibtn strong" onClick="{{ onNext }}">{{nextLabel}}</button>
+        </div>
+      </sc-if>
     </section>
 
     <!-- COPY TO DEVICE -->
-    <section id="copy" aria-label="Copy playlist to device" style="width: 100%; max-width: 1060px; padding: 110px 24px 0; box-sizing: border-box">
+    <div class="cpband">
+    <section id="copy" aria-label="Copy playlist to device" style="width: 100%; max-width: 1060px; margin: 0 auto; padding: 80px 24px 88px; box-sizing: border-box">
       <div class="cpgrid">
         <div class="cpart">
           <div class="cpghost cpfly" style="--d: 0s" aria-hidden="true">
@@ -386,6 +391,7 @@ main{overflow-x:clip}
         </div>
       </div>
     </section>
+    </div>
 
     <!-- DOWNLOAD -->
     <section id="download" style="width: 100%; max-width: 1060px; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
