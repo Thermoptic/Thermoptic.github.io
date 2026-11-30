@@ -99,10 +99,10 @@ button{font-family:inherit}
 
 /* ---------- copy to device section ---------- */
 main{overflow-x:clip}
-@media screen{.cpband{width:100%;background:#f4f4f4;margin-top:24px}}
+@media screen{.cpband{width:100%;background:#f4f4f4}}
 #copy *{box-sizing:border-box}
 #copy .cpgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:80px;align-items:center;text-align:left}
-#copy .cpart{position:relative;height:480px;min-width:0}
+#copy .cpart{position:relative;height:442px;min-width:0}
 #copy .cpghost{position:absolute;left:-90px;top:6px;width:400px;height:380px;background:#f2f2f2;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 14px 30px -14px rgba(0,0,0,.28);overflow:hidden;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px}
 #copy .cpbar{height:34px;display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 14px;color:#868686}
 #copy .cpbody{margin:0 8px 8px;background:#fdfdfd;border:1px solid #e5e5e5;border-radius:8px;padding:12px 0 0;height:calc(100% - 42px)}
@@ -184,11 +184,11 @@ main{overflow-x:clip}
   #why .rcpt{justify-self:start}
 }
 @media (max-width:760px){
-  #why{padding-top:56px !important}
+  #folders,#why,#copy{padding-top:64px !important;padding-bottom:64px !important}
 }
 
 /* ---------- folders & groups section ---------- */
-.fgband{width:100%;background:#f5f5f5;margin-top:56px}
+.fgband{width:100%;background:#f5f5f5}
 #folders *{box-sizing:border-box}
 #folders .fggrid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:56px;align-items:center}
 #folders .fgpop{opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0s),transform .8s cubic-bezier(.16,.84,.24,1) var(--d,0s)}
@@ -436,7 +436,7 @@ main{overflow-x:clip}
     </section>
 
     <!-- STEPS -->
-    <section id="how" aria-label="How it works" style="width: 100%; max-width: 1060px; padding: 56px 24px 0; box-sizing: border-box">
+    <section id="how" aria-label="How it works" style="width: 100%; max-width: 1060px; padding: 56px 24px 24px; box-sizing: border-box">
       <div class="steps" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
         <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
           <button class="stepbtn {{st.btnCls}}" onClick="{{ st.pick }}" aria-pressed="{{ st.active }}">
@@ -457,7 +457,7 @@ main{overflow-x:clip}
 
     <!-- FOLDERS & GROUPS -->
     <div class="fgband">
-    <section id="folders" aria-label="Folders and groups" style="width: 100%; max-width: 1060px; margin: 0 auto; padding: 96px 24px 96px; box-sizing: border-box">
+    <section id="folders" aria-label="Folders and groups" style="width: 100%; max-width: 1060px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box">
       <div class="fggrid">
         <div class="fgtext fgpop" style="--d: 0s">
           <p class="fgeyebrow">Folders &amp; Groups</p>
@@ -511,7 +511,7 @@ main{overflow-x:clip}
     </section>
     </div>
     <!-- WHY TR3WAVE -->
-    <section id="why" aria-label="Why tr3wave" style="width: 100%; max-width: 1060px; margin: 0 auto; padding: 80px 24px 0; box-sizing: border-box">
+    <section id="why" aria-label="Why tr3wave" style="width: 100%; max-width: 1060px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box">
       <div class="whysplit">
         <div class="rcpt" role="img" aria-label="Cover art invoice. Other players, one weekend: 7 hours 35 minutes lost. With tr3wave: 0 hours 0 minutes.">
           <h4>Cover art invoice</h4>
@@ -538,7 +538,7 @@ main{overflow-x:clip}
 
     <!-- COPY TO DEVICE -->
     <div class="cpband">
-    <section id="copy" aria-label="Copy playlist to device" style="width: 100%; max-width: 1060px; margin: 0 auto; padding: 80px 24px 88px; box-sizing: border-box">
+    <section id="copy" aria-label="Copy playlist to device" style="width: 100%; max-width: 1060px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box">
       <div class="cpgrid">
         <div class="cpart">
           <div class="cpghost cpfly" style="--d: 0s" aria-hidden="true">
