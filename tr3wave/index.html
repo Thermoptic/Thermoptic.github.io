@@ -82,12 +82,22 @@ button{font-family:inherit}
 .stepbtn{appearance:none;background:none;border:0;border-top:2px solid #e3dfda;padding:18px 8px 0;cursor:pointer;text-align:center;color:#1b1917;min-height:44px;transition:border-color .3s}
 .stepbtn:hover .stitle{color:#7f1d12}
 .stepbtn.active{border-top-color:#d63a1f}
+.stepcell{position:relative;min-width:0}
+.stepcell .stepbtn{width:100%;display:block}
+/* before the tour starts, the line above "Step one" breathes between its resting grey and the page red */
+.stepbtn.invite{animation:linepulse 2.2s ease-in-out infinite}
+@keyframes linepulse{0%,100%{border-top-color:#e3dfda}50%{border-top-color:#d63a1f}}
+/* when a step's animation has finished, an arrow in the gap invites you on to the next one */
+.stepnext{position:absolute;right:-24px;top:40px;width:32px;height:32px;display:grid;place-items:center;border:0;background:none;padding:0;cursor:pointer;color:#d63a1f;opacity:0;pointer-events:none;transform:translateX(-8px);transition:opacity .4s ease,transform .4s ease}
+.stepnext.show{opacity:1;pointer-events:auto;transform:none;animation:arrowpulse 1.6s ease-in-out infinite}
+@keyframes arrowpulse{0%,100%{color:#f7e9e5}50%{color:#d63a1f}}
+.stepnext:focus-visible{outline:2px solid #d63a1f;outline-offset:2px;border-radius:6px}
 .stepbtn:focus-visible,.minibtn:focus-visible{outline:2px solid #d63a1f;outline-offset:3px;border-radius:4px}
 .slabel{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.14em;color:#c2410c;text-transform:uppercase;display:block;opacity:.0;transform:translateY(4px);transition:opacity .4s,transform .4s;height:20px}
 .stepbtn.active .slabel{opacity:1;transform:none}
 .stepbtn.invite .slabel{opacity:1;transform:none;animation:invite 2.6s ease-in-out infinite}
 @keyframes invite{0%,100%{color:#c2410c;text-shadow:0 0 0 rgba(245,0,87,0)}35%{color:#d4145a;text-shadow:0 0 14px rgba(245,0,87,.28)}70%{color:#d9480f;text-shadow:0 0 14px rgba(255,154,92,.4)}}
-@media (prefers-reduced-motion:reduce){.stepbtn.invite .slabel{animation:none}}
+@media (prefers-reduced-motion:reduce){.stepbtn.invite .slabel{animation:none}.stepbtn.invite{animation:none;border-top-color:#d63a1f}.stepnext.show{animation:none}}
 .stitle{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:19px;font-weight:500;letter-spacing:.12em;color:#8a817a;text-transform:uppercase;display:block;margin-top:6px;transition:color .35s}
 .stepbtn.active .stitle{color:#7f1d12}
 .descwrap{display:grid;max-width:640px;margin:0 auto}
@@ -201,7 +211,7 @@ main{overflow-x:clip}
 #folders .fglist li>i{flex:none;width:26px;height:26px;border-radius:50%;background:#fde6df;color:#e8532a;display:grid;place-items:center;font-style:normal;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;margin-top:1px}
 #folders .fglist b{display:block;font-size:15px;line-height:1.35;font-weight:600;color:#1b1917;margin-bottom:3px}
 #folders .fglist span{display:block;font-size:14px;line-height:1.55;color:#6b645e}
-#folders .fgquick{background:#f5f5f5;border:1px solid #e5e5e5;border-radius:12px;padding:18px 18px 16px}
+#folders .fgquick{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:18px 18px 16px;box-shadow:0 10px 22px -16px rgba(0,0,0,.25)}
 #folders .fgqhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 #folders .fgbtn{display:inline-flex;align-items:center;height:32px;padding:0 14px;background:#e8532a;color:#fff;border-radius:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:500}
 #folders .fgnew{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#868686;border:1px solid #dcdcdc;border-radius:999px;padding:2px 9px}
@@ -261,6 +271,8 @@ main{overflow-x:clip}
   .navlinks{display:none !important}
   .hdrdl{display:none !important}
   .bigdl{display:none !important}
+  .stepnext{display:none !important}
+  .stepbtn.nudge{animation:linepulse 2.2s ease-in-out infinite}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
   .stitle{font-size:15px}
 }
@@ -281,7 +293,7 @@ main{overflow-x:clip}
 
   <!-- NAV -->
   <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 1180px; margin: 0 auto; padding: 22px 24px 0; box-sizing: border-box">
-    <a href="#top" aria-label="tr3wave, back to top" style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 24px; font-weight: 500; letter-spacing: .02em">
+    <a href="./" onclick="event.preventDefault();window.location.reload()" aria-label="tr3wave, reload the page" style="display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 24px; font-weight: 500; letter-spacing: .02em">
       <svg width="34" height="34" viewBox="0 0 256 256" aria-hidden="true"><defs><clipPath id="logoL"><rect x="0" y="0" width="128" height="256"></rect></clipPath><clipPath id="logoR"><rect x="128" y="0" width="128" height="256"></rect></clipPath></defs><g clip-path="url(#logoL)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff5a5f" fill-rule="evenodd"></path></g><g clip-path="url(#logoR)"><path d="M10 128 A118 118 0 0 1 246 128 A118 118 0 0 1 10 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#f50057" fill-rule="evenodd"></path></g><path d="M72 128 A56 56 0 0 1 184 128 A56 56 0 0 1 72 128 Z M120 128 A8 8 0 0 0 136 128 A8 8 0 0 0 120 128 Z" fill="#ff9a5c" fill-rule="evenodd"></path></svg>
       <span aria-hidden="true" style="display: inline-flex; align-items: center; width: calc(8ch + 6px); white-space: pre"><span style="display: inline-grid"><span class="gbase" style="grid-area: 1 / 1; opacity: {{baseOp}}">{{logoText}}</span><span class="gtext {{shineCls}}" style="grid-area: 1 / 1">{{logoText}}</span></span><span class="caret {{caretCls}}"></span></span>
     </a>
@@ -290,7 +302,7 @@ main{overflow-x:clip}
       <a class="navlink" href="#download">Updates</a>
       <a class="navlink" href="#download">Download</a>
     </nav>
-    <a class="pill hdrdl" href="#download">Download for Windows</a>
+    <a class="pill hdrdl" href="https://github.com/Thermoptic/tr3wave" style="height: 34px; min-height: 34px; padding: 0 16px; font-size: 14px; background: linear-gradient(90deg, #ff5a5f, #f50057)">Open source, read every line</a>
   </header>
 
   <main id="top" style="flex: 1; display: flex; flex-direction: column; align-items: center">
@@ -439,10 +451,15 @@ main{overflow-x:clip}
     <section id="how" aria-label="How it works" style="width: 100%; max-width: 1060px; padding: 56px 24px 24px; box-sizing: border-box">
       <div class="steps" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
         <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
-          <button class="stepbtn {{st.btnCls}}" onClick="{{ st.pick }}" aria-pressed="{{ st.active }}">
-            <span class="slabel">{{st.label}}</span>
-            <span class="stitle">{{st.title}}</span>
-          </button>
+          <div class="stepcell">
+            <button class="stepbtn {{st.btnCls}}" onClick="{{ st.pick }}" aria-pressed="{{ st.active }}">
+              <span class="slabel">{{st.label}}</span>
+              <span class="stitle">{{st.title}}</span>
+            </button>
+            <button class="stepnext {{st.arrowCls}}" onClick="{{ st.advance }}" aria-label="Go to the next step" tabindex="{{ st.arrowTab }}">
+              <svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="M3 3l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+          </div>
         </sc-for>
       </div>
 
@@ -462,7 +479,7 @@ main{overflow-x:clip}
         <div class="fgtext fgpop" style="--d: 0s">
           <p class="fgeyebrow">Folders &amp; Groups</p>
           <h2 class="fgh">Your folders are the foundation. Everything else is a rumour.</h2>
-          <p class="fglead">Every folder you add here becomes a branch in the left column. That is the whole structure. No library database, no import wizard, and no “organising” that eats a weekend.</p>
+          <p class="fglead">Every folder you add here becomes a branch in the player. That is the whole structure. No library database, no import wizard, and no “organising” that eats a weekend.</p>
           <ul class="fglist">
             <li><i>1</i><div><b>Adding takes one click</b><span>Press Add folder, pick a folder, done. Need order? Make a group and use Move up, Move down, Into group and Out of group. It is a tree. You have seen one before.</span></div></li>
             <li><i>2</i><div><b>Playlist files are welcome too</b><span>Add a folder full of .m3u and .pls files and they show up in the player straight away. Your old playlists finally have somewhere to live.</span></div></li>
@@ -558,7 +575,7 @@ main{overflow-x:clip}
           <ol class="cpsteps cppop" style="--d: 1.75s" id="cp-steps">
             <li><i>1</i>Pick the device folder</li>
             <li><i>2</i>Choose how files are named</li>
-            <li><i>3</i>Copy 9 files</li>
+            <li><i>3</i>Copy the files</li>
           </ol>
         </div>
       </div>
@@ -803,7 +820,7 @@ class Component extends DCLogic {
       '<div class="cpd-label">SAVE TO</div><div class="cpd-row"><div class="cpd-input"><span class="cpd-path"></span><i class="cpd-caret"></i></div><div class="cpd-btn">Browse…</div></div>' +
       '<div class="cpd-label">FILE NAMES</div><div class="cpd-seg"><button type="button" class="cpseg is-on" data-k="keep" tabindex="-1">Keep filenames</button><button type="button" class="cpseg" data-k="order" tabindex="-1">Playlist order</button></div>' +
       '<div class="cpd-prev"><div class="cppv"><span class="a">Return To Shore.mp3</span><b>→</b><span class="z" data-i="0"></span></div><div class="cppv"><span class="a">Galaxy Lines.mp3</span><b>→</b><span class="z" data-i="1"></span></div></div>' +
-      '<div class="cpd-foot">9 files in the playlist.</div><div class="cpd-actions"><div class="cpd-copy"><span>Copy 9 files</span></div><div class="cpd-btn">Cancel</div></div></div>';
+      '<div class="cpd-foot">9 files in the playlist.</div><div class="cpd-actions"><div class="cpd-copy"><span>Copy the files</span></div><div class="cpd-btn">Cancel</div></div></div>';
     const q = (s) => holder.querySelector(s);
     const path = q('.cpd-path'), copy = q('.cpd-copy'), label = copy.firstChild;
     const zs = holder.querySelectorAll('.z'), segs = holder.querySelectorAll('.cpseg');
@@ -1096,11 +1113,16 @@ class Component extends DCLogic {
     const progress = playing ? Math.min(100, (t / 158) * 100) : 0;
 
     // ----- steps -----
+    // a step is done once its animation has played to the last phase (the last step has no next one)
+    const stepDone = s >= 0 && s < 3 && p >= this.DELAYS[s].length - 1;
     const steps = this.STEPS.map((st, i) => ({
       label: st.label, title: st.title, desc: st.desc,
       active: i === s,
       cls: i === s ? 'active' : '',
-      btnCls: (i === s ? 'active' : '') + (idle && i === 0 ? ' invite' : ''),
+      btnCls: (i === s ? 'active' : '') + (idle && i === 0 ? ' invite' : '') + (stepDone && i === s + 1 ? ' nudge' : ''),
+      arrowCls: stepDone && i === s ? 'show' : '',
+      arrowTab: stepDone && i === s ? 0 : -1,
+      advance: () => this.goStep(i + 1),
       pick: () => this.goStep(i)
     }));
 
