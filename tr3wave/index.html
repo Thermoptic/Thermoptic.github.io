@@ -161,6 +161,32 @@ main{overflow-x:clip}
   #copy .cpd-caret{animation:none}
 }
 
+/* ---------- why tr3wave section ---------- */
+#why *{box-sizing:border-box}
+#why .whysplit{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;align-items:center}
+#why .whyeyebrow{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e8532a;margin:0 0 14px}
+#why .whyquote{margin:0;padding:0;text-align:left}
+#why .whyquote p{margin:0;font-size:clamp(28px,3.9vw,48px);line-height:1.08;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+#why .whyquote span{color:#e8532a;display:block}
+#why .whylead{margin:20px 0 0;font-size:16px;line-height:1.65;color:#4a443f;max-width:46ch}
+#why .rcpt{position:relative;width:100%;max-width:420px;justify-self:center;background:#fff;border:1px solid #e5e5e5;padding:28px 26px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.9;color:#2a2a2a;box-shadow:0 20px 34px -24px rgba(0,0,0,.4)}
+#why .rcpt:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/14px 9px,linear-gradient(225deg,#fff 50%,transparent 50%) 0 0/14px 9px;filter:drop-shadow(0 1px 0 #e5e5e5)}
+#why .rcpt h4{margin:0 0 4px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+#why .rcpt .sub{text-align:center;color:#868686;margin:0 0 12px}
+#why .rcpt .r{display:flex;justify-content:space-between;gap:12px}
+#why .rcpt .r span:last-child{white-space:nowrap}
+#why .rcpt hr{border:0;border-top:1px dashed #bdbdbd;margin:10px 0}
+#why .rcpt .tot{font-weight:600}
+#why .rcpt .good{color:#e8532a;font-weight:600}
+#why .rcpt .thx{text-align:center;color:#868686;margin:10px 0 0}
+@media (max-width:900px){
+  #why .whysplit{grid-template-columns:minmax(0,1fr);gap:40px}
+  #why .rcpt{justify-self:start}
+}
+@media (max-width:760px){
+  #why{padding-top:56px !important}
+}
+
 @media (max-width:760px){
   .navlinks{display:none !important}
   .bigdl{display:none !important}
@@ -387,10 +413,36 @@ main{overflow-x:clip}
     </section>
     </div>
 
+    <!-- WHY TR3WAVE -->
+    <section id="why" aria-label="Why tr3wave" style="width: 100%; max-width: 1060px; margin: 0 auto; padding: 80px 24px 0; box-sizing: border-box">
+      <div class="whysplit">
+        <div class="rcpt" role="img" aria-label="Cover art invoice. Other players, one weekend: 7 hours 35 minutes lost. With tr3wave: 0 hours 0 minutes.">
+          <h4>Cover art invoice</h4>
+          <p class="sub">Other players, one weekend</p>
+          <div class="r"><span>Hunting for the right cover</span><span>4 h 20 min</span></div>
+          <div class="r"><span>Hunting for the wrong cover</span><span>1 h 05 min</span></div>
+          <div class="r"><span>Hunting for any cover</span><span>2 h 10 min</span></div>
+          <div class="r"><span>Grey squares tolerated</span><span>41</span></div>
+          <hr>
+          <div class="r tot"><span>Total lost</span><span>7 h 35 min</span></div>
+          <hr>
+          <div class="r good"><span>With tr3wave</span><span>0 h 00 min</span></div>
+          <p class="thx">Thank you. Please do not come again.</p>
+        </div>
+        <div class="whyside">
+          <p class="whyeyebrow">Why tr3wave</p>
+          <blockquote class="whyquote">
+            <p>No more hunting for the right cover. <span>Or the wrong cover.</span> <span>Or any cover.</span></p>
+          </blockquote>
+          <p class="whylead">Artwork is free, if you don't count the time. tr3wave counts the time, and removed the artwork. Your folders already know what they're called, and that is the entire feature.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- DOWNLOAD -->
-    <section id="download" style="width: 100%; max-width: 1060px; padding: 88px 24px 96px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
-      <h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -.02em; font-weight: 700; max-width: 14ch">Your music. Your folders. Nothing in the way.</h2>
-      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4a443f; max-width: 46ch">tr3wave is a fast, folder-first music player for Windows. Free to try, no account needed.</p>
+    <section id="download" style="width: 100%; max-width: 1060px; padding: 64px 24px 80px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+      <h2 style="margin: 0; font-size: 34px; line-height: 1.15; letter-spacing: -.02em; font-weight: 700; max-width: 26ch">Pick a folder. Press play.</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4a443f; max-width: 46ch">tr3wave is a fast, folder-first music player for Windows. Free to try, no account needed.</p>
       <a class="pill bigdl" href="#top" style="font-size: 17px; padding: 15px 30px">Download for Windows</a>
     </section>
   </main>
