@@ -81,6 +81,26 @@ button{font-family:inherit}
 /* ---------- steps ---------- */
 .stepbtn{appearance:none;background:none;border:0;border-top:2px solid #e3dfda;padding:18px 8px 0;cursor:pointer;text-align:center;color:#1b1917;min-height:44px;transition:border-color .3s}
 .stepbtn:hover .stitle{color:#7f1d12}
+#closing{width:100%;background:#fff}
+#closing .cl-in{max-width:1060px;margin:0 auto;padding:112px 24px 104px;box-sizing:border-box}
+#closing .cl-eb{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c2410c;margin:0 0 22px}
+#closing .cl-h{font-size:clamp(38px,6vw,72px);line-height:1.04;font-weight:800;letter-spacing:-.035em;margin:0 0 28px;max-width:15ch;text-wrap:balance}
+#closing .cl-g{background:linear-gradient(90deg,#ff5a5f,#f50057);-webkit-background-clip:text;background-clip:text;color:transparent}
+#closing .cl-lead{font-size:20px;line-height:1.6;color:#5c554f;max-width:52ch;margin:0 0 64px}
+#closing .cl-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-top:1px solid #dcd8d4;margin-bottom:64px}
+#closing .cl-col{padding:28px 28px 8px 0}
+#closing .cl-col+.cl-col{padding-left:28px;border-left:1px solid #dcd8d4}
+#closing .cl-n{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#c2410c;letter-spacing:.1em;margin:0 0 14px}
+#closing .cl-col h3{font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0 0 10px}
+#closing .cl-col p:last-child{font-size:16px;line-height:1.6;color:#5c554f;margin:0}
+#closing .cl-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#closing .cl-btn{display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 34px;border-radius:999px;font-size:18px;font-weight:600;box-sizing:border-box}
+#closing .cl-btn.p{background:linear-gradient(90deg,#d63a1f,#c4003f);color:#fff;box-shadow:0 14px 26px -12px rgba(196,0,63,.6)}
+#closing .cl-btn.p:hover{filter:brightness(1.08)}
+#closing .cl-btn.s{background:#fff;color:#1b1917;box-shadow:inset 0 0 0 1.5px #cfc9c3}
+#closing .cl-btn.s:hover{box-shadow:inset 0 0 0 1.5px #1b1917}
+#closing .cl-meta{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#6b645e;margin-left:8px}
+#closing svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .stepbtn.active{border-top-color:#d63a1f}
 .stepcell{position:relative;min-width:0}
 .stepcell .stepbtn{width:100%;display:block}
@@ -195,6 +215,10 @@ main{overflow-x:clip}
 }
 @media (max-width:760px){
   #folders,#why,#copy{padding-top:64px !important;padding-bottom:64px !important}
+  #closing .cl-in{padding:64px 24px !important}
+  #closing .cl-col,#closing .cl-col+.cl-col{padding:24px 0 8px;border-left:0}
+  #closing .cl-col+.cl-col{border-top:1px solid #dcd8d4}
+  #closing .cl-btn{width:100%;justify-content:center}
 }
 
 /* ---------- folders & groups section ---------- */
@@ -581,6 +605,24 @@ main{overflow-x:clip}
       </div>
     </section>
     </div>
+
+    <section id="closing" aria-label="Why tr3wave">
+      <div class="cl-in">
+        <p class="cl-eb">The last thing, we promise</p>
+        <h2 class="cl-h">You've been using the <span class="cl-g">wrong music player</span>. You're welcome.</h2>
+        <p class="cl-lead">You won't notice at first. You'll open a folder, press play and wonder why nobody did it like this before. Then one day you'll try your old player again, and you won't be able to go back.</p>
+        <div class="cl-cols">
+          <div class="cl-col"><p class="cl-n">01</p><h3>Your folders finally matter</h3><p>The folder you already keep tidy is the playlist. No importing, no syncing, no library to babysit.</p></div>
+          <div class="cl-col"><p class="cl-n">02</p><h3>Old gadgets get a second life</h3><p>That iPod Shuffle in the drawer? Send it a playlist, in order, with file names it can sort.</p></div>
+          <div class="cl-col"><p class="cl-n">03</p><h3>You stop managing and start listening</h3><p>Every minute you spent rebuilding playlists is a minute of music. Do the maths. Actually, don't. Just press play.</p></div>
+        </div>
+        <div class="cl-cta">
+          <a class="cl-btn p" href="https://github.com/Thermoptic/tr3wave/releases"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download from GitHub</a>
+          <a class="cl-btn s" href="https://github.com/Thermoptic/tr3wave"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>View the code</a>
+          <span class="cl-meta">Windows · Open source</span>
+        </div>
+      </div>
+    </section>
 
     <div id="download" aria-hidden="true"></div>
 
