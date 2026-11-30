@@ -43,7 +43,7 @@ button{font-family:inherit}
 .row .ic{display:flex;align-items:center;color:#e8532a}
 .row .tm{color:#868686}
 .row .no{color:#868686}
-.row.sel{background:#fde6df;border-color:#ee8567}
+.row.sel{background:#fde6df;border-color:transparent}
 .row.play .nm{color:#e8532a}
 .sadd{overflow:hidden;transition:max-height .5s ease,opacity .5s ease}
 .sitem{height:28px;margin:0 8px 2px;padding:0 10px 0 8px;display:flex;align-items:center;gap:8px;border-radius:8px;box-sizing:border-box;font-size:12px;white-space:nowrap;color:#2a2a2a;transition:background-color .3s,color .3s}
@@ -99,7 +99,7 @@ button{font-family:inherit}
 
 /* ---------- copy to device section ---------- */
 main{overflow-x:clip}
-@media screen{.cpband{width:100%;background:#ececec;margin-top:24px}}
+@media screen{.cpband{width:100%;background:#f4f4f4;margin-top:24px}}
 #copy *{box-sizing:border-box}
 #copy .cpgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:80px;align-items:center;text-align:left}
 #copy .cpart{position:relative;height:480px;min-width:0}
@@ -215,7 +215,7 @@ main{overflow-x:clip}
 #folders .fglistbox{background:#fff;border:1px solid #e8532a;border-radius:5px;height:176px;padding:1px;overflow:hidden}
 #folders .fgrow{display:flex;align-items:center;gap:6px;height:22px;padding:0 6px;white-space:nowrap;overflow:hidden;cursor:pointer;border-radius:2px}
 #folders .fgrow:hover{background:#fdf3ef}
-#folders .fgrow.is-sel{background:#fde6df;box-shadow:inset 0 0 0 1px #ee8567}
+#folders .fgrow.is-sel{background:#fde6df}
 #folders .fgrow:focus-visible{outline:2px solid #e8532a;outline-offset:-2px}
 #folders .fgrow .fgico{flex:none}
 #folders .fgrow span{flex:none}
