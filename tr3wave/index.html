@@ -187,6 +187,76 @@ main{overflow-x:clip}
   #why{padding-top:56px !important}
 }
 
+/* ---------- folders & groups section ---------- */
+.fgband{width:100%;background:#f5f5f5;margin-top:56px}
+#folders *{box-sizing:border-box}
+#folders .fggrid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:56px;align-items:center}
+#folders .fgpop{opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0s),transform .8s cubic-bezier(.16,.84,.24,1) var(--d,0s)}
+#folders.is-in .fgpop{opacity:1;transform:none}
+#folders .fgeyebrow{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e8532a;margin:0 0 14px}
+#folders .fgh{margin:0 0 16px;font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+#folders .fglead{margin:0 0 24px;font-size:16px;line-height:1.65;color:#4a443f;max-width:46ch}
+#folders .fglist{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid #e5e5e5}
+#folders .fglist li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #e5e5e5}
+#folders .fglist li>i{flex:none;width:26px;height:26px;border-radius:50%;background:#fde6df;color:#e8532a;display:grid;place-items:center;font-style:normal;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;margin-top:1px}
+#folders .fglist b{display:block;font-size:15px;line-height:1.35;font-weight:600;color:#1b1917;margin-bottom:3px}
+#folders .fglist span{display:block;font-size:14px;line-height:1.55;color:#6b645e}
+#folders .fgquick{background:#f5f5f5;border:1px solid #e5e5e5;border-radius:12px;padding:18px 18px 16px}
+#folders .fgqhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#folders .fgbtn{display:inline-flex;align-items:center;height:32px;padding:0 14px;background:#e8532a;color:#fff;border-radius:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:500}
+#folders .fgnew{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#868686;border:1px solid #dcdcdc;border-radius:999px;padding:2px 9px}
+#folders .fgquick p{margin:0 0 10px;font-size:14px;line-height:1.55;color:#4a443f}
+#folders .fgquick code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#868686}
+#folders .fgstage{min-width:0;border-radius:18px;padding:36px 32px;background:radial-gradient(120% 90% at 100% 0%,#6c4767 0%,rgba(108,71,103,0) 55%),linear-gradient(140deg,#ecaa80 0%,#d9777b 48%,#c46a80 100%)}
+#folders .fgwin{background:#eef2f6;border:1px solid #c7d1dc;border-radius:12px;padding:20px 20px 16px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;line-height:1.4;color:#2a2f36;box-shadow:0 30px 50px -22px rgba(40,20,50,.55),0 8px 18px -8px rgba(40,20,50,.25);user-select:none}
+#folders .fgtitle{font-weight:700;font-size:12.5px;color:#1b2430}
+#folders .fgsub{color:#8a94a0;margin:6px 0 12px}
+#folders .fgtop{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;margin-bottom:16px}
+#folders .fglistbox{background:#fff;border:1px solid #1f78e0;border-radius:5px;height:176px;padding:1px;overflow:hidden}
+#folders .fgrow{display:flex;align-items:center;gap:6px;height:22px;padding:0 6px;white-space:nowrap;overflow:hidden;cursor:pointer;border-radius:2px}
+#folders .fgrow:hover{background:#f1f6fc}
+#folders .fgrow.is-sel{background:#dbe9fb}
+#folders .fgrow:focus-visible{outline:2px solid #1f78e0;outline-offset:-2px}
+#folders .fgrow .fgico{flex:none}
+#folders .fgrow span{flex:none}
+#folders .fgrow em{font-style:normal;margin-left:8px;color:#4b5563;overflow:hidden;text-overflow:ellipsis}
+#folders .fgchild{padding-left:14px}
+#folders .fgbtns{display:grid;gap:5px;align-content:start}
+#folders .fgbtns span{display:flex;align-items:center;justify-content:center;height:22px;background:#e1e8ef;border-radius:5px;font-size:11.5px;white-space:nowrap}
+#folders .fglabel{font-size:10.5px;letter-spacing:.06em;color:#8a94a0;margin:0 0 6px 2px}
+#folders .fgcard{background:#f7f9fb;border:1px solid #dde5ec;border-radius:9px;margin-bottom:14px}
+#folders .fgfield{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 14px;border-top:1px solid #e4eaf0}
+#folders .fgfield:first-child{border-top:0}
+#folders .fgfield b{display:block;font-weight:500;color:#1b2430}
+#folders .fgfield small{display:block;color:#8a94a0;font-size:11.5px}
+#folders .fginput{flex:0 0 52%;min-width:0;height:26px;display:flex;align-items:center;padding:0 9px;background:#fff;border:1px solid #d5dee7;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#folders .fgsw{flex:none;width:38px;height:22px;border:0;border-radius:11px;background:#d7dee6;position:relative;cursor:pointer;padding:0;transition:background .2s}
+#folders .fgsw:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+#folders .fgsw.is-on{background:#1f78e0}
+#folders .fgsw.is-on:after{transform:translateX(16px)}
+#folders .fgsw:focus-visible{outline:2px solid #1f78e0;outline-offset:2px}
+#folders .fgsw:disabled{cursor:default}
+#folders .fgoff b,#folders .fgoff small{color:#a3acb7}
+#folders .fghint{color:#8a94a0;margin:0 0 12px 2px}
+#folders .fgfoot{display:flex;justify-content:flex-end;gap:8px}
+#folders .fgb{display:inline-flex;align-items:center;justify-content:center;height:26px;min-width:70px;padding:0 14px;background:#e1e8ef;border-radius:6px}
+#folders .fgb.fgok{background:#1f78e0;color:#fff}
+@media (max-width:900px){
+  #folders .fggrid{grid-template-columns:minmax(0,1fr);gap:36px}
+}
+@media (max-width:560px){
+  #folders .fgstage{padding:18px 12px;border-radius:14px}
+  #folders .fgwin{padding:14px 12px 12px}
+  #folders .fgtop{grid-template-columns:minmax(0,1fr)}
+  #folders .fgbtns{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #folders .fgbtns span{font-size:10.5px}
+  #folders .fgfield{flex-wrap:wrap}
+  #folders .fginput{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  #folders .fgpop{transition:none}
+}
+
 @media (max-width:760px){
   .navlinks{display:none !important}
   .bigdl{display:none !important}
@@ -439,12 +509,63 @@ main{overflow-x:clip}
       </div>
     </section>
 
-    <!-- DOWNLOAD -->
-    <section id="download" style="width: 100%; max-width: 1060px; padding: 64px 24px 80px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
-      <h2 style="margin: 0; font-size: 34px; line-height: 1.15; letter-spacing: -.02em; font-weight: 700; max-width: 26ch">Pick a folder. Press play.</h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4a443f; max-width: 46ch">tr3wave is a fast, folder-first music player for Windows. Free to try, no account needed.</p>
-      <a class="pill bigdl" href="#top" style="font-size: 17px; padding: 15px 30px">Download for Windows</a>
+    <!-- FOLDERS & GROUPS -->
+    <div class="fgband">
+    <section id="folders" aria-label="Folders and groups" style="width: 100%; max-width: 1060px; margin: 0 auto; padding: 96px 24px 96px; box-sizing: border-box">
+      <div class="fggrid">
+        <div class="fgtext fgpop" style="--d: 0s">
+          <p class="fgeyebrow">Folders &amp; Groups</p>
+          <h2 class="fgh">Your folders are the foundation. Everything else is a rumour.</h2>
+          <p class="fglead">Every folder you add here becomes a branch in the left column. That is the whole structure. No library database, no import wizard, and no “organising” that eats a weekend.</p>
+          <ul class="fglist">
+            <li><i>1</i><div><b>Adding takes one click</b><span>Press Add folder, pick a folder, done. Need order? Make a group and use Move up, Move down, Into group and Out of group. It is a tree. You have seen one before.</span></div></li>
+            <li><i>2</i><div><b>Playlist files are welcome too</b><span>Add a folder full of .m3u and .pls files and they show up in the player straight away. Your old playlists finally have somewhere to live.</span></div></li>
+            <li><i>3</i><div><b>Bookmarks and History, if you want them</b><span>Two switches. On or off. No settings page about the settings page.</span></div></li>
+          </ul>
+          <div class="fgquick">
+            <div class="fgqhead"><span class="fgbtn">Create Quick Playlist</span><span class="fgnew">built in</span></div>
+            <p>One click saves whatever is in the playlist right now as an .m3u file in your playlist folder. No dialog, no naming ceremony. We trust you.</p>
+            <code>→ D:\Music\Playlists</code>
+          </div>
+        </div>
+
+        <div class="fgstage fgpop" style="--d: .25s">
+          <div class="fgwin" id="fgwin">
+            <div class="fgtitle">Folders &amp; Groups</div>
+            <div class="fgsub">What the left column shows, and in what order.</div>
+            <div class="fgtop">
+              <div class="fglistbox" role="listbox" aria-label="Folders">
+                <div class="fgrow is-sel" role="option" tabindex="0" data-name="Velvet Static - Reruns" data-path="D:\Music\Velvet Static - Reruns"><svg class="fgico" width="13" height="11" viewBox="0 0 13 11" aria-hidden="true"><path d="M.5 1.700C.5 1.100 1 .6 1.600.6h3l1.200 1.300h5.600c.6 0 1.100.5 1.100 1.100v5.900c0 .6-.5 1.100-1.100 1.100H1.600C1 10 .5 9.500.5 8.900z" fill="#1f78e0"></path></svg><span>Velvet Static - Reruns</span><em>D:\Music\Velvet Static - Reruns</em></div>
+                <div class="fgrow" role="option" tabindex="0" data-name="Basement Beats" data-path=""><svg class="fgico" width="13" height="11" viewBox="0 0 13 11" aria-hidden="true"><path d="M.9 1.700C.9 1.200 1.300.9 1.800.9h2.900l1.200 1.300h5.300c.5 0 .9.4.9.9v5.800c0 .5-.4.9-.9.9H1.800c-.5 0-.9-.4-.9-.9z" fill="none" stroke="#2a2f36" stroke-width="1.100"></path></svg><span>Basement Beats</span></div>
+                <div class="fgrow fgchild" role="option" tabindex="0" data-name="Low Tide Radio" data-path="D:\Music\Low Tide Radio"><svg class="fgico" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M1 0v7h7" fill="none" stroke="#1f78e0" stroke-width="1"></path></svg><span>Low Tide Radio</span><em>D:\Music\Low Tide Radio</em></div>
+                <div class="fgrow" role="option" tabindex="0" data-name="My Playlists" data-path="D:\Music\Playlists"><svg class="fgico" width="13" height="11" viewBox="0 0 13 11" aria-hidden="true"><path d="M.5 1.700C.5 1.100 1 .6 1.600.6h3l1.200 1.300h5.600c.6 0 1.100.5 1.100 1.100v5.900c0 .6-.5 1.100-1.100 1.100H1.600C1 10 .5 9.500.5 8.900z" fill="#1f78e0"></path></svg><span>My Playlists</span><em>D:\Music\Playlists</em></div>
+                <div class="fgrow" role="option" tabindex="0" data-name="Bookmarks" data-path=""><svg class="fgico" width="13" height="11" viewBox="0 0 13 11" aria-hidden="true"><path d="M.5 1.700C.5 1.100 1 .6 1.600.6h3l1.200 1.300h5.600c.6 0 1.100.5 1.100 1.100v5.900c0 .6-.5 1.100-1.100 1.100H1.600C1 10 .5 9.500.5 8.900z" fill="#1f78e0"></path></svg><span>Bookmarks</span><em>(your bookmarks)</em></div>
+                <div class="fgrow" role="option" tabindex="0" data-name="History" data-path=""><svg class="fgico" width="13" height="11" viewBox="0 0 13 11" aria-hidden="true"><path d="M.5 1.700C.5 1.100 1 .6 1.600.6h3l1.200 1.300h5.600c.6 0 1.100.5 1.100 1.100v5.900c0 .6-.5 1.100-1.100 1.100H1.600C1 10 .5 9.500.5 8.900z" fill="#1f78e0"></path></svg><span>History</span><em>(what you played lately)</em></div>
+              </div>
+              <div class="fgbtns" aria-hidden="true">
+                <span>Add folder</span><span>Add group</span><span>Remove</span><span>Move up</span><span>Move down</span><span>Into group</span><span>Out of group</span>
+              </div>
+            </div>
+            <div class="fglabel">PICKED ROW</div>
+            <div class="fgcard">
+              <div class="fgfield"><div><b>Name</b><small>How it is written in the column</small></div><div class="fginput" id="fg-name">Velvet Static - Reruns</div></div>
+              <div class="fgfield"><div><b>Path</b><small>The folder on disk</small></div><div class="fginput" id="fg-path">D:\Music\Velvet Static - Reruns</div></div>
+            </div>
+            <div class="fglabel">ALSO IN THE COLUMN</div>
+            <div class="fgcard">
+              <div class="fgfield"><div><b>Bookmarks folder</b><small>The tracks you have bookmarked</small></div><button type="button" class="fgsw is-on" aria-pressed="true" aria-label="Bookmarks folder"></button></div>
+              <div class="fgfield"><div><b>History folder</b><small>What you played lately</small></div><button type="button" class="fgsw is-on" aria-pressed="true" aria-label="History folder"></button></div>
+              <div class="fgfield fgoff"><div><b>Playlist folder</b><small>My Playlists: the folder of your saved playlists</small></div><button type="button" class="fgsw" disabled aria-label="Playlist folder"></button></div>
+            </div>
+            <div class="fghint">First set a Default Playlist Location under Preferences &gt; Media Library.</div>
+            <div class="fgfoot"><span class="fgb">Apply</span><span class="fgb fgok">OK</span><span class="fgb">Cancel</span></div>
+          </div>
+        </div>
+      </div>
     </section>
+    </div>
+    <div id="download" aria-hidden="true"></div>
+
   </main>
 
   <footer style="width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 24px 40px; box-sizing: border-box; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid #ece8e4; font-size: 14px; color: #6b645e">
@@ -665,6 +786,7 @@ class Component extends DCLogic {
     this.startTyping();
     this.startSilk();
     this.startCopy();
+    this.startFolders();
   }
 
   // "Copy playlist to device" section: windows fly in on scroll, then the dialog plays a copy
@@ -731,6 +853,41 @@ class Component extends DCLogic {
       io.observe(root);
     } else {
       start();
+    }
+  }
+
+  // Folders & Groups section: fades in on scroll, rows and switches in the window are clickable
+  startFolders() {
+    const root = document.getElementById('folders');
+    if (!root) return;
+    const nameEl = document.getElementById('fg-name');
+    const pathEl = document.getElementById('fg-path');
+    const rows = root.querySelectorAll('.fgrow');
+    const pick = (row) => {
+      rows.forEach((r) => r.classList.toggle('is-sel', r === row));
+      nameEl.textContent = row.getAttribute('data-name');
+      pathEl.textContent = row.getAttribute('data-path') || '\u2014';
+    };
+    rows.forEach((r) => {
+      r.addEventListener('click', () => pick(r));
+      r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r); } });
+    });
+    root.querySelectorAll('.fgsw').forEach((b) => {
+      if (b.disabled) return;
+      b.addEventListener('click', () => {
+        const on = !b.classList.contains('is-on');
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+    const show = () => root.classList.add('is-in');
+    if (window.IntersectionObserver) {
+      const io = new IntersectionObserver((es) => {
+        if (es[0].isIntersecting) { io.disconnect(); show(); }
+      }, { threshold: 0.15 });
+      io.observe(root);
+    } else {
+      show();
     }
   }
 
