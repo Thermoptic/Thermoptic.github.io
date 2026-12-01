@@ -84,28 +84,31 @@ button{font-family:inherit}
 .stepbtn:hover .stitle{color:#7f1d12}
 #portable{width:100%;color:#fff;background:linear-gradient(115deg,#ff5a5f,#f50057 55%,#c4003f);background-size:160% 160%;animation:ptdrift 12s ease-in-out infinite alternate;position:relative;overflow:hidden}
 @keyframes ptdrift{from{background-position:0% 40%}to{background-position:100% 60%}}
-#portable .pt-in{max-width:1060px;margin:0 auto;padding:104px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:48px 56px;position:relative;z-index:1}
-#portable .pt-t{flex:1 1 380px;min-width:0}
-#portable .pt-eb{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 22px;opacity:.9}
-#portable .pt-h{font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.04em;margin:0 0 24px;max-width:11ch}
-#portable .pt-lead{font-size:19px;line-height:1.6;max-width:44ch;margin:0;opacity:.96}
-#portable .pt-win{flex:0 1 480px;width:100%;background:#fff;color:#1b1917;border-radius:16px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 40px 60px -32px rgba(60,0,20,.65);overflow:hidden;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px}
-#portable .pt-tb{height:44px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#f6f6f6;border-bottom:1px solid #e5e5e5;color:#5c554f;font-size:13px}
-#portable .pt-bd{padding:18px 18px 8px}
-#portable .pt-it{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,90,95,.12),rgba(245,0,87,.1));box-shadow:inset 0 0 0 1.5px #f50057}
-#portable .pt-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(90deg,#ff5a5f,#f50057)}
+#portable .pt-in{max-width:1060px;margin:0 auto;padding:96px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:48px 56px}
+#portable .pt-t{flex:1 1 400px;min-width:0}
+#portable .pt-eb{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;opacity:.9}
+#portable .pt-h{font-size:clamp(34px,4.4vw,44px);line-height:1.06;font-weight:800;letter-spacing:-.04em;margin:0 0 20px;max-width:14ch;text-wrap:balance}
+#portable .pt-lead{font-size:15px;line-height:1.65;margin:0 0 14px;max-width:52ch;opacity:.96}
+#portable .pt-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#portable .pt-chips span{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px}
+#portable .pt-chips svg{width:13px;height:13px;stroke-width:2.8}
+#portable .pt-win{flex:0 1 430px;width:100%;background:#fff;color:#1b1917;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 36px 56px -30px rgba(60,0,20,.65);overflow:hidden;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px}
+#portable .pt-tb{height:38px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#f6f6f6;border-bottom:1px solid #e5e5e5;color:#5c554f;font-size:12px}
+#portable .pt-tb svg{width:16px;height:16px}
+#portable .pt-bd{padding:14px 14px 6px}
+#portable .pt-it{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:10px;margin-bottom:8px;background:linear-gradient(90deg,rgba(255,90,95,.12),rgba(245,0,87,.1));box-shadow:inset 0 0 0 1.5px #f50057}
+#portable .pt-ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;background:linear-gradient(90deg,#ff5a5f,#f50057)}
+#portable .pt-ic svg{width:18px;height:18px;stroke:#fff}
 #portable .pt-nm{font-weight:500}
-#portable .pt-sub{font-size:12px;color:#6b645e;margin-top:3px}
-#portable .pt-tag{margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c4003f;background:#ffe1e8;border-radius:999px;padding:4px 10px;white-space:nowrap}
-#portable .pt-link{height:26px;margin:-4px 0 6px 33px;border-left:2px dashed #f50057;animation:ptdash 1.2s linear infinite}
-@keyframes ptdash{0%,100%{border-left-color:#f50057}50%{border-left-color:#ffb3c4}}
-#portable .pt-ft{display:flex;align-items:center;gap:10px;padding:14px 22px;background:#f6f6f6;border-top:1px solid #e5e5e5;color:#5c554f;font-size:13px}
-#portable .pt-dot{width:9px;height:9px;border-radius:50%;background:#16a34a;flex:none;animation:ptping 2s ease-in-out infinite}
+#portable .pt-sub{font-size:11px;color:#6b645e;margin-top:2px}
+#portable .pt-tag{margin-left:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#c4003f;background:#ffe1e8;border-radius:999px;padding:3px 9px;white-space:nowrap}
+#portable .pt-child{display:flex;align-items:center;gap:8px;padding:6px 13px 6px 56px;color:#6b645e;font-size:12px}
+#portable .pt-child svg{width:14px;height:14px}
+#portable .pt-ft{display:flex;align-items:center;gap:8px;padding:11px 18px;background:#f6f6f6;border-top:1px solid #e5e5e5;color:#5c554f;font-size:12px}
+#portable .pt-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;flex:none;animation:ptping 2s ease-in-out infinite}
 @keyframes ptping{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}50%{box-shadow:0 0 0 7px rgba(22,163,74,0)}}
 #portable svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#portable .pt-ic svg{width:22px;height:22px;stroke:#fff}
-#portable .pt-tb svg{width:18px;height:18px}
-@media (prefers-reduced-motion:reduce){#portable,#portable .pt-link,#portable .pt-dot{animation:none}}
+@media (prefers-reduced-motion:reduce){#portable,#portable .pt-dot{animation:none}}
 #closing{width:100%;background:#fff;position:relative;overflow-x:clip}
 #closing .cl-in{max-width:1060px;margin:0 auto;padding:112px 24px 104px;box-sizing:border-box;position:relative}
 #closing .cl-hero{position:relative}
@@ -553,17 +556,24 @@ main{overflow-x:clip}
       <div class="pt-in">
         <div class="pt-t">
           <p class="pt-eb">Portable</p>
-          <h2 class="pt-h">Good news! tr3wave is portable.</h2>
-          <p class="pt-lead">Put it on a USB stick and take it anywhere. Even better, there is already a folder called /PortableMusic waiting for you. Toss in your favorite songs, or whole folders, and you are done. That's it. No step four. We looked.</p>
+          <h2 class="pt-h">Great news, tr3wave is portable!</h2>
+          <p class="pt-lead">Portable means more than just running from a USB stick. Everything stays in one place. Your music, settings and playlists travel together. No installation, no files scattered across your system, no registry clutter and no leftovers. Back it up by copying a folder. Move it to another PC and pick up where you left off. When you're done, just delete it. No uninstall wizard, no digital mess.</p>
+          <p class="pt-lead">Copy tr3wave to a USB stick or stash it in your favorite folder. Take it wherever you go, plug it into any Windows PC and your player, music and playlists are ready to roll. Same tunes, different desk. No strings attached (except your headphones).</p>
+          <div class="pt-chips">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Runs from the stick</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Songs or folders</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Any Windows PC</span>
+          </div>
         </div>
         <div class="pt-win">
           <div class="pt-tb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"></rect><path d="M9 7h6"></path></svg>USB drive (E:)</div>
           <div class="pt-bd">
             <div class="pt-it"><div class="pt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle></svg></div><div><div class="pt-nm">tr3wave</div><div class="pt-sub">the player</div></div><span class="pt-tag">Portable</span></div>
-            <div class="pt-link"></div>
-            <div class="pt-it"><div class="pt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div><div><div class="pt-nm">PortableMusic</div><div class="pt-sub">already there, just add songs</div></div><span class="pt-tag">Comes along</span></div>
+            <div class="pt-it"><div class="pt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div><div><div class="pt-nm">PortableMusic</div><div class="pt-sub">already there</div></div><span class="pt-tag">Comes along</span></div>
+            <div class="pt-child"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v10a2 2 0 0 0 2 2h9"></path></svg>Summer Mix</div>
+            <div class="pt-child"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v10a2 2 0 0 0 2 2h9"></path></svg>Road Trip</div>
           </div>
-          <div class="pt-ft"><span class="pt-dot"></span>Songs and folders welcome. Then you are done.</div>
+          <div class="pt-ft"><span class="pt-dot"></span>Songs and folders welcome. Then you're done.</div>
         </div>
       </div>
     </section>
