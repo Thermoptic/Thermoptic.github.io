@@ -233,23 +233,19 @@ main{overflow-x:clip}
 #folders .fgeyebrow{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--acc-g);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;margin:0 0 14px}
 #folders .fgh{margin:0 0 16px;font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
 #folders .fglead{margin:0 0 24px;font-size:16px;line-height:1.65;color:#4a443f;max-width:46ch}
-#folders .fglist{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid #e5e5e5}
-#folders .fglist li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #e5e5e5}
-#folders .fglist li>i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc-tint);color:var(--acc);display:grid;place-items:center;font-style:normal;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;margin-top:1px}
-#folders .fglist b{display:block;font-size:15px;line-height:1.35;font-weight:600;color:#1b1917;margin-bottom:3px}
-#folders .fglist span{display:block;font-size:14px;line-height:1.55;color:#6b645e}
-#folders .fgquick{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:18px 18px 16px;box-shadow:0 10px 22px -16px rgba(0,0,0,.25)}
-#folders .fgqhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-#folders .fgbtn{display:inline-flex;align-items:center;height:32px;padding:0 14px;background:var(--acc-g);color:#fff;border-radius:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:500}
-#folders .fgnew{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#868686;border:1px solid #dcdcdc;border-radius:999px;padding:2px 9px}
-#folders .fgquick p{margin:0 0 10px;font-size:14px;line-height:1.55;color:#4a443f}
-#folders .fgquick code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#868686}
+#folders .fgh{font-weight:800;letter-spacing:-.035em}
+#folders .fgg{background:var(--acc-g);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .06em;margin:0 -.08em -.06em}
+#folders .fgq{margin:0 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#c4003f}
+#folders .fga{margin:0 0 18px;font-size:15px;line-height:1.6;color:#4a443f;max-width:46ch}
+#folders .fghow{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 10px 22px -16px rgba(0,0,0,.3);display:grid;gap:10px;margin-top:6px}
+#folders .fghow div{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#4a443f}
+#folders .fghow i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc-g);color:#fff;display:grid;place-items:center;font-style:normal;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}
+#folders .fghow b{color:#1b1917;font-weight:600}
 #folders .fgstage{min-width:0;border-radius:18px;padding:36px 32px;background:radial-gradient(120% 90% at 100% 0%,#6c4767 0%,rgba(108,71,103,0) 55%),linear-gradient(140deg,#ecaa80 0%,#d9777b 48%,#c46a80 100%)}
 #folders .fgwin{background:#f2f2f2;border:1px solid #d9d9d9;border-radius:12px;padding:20px 20px 16px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;line-height:1.4;color:#2a2a2a;box-shadow:0 30px 50px -22px rgba(40,20,50,.55),0 8px 18px -8px rgba(40,20,50,.25);user-select:none}
 #folders .fgtitle{font-weight:700;font-size:12.5px;color:#1b1b1b}
 #folders .fgsub{color:#868686;margin:6px 0 12px}
 #folders .fgtop{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;margin-bottom:16px}
-#folders .fglistbox{background:#fff;border:1px solid var(--acc);border-radius:5px;height:176px;padding:1px;overflow:hidden}
 #folders .fgrow{display:flex;align-items:center;gap:6px;height:22px;padding:0 6px;white-space:nowrap;overflow:hidden;cursor:pointer;border-radius:2px}
 #folders .fgrow:hover{background:#fdf3ef}
 #folders .fgrow.is-sel{background:var(--acc-tint)}
@@ -505,17 +501,15 @@ main{overflow-x:clip}
       <div class="fggrid">
         <div class="fgtext fgpop" style="--d: 0s">
           <p class="fgeyebrow">Folders &amp; Groups</p>
-          <h2 class="fgh">Your folders are the foundation. Everything else is a rumour.</h2>
-          <p class="fglead">Every folder you add here becomes a branch in the player. That is the whole structure. No library database, no import wizard, and no “organising” that eats a weekend.</p>
-          <ul class="fglist">
-            <li><i>1</i><div><b>Adding takes one click</b><span>Press Add folder, pick a folder, done. Need order? Make a group and use Move up, Move down, Into group and Out of group. It is a tree. You have seen one before.</span></div></li>
-            <li><i>2</i><div><b>Playlist files are welcome too</b><span>Add a folder full of .m3u and .pls files and they show up in the player straight away. Your old playlists finally have somewhere to live.</span></div></li>
-            <li><i>3</i><div><b>Bookmarks and History, if you want them</b><span>Two switches. On or off. No settings page about the settings page.</span></div></li>
-          </ul>
-          <div class="fgquick">
-            <div class="fgqhead"><span class="fgbtn">Create Quick Playlist</span><span class="fgnew">built in</span></div>
-            <p>One click saves whatever is in the playlist right now as an .m3u file in your playlist folder. No dialog, no naming ceremony. We trust you.</p>
-            <code>→ D:\Music\Playlists</code>
+          <h2 class="fgh">A music player that treats a folder like a <span class="fgg">playlist.</span></h2>
+          <p class="fglead">That's the whole idea. You already sorted your music into folders years ago, probably while watching something. tr3wave just plays them, instead of making you start over in a library.</p>
+          <p class="fgq">Who's it for?</p>
+          <p class="fga">Anyone with a tidy music folder and strong opinions about it. People who'd rather press play than edit tags. People who still own a USB stick and aren't ashamed of it.</p>
+          <p class="fgq">How hard is it?</p>
+          <div class="fghow">
+            <div><i>1</i><span><b>Add a folder.</b> Press Add folder, pick one. Done.</span></div>
+            <div><i>2</i><span><b>Tidy up, if you feel like it.</b> Make a group, then move folders in and out of it.</span></div>
+            <div><i>3</i><span><b>There is no step 3.</b> It's a tree. You've seen one before.</span></div>
           </div>
         </div>
 
