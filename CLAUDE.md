@@ -3,7 +3,7 @@
 Live: https://thermoptic.github.io – publiceras av GitHub Pages från `main` i https://github.com/Thermoptic/Thermoptic.github.io.
 
 ## Struktur
-- Statisk sida: bara `index.html` (inline CSS, ingen build, inget ramverk) plus `icon-thelastfolder.png`, `icon-hotlinedirectory.png` och `icon-hide-icons-plus.png` i rotmappen.
+- Statisk sida: bara `index.html` (inline CSS, ingen build, inget ramverk) plus `icon-thelastfolder.png`, `icon-hotlinedirectory.png`, `icon-hide-icons-plus.png` och `icon-tr3wave.png` i rotmappen. Mappen `tr3wave/` är tr3waves egen produktsida (egen session, rör den inte härifrån)..
 - Testa genom att öppna `index.html` direkt i webbläsaren.
 
 ## Design
@@ -18,11 +18,12 @@ Live: https://thermoptic.github.io – publiceras av GitHub Pages från `main` i
 - Versionsrad: `data-repo` på varje `<section>`; ett inbäddat skript hämtar senaste releasen från GitHubs API (`/releases`, inkl. prereleases, cache 1 h i localStorage) och skriver över `.ver` och `.date`. Den statiska texten i HTML är reserv (privata repon som HotlineDirectory ger 404 och behåller den).
 
 ## Program just nu
-TheLastFolder, HotlineDirectory, Hide-Icons-Plus. (tr3wave är borttaget från sidan.)
+TheLastFolder, HotlineDirectory, Hide-Icons-Plus och tr3wave (längst ner).
 - Ikonerna är kopior av bilden högst upp i varje programs README. HotlineDirectory-ikonen kommer från `Icons/bubblegum_ikoner/bubblegum_64x64_4x.png` i dess repo.
-- HotlineDirectory- och Hide-Icons-Plus-ikonerna använder `image-rendering: pixelated` (klassen `.px`).
+- HotlineDirectory-, Hide-Icons-Plus- och tr3wave-ikonerna använder `image-rendering: pixelated` (klassen `.px`).
 
 ## Känd status som behöver fixas senare
+- tr3wave: repot https://github.com/Thermoptic/tr3wave är privat (404 för besökare) och har inga releaser; v0.1.0 · 2026-12-01 och `tr3wave.exe` är platshållare/gissade. Produktsidan https://thermoptic.github.io/tr3wave/ är publik och länkas i beskrivningen.
 - HotlineDirectory har inga releaser: version/datum (v0.4.1 · 2026-11-28) är platshållare och .exe-länken är `#`.
 - HotlineDirectory är ett privat repo: repo.github-länken ger 404 för besökare. Beskrivningen är den gamla HotlineJump-texten.
 - Filnamnen `TheLastFolder.exe`, `HotlineDirectory.exe` och `HideIconsPlus.exe` är gissade och ska matcha de riktiga filerna i varje release.
