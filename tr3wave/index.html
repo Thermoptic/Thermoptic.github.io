@@ -82,6 +82,30 @@ button{font-family:inherit}
 /* ---------- steps ---------- */
 .stepbtn{appearance:none;background:none;border:0;border-top:2px solid #e3dfda;padding:18px 8px 0;cursor:pointer;text-align:center;color:#1b1917;min-height:44px;transition:border-color .3s}
 .stepbtn:hover .stitle{color:#7f1d12}
+#portable{width:100%;color:#fff;background:linear-gradient(115deg,#ff5a5f,#f50057 55%,#c4003f);background-size:160% 160%;animation:ptdrift 12s ease-in-out infinite alternate;position:relative;overflow:hidden}
+@keyframes ptdrift{from{background-position:0% 40%}to{background-position:100% 60%}}
+#portable .pt-in{max-width:1060px;margin:0 auto;padding:104px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:48px 56px;position:relative;z-index:1}
+#portable .pt-t{flex:1 1 380px;min-width:0}
+#portable .pt-eb{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 22px;opacity:.9}
+#portable .pt-h{font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.04em;margin:0 0 24px;max-width:11ch}
+#portable .pt-lead{font-size:19px;line-height:1.6;max-width:44ch;margin:0;opacity:.96}
+#portable .pt-win{flex:0 1 480px;width:100%;background:#fff;color:#1b1917;border-radius:16px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 40px 60px -32px rgba(60,0,20,.65);overflow:hidden;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px}
+#portable .pt-tb{height:44px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#f6f6f6;border-bottom:1px solid #e5e5e5;color:#5c554f;font-size:13px}
+#portable .pt-bd{padding:18px 18px 8px}
+#portable .pt-it{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,90,95,.12),rgba(245,0,87,.1));box-shadow:inset 0 0 0 1.5px #f50057}
+#portable .pt-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(90deg,#ff5a5f,#f50057)}
+#portable .pt-nm{font-weight:500}
+#portable .pt-sub{font-size:12px;color:#6b645e;margin-top:3px}
+#portable .pt-tag{margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c4003f;background:#ffe1e8;border-radius:999px;padding:4px 10px;white-space:nowrap}
+#portable .pt-link{height:26px;margin:-4px 0 6px 33px;border-left:2px dashed #f50057;animation:ptdash 1.2s linear infinite}
+@keyframes ptdash{0%,100%{border-left-color:#f50057}50%{border-left-color:#ffb3c4}}
+#portable .pt-ft{display:flex;align-items:center;gap:10px;padding:14px 22px;background:#f6f6f6;border-top:1px solid #e5e5e5;color:#5c554f;font-size:13px}
+#portable .pt-dot{width:9px;height:9px;border-radius:50%;background:#16a34a;flex:none;animation:ptping 2s ease-in-out infinite}
+@keyframes ptping{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}50%{box-shadow:0 0 0 7px rgba(22,163,74,0)}}
+#portable svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#portable .pt-ic svg{width:22px;height:22px;stroke:#fff}
+#portable .pt-tb svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){#portable,#portable .pt-link,#portable .pt-dot{animation:none}}
 #closing{width:100%;background:#fff;position:relative;overflow-x:clip}
 #closing .cl-in{max-width:1060px;margin:0 auto;padding:112px 24px 104px;box-sizing:border-box;position:relative}
 #closing .cl-hero{position:relative}
@@ -198,36 +222,6 @@ main{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){
   #copy .cpfly,#copy .cppop{transition:none}
   #copy .cpd-caret{animation:none}
-}
-
-/* ---------- why tr3wave section ---------- */
-#why *{box-sizing:border-box}
-#why .whysplit{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;align-items:center}
-#why .whyeyebrow{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--acc-g);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;margin:0 0 14px}
-#why .whyquote{margin:0;padding:0;text-align:left}
-#why .whyquote p{margin:0;font-size:clamp(28px,3.9vw,48px);line-height:1.08;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
-#why .whyquote span{background:var(--acc-g);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;width:fit-content}
-#why .whylead{margin:20px 0 0;font-size:16px;line-height:1.65;color:#4a443f;max-width:46ch}
-#why .rcpt{position:relative;width:100%;max-width:420px;justify-self:center;background:#fff;border:1px solid #e5e5e5;padding:28px 26px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.9;color:#2a2a2a;box-shadow:0 20px 34px -24px rgba(0,0,0,.4)}
-#why .rcpt:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/14px 9px,linear-gradient(225deg,#fff 50%,transparent 50%) 0 0/14px 9px;filter:drop-shadow(0 1px 0 #e5e5e5)}
-#why .rcpt h4{margin:0 0 4px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-#why .rcpt .sub{text-align:center;color:#868686;margin:0 0 12px}
-#why .rcpt .r{display:flex;justify-content:space-between;gap:12px}
-#why .rcpt .r span:last-child{white-space:nowrap}
-#why .rcpt hr{border:0;border-top:1px dashed #bdbdbd;margin:10px 0}
-#why .rcpt .tot{font-weight:600}
-#why .rcpt .good{background:var(--acc-g);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
-#why .rcpt .thx{text-align:center;color:#868686;margin:10px 0 0}
-@media (max-width:900px){
-  #why .whysplit{grid-template-columns:minmax(0,1fr);gap:40px}
-  #why .rcpt{justify-self:start}
-}
-@media (max-width:760px){
-  #folders,#why,#copy{padding-top:64px !important;padding-bottom:64px !important}
-  #closing .cl-in{padding:64px 24px !important}
-  #closing .cl-col,#closing .cl-col+.cl-col{padding:24px 0 8px;border-left:0}
-  #closing .cl-col+.cl-col{border-top:1px solid #dcd8d4}
-  #closing .cl-btn{width:100%;justify-content:center}
 }
 
 /* ---------- folders & groups section ---------- */
@@ -560,28 +554,22 @@ main{overflow-x:clip}
       </div>
     </section>
     </div>
-    <!-- WHY TR3WAVE -->
-    <section id="why" aria-label="Why tr3wave" style="width: 100%; max-width: 1060px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box">
-      <div class="whysplit">
-        <div class="rcpt" role="img" aria-label="Cover art invoice. Other players, one weekend: 7 hours 35 minutes lost. With tr3wave: 0 hours 0 minutes.">
-          <h4>Cover art invoice</h4>
-          <p class="sub">Other players, one weekend</p>
-          <div class="r"><span>Hunting for the right cover</span><span>4 h 20 min</span></div>
-          <div class="r"><span>Hunting for the wrong cover</span><span>1 h 05 min</span></div>
-          <div class="r"><span>Hunting for any cover</span><span>2 h 10 min</span></div>
-          <div class="r"><span>Grey squares tolerated</span><span>41</span></div>
-          <hr>
-          <div class="r tot"><span>Total lost</span><span>7 h 35 min</span></div>
-          <hr>
-          <div class="r good"><span>With tr3wave</span><span>0 h 00 min</span></div>
-          <p class="thx">Thank you. Please do not come again.</p>
+    <!-- PORTABLE -->
+    <section id="portable" aria-label="Portable">
+      <div class="pt-in">
+        <div class="pt-t">
+          <p class="pt-eb">Portable</p>
+          <h2 class="pt-h">Good news! tr3wave is portable.</h2>
+          <p class="pt-lead">Put it on a USB stick and take it anywhere. Even better, there is already a folder called /PortableMusic waiting for you. Toss in your favorite songs, or whole folders, and you are done. That's it. No step four. We looked.</p>
         </div>
-        <div class="whyside">
-          <p class="whyeyebrow">Why tr3wave</p>
-          <blockquote class="whyquote">
-            <p>No more hunting for the right cover. <span>Or the wrong cover.</span> <span>Or any cover.</span></p>
-          </blockquote>
-          <p class="whylead">Artwork is free, if you don't count the time. tr3wave counts the time, and removed the artwork. Your folders already know what they're called, and that is the entire feature.</p>
+        <div class="pt-win">
+          <div class="pt-tb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"></rect><path d="M9 7h6"></path></svg>USB drive (E:)</div>
+          <div class="pt-bd">
+            <div class="pt-it"><div class="pt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle></svg></div><div><div class="pt-nm">tr3wave</div><div class="pt-sub">the player</div></div><span class="pt-tag">Portable</span></div>
+            <div class="pt-link"></div>
+            <div class="pt-it"><div class="pt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div><div><div class="pt-nm">PortableMusic</div><div class="pt-sub">already there, just add songs</div></div><span class="pt-tag">Comes along</span></div>
+          </div>
+          <div class="pt-ft"><span class="pt-dot"></span>Songs and folders welcome. Then you are done.</div>
         </div>
       </div>
     </section>
