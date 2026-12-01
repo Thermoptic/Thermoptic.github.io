@@ -89,6 +89,9 @@ h2{flex:none}
   align-items:start;
   max-width:1000px;
 }
+.rows.has3{grid-template-rows:auto auto auto 1fr}
+.rows.has3 .desc{grid-column:2;grid-row:2 / 5}
+.rows.has3 .web{grid-column:1;grid-row:3}
 .item{display:flex;align-items:center;gap:12px}
 .item svg{flex:none}
 .meta{color:var(--muted)}
@@ -107,6 +110,8 @@ footer .note{margin-left:0}
   .title{flex-wrap:wrap;row-gap:4px}
   .slogan{flex-basis:100%}
   .rows{grid-template-columns:minmax(0,1fr)}
+  .rows.has3{grid-template-rows:none}
+  .rows.has3 .desc,.rows.has3 .web{grid-column:auto;grid-row:auto}
   .meta{order:1}
   .desc{order:2}
   .program::before{top:23px}
@@ -184,15 +189,15 @@ footer .note{margin-left:0}
         <h2 id="tr3">tr3wave/</h2>
         <span class="slogan"></span>
       </div>
-      <div class="rows">
+      <div class="rows has3">
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/tr3wave">repo.github</a></div>
         <div class="meta">tr3wave · <span class="ver">v0.1.0</span> · <span class="date">2026-12-01</span></div>
         <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/tr3wave/releases">tr3wave.exe</a></div>
+        <div class="item web"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><circle cx="7" cy="9" r="5.5"/><path d="M1.5 9h11M7 3.5c-2.5 2.2-2.5 8.8 0 11M7 3.5c2.5 2.2 2.5 8.8 0 11" stroke-linecap="round"/></svg><a href="https://thermoptic.github.io/tr3wave/">thermoptic.github.io/tr3wave</a></div>
         <div class="desc"><b># A simple, folder-first music player for Windows, written in Rust. One window with your folders, the files in them and the playlist, and a player bar at the foot.</b><br>
           # No library database, no import wizard, no tag scanning: add a folder with + or drag it in and it is there at once. Groups, Bookmarks and History if you want them.<br>
           # Drag to reorder the playlist, press J to search any column, save a Quick Playlist in one click, or copy a playlist to a phone or memory stick.<br>
-          # Equalizer with presets, light and dark theme, and its own rounded window drawn by the program.<br>
-          # Website: <a href="https://thermoptic.github.io/tr3wave/">thermoptic.github.io/tr3wave</a></div>
+          # Equalizer with presets, light and dark theme, and its own rounded window drawn by the program.</div>
       </div>
     </section>
   </main>
