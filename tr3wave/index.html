@@ -558,7 +558,7 @@ main{overflow-x:clip}
           <p class="pt-eb">Portable</p>
           <h2 class="pt-h">Great news, tr3wave is portable!</h2>
           <p class="pt-lead">Portable means more than just running from a USB stick. Everything stays in one place. Your music, settings and playlists travel together. No installation, no files scattered across your system, no registry clutter and no leftovers. Back it up by copying a folder. Move it to another PC and pick up where you left off. When you're done, just delete it. No uninstall wizard, no digital mess.</p>
-          <p class="pt-lead">Copy tr3wave to a USB stick or stash it in your favorite folder. Take it wherever you go, plug it into any Windows PC and your player, music and playlists are ready to roll. Same tunes, different desk. No strings attached (except your headphones).</p>
+          <p class="pt-lead">Just drop your folders or music files into the /PortableMusic folder. The next time you launch tr3wave, your music folders will magically appear. That's it. No setup, no fuss. Your music, ready to go!</p>
           <div class="pt-chips">
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Runs from the stick</span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Songs or folders</span>
@@ -1185,6 +1185,9 @@ class Component extends DCLogic {
         } else if (p < this.maxPhase()) {
           clearTimeout(this.timer);
           this.setState({ phase: p + 1 }, () => this.schedule());
+        } else if (s < 3) {
+          // the step has finished: clicking the player moves on to the next one
+          this.goStep(s + 1);
         } else {
           this.goStep(s);
         }
