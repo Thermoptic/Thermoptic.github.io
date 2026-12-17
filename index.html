@@ -97,6 +97,7 @@ h2{flex:none}
 .meta{color:var(--muted)}
 .desc{font-size:13px;color:var(--muted)}
 .desc b{font-weight:500;color:var(--ink)}
+.desc pre{margin:6px 0 0;font:inherit;color:var(--ink);white-space:pre-wrap}
 footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-left:4px}
 footer .note{margin-left:0}
 
@@ -216,6 +217,32 @@ footer .note{margin-left:0}
           # The mouse wheel flips between layouts while you drag. Every layout has its own colour, and each monitor remembers its own layout, also across restarts.<br>
           # Full-screen grid editor with presets (Uno, Akimbo, Trinity, Quartet, Quintet, Sextet), and layout cards you can reorder, rename and copy. Up to 12 layouts.<br>
           # One exe of about 1.25 MB, no installer, no runtime, no telemetry. Settings are JSON files in a config folder next to the exe. Idle CPU is 0.00 s.</div>
+      </div>
+    </section>
+
+
+    <section class="program" aria-labelledby="suit" data-slogan="# All your Thermapptic programs, in one folder.">
+      <div class="title">
+        <img class="ico" src="icon-thermapptic-suit.png" alt="Thermapptic Suit icon" width="64" height="64">
+        <h2 id="suit">ThermappticSuit/</h2>
+        <span class="slogan"></span>
+      </div>
+      <div class="rows">
+        <div class="meta">ThermAPPtic Suit · <span>in development</span></div>
+        <div class="desc"><b># A small portable launcher for all the programs above. Tick the ones you want, and it downloads the latest release of each and unpacks it for you.</b><br>
+          # One exe of about 5 MB, no installer, no runtime. Put it in any folder, even on a USB stick. It only talks to github.com.<br>
+          # Everything it downloads goes into a folder called ThermappticSuit next to the exe, one subfolder per program. It never writes anywhere else:
+<pre>ThermappticSuit.exe
+ThermappticSuit/
+  suit.json        (which versions are installed)
+  TheLastFolder/
+  HotlineDirectory/
+  Hide-Icons-Plus/
+  tr3wave/
+  TidyTiles/</pre>
+          # Start any program from the list, or switch on autostart for one or all of them. Autostart is a per-user entry in Windows' startup list, no admin needed, and it is removed when you untick it.<br>
+          # Every time it starts it checks GitHub for newer releases and marks them "update available". You decide when to download. Updates overwrite the program files but never delete the settings that sit next to each exe.<br>
+          # To remove everything: turn off autostart, then delete the folder. Windows 10 and 11.</div>
       </div>
     </section>
   </main>
