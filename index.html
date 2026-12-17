@@ -97,7 +97,6 @@ h2{flex:none}
 .meta{color:var(--muted)}
 .desc{font-size:13px;color:var(--muted)}
 .desc b{font-weight:500;color:var(--ink)}
-.desc pre{margin:6px 0 0;font:inherit;color:var(--ink);white-space:pre-wrap}
 footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-left:4px}
 footer .note{margin-left:0}
 
@@ -221,28 +220,17 @@ footer .note{margin-left:0}
     </section>
 
 
-    <section class="program" aria-labelledby="suit" data-slogan="# All your Thermapptic programs, in one folder.">
+    <section class="program" aria-labelledby="suit" data-repo="Thermoptic/ThermappticSuit" data-slogan="# All your Thermapptic programs, in one folder.">
       <div class="title">
         <img class="ico" src="icon-thermapptic-suit.png" alt="Thermapptic Suit icon" width="64" height="64">
         <h2 id="suit">ThermappticSuit/</h2>
         <span class="slogan"></span>
       </div>
       <div class="rows">
-        <div class="meta">ThermAPPtic Suit · <span>in development</span></div>
-        <div class="desc"><b># A small portable launcher for all the programs above. Tick the ones you want, and it downloads the latest release of each and unpacks it for you.</b><br>
-          # One exe of about 5 MB, no installer, no runtime. Put it in any folder, even on a USB stick. It only talks to github.com.<br>
-          # Everything it downloads goes into a folder called ThermappticSuit next to the exe, one subfolder per program. It never writes anywhere else:
-<pre>ThermappticSuit.exe
-ThermappticSuit/
-  suit.json        (which versions are installed)
-  TheLastFolder/
-  HotlineDirectory/
-  Hide-Icons-Plus/
-  tr3wave/
-  TidyTiles/</pre>
-          # Start any program from the list, or switch on autostart for one or all of them. Autostart is a per-user entry in Windows' startup list, no admin needed, and it is removed when you untick it.<br>
-          # Every time it starts it checks GitHub for newer releases and marks them "update available". You decide when to download. Updates overwrite the program files but never delete the settings that sit next to each exe.<br>
-          # To remove everything: turn off autostart, then delete the folder. Windows 10 and 11.</div>
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M1 1h8l4 4v12H1z"/></svg><a href="https://github.com/Thermoptic/ThermappticSuit">repo.github</a></div>
+        <div class="meta">ThermAPPtic Suit · <span class="ver">v0.1.0</span> · <span class="date">2026-12-17</span></div>
+        <div class="item"><svg aria-hidden="true" viewBox="0 0 14 18" width="14" height="18" fill="none" stroke="#1f3f57" stroke-width="1.4"><path d="M7 2v10M2.5 7.5 7 12l4.5-4.5M2 16h10" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://github.com/Thermoptic/ThermappticSuit/releases">ThermappticSuit.exe</a></div>
+        <div class="desc"><b># Portable: one exe, no installer. Programs go into a ThermappticSuit folder next to this exe, one subfolder each. Updates are checked at every start.</b></div>
       </div>
     </section>
   </main>
