@@ -49,6 +49,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:3px solid color-mix(in 
   <div>
     <h2 id="h2">A cooler, quieter iMac</h2>
     <p id="lead">Everything that makes a 2009 iMac running macOS Catalina smoother, sorted into categories. Click a button for instructions or a link, and tick off what you have done.</p>
+    <div class="legend" id="legend"></div>
     <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span id="count"></span></div>
   </div>
 </div>
@@ -83,6 +84,13 @@ section>p{margin:0 0 10px;color:var(--mute);font-size:14px}
 .mbtn{background:var(--btn);border:1px solid var(--line);border-radius:7px;padding:6px 14px;font-size:13px;cursor:pointer;min-height:36px;box-shadow:0 1px 1px rgba(0,0,0,.06);white-space:nowrap}
 .mbtn:hover{border-color:var(--blue)}
 .mbtn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.imp{display:inline-flex;align-items:flex-end;gap:2px;height:20px;width:22px;justify-content:center;flex:none}
+.imp i{width:4px;border-radius:2px;background:light-dark(#d2d2d7,#4a4a4c)}
+.imp i:nth-child(1){height:8px}.imp i:nth-child(2){height:13px}.imp i:nth-child(3){height:18px}
+.imp.h i{background:#ff3b30}.imp.m i:nth-child(-n+2){background:#ffb300}.imp.l i:nth-child(1){background:#34c759}
+.row{grid-template-columns:auto auto minmax(0,1fr) auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mute)}.legend span{display:inline-flex;align-items:center;gap:6px}
+.clab{font-size:12px;font-weight:600;color:var(--mute);margin:12px 0 -4px}
 .none{padding:30px;text-align:center;color:var(--mute)}
 </style>
 <div class="sections" id="list"></div>
@@ -104,7 +112,7 @@ section>p{margin:0 0 10px;color:var(--mute);font-size:14px}
 .facts dt{color:var(--mute)}.facts dd{margin:0}
 .note{font-size:13px;background:light-dark(#fff7e6,#3a2f1a);border:1px solid light-dark(#f2d39b,#6b5427);border-radius:8px;padding:8px 12px;margin:10px 0}
 .code{position:relative;background:light-dark(#f5f5f7,#1f1f21);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0}
-.code pre{margin:0;padding-right:64px}
+.code pre{margin:0;padding-right:64px;white-space:pre-wrap;overflow-wrap:anywhere}
 .code button{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 10px;min-height:28px}
 .sf{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px 20px;flex-wrap:wrap}
 .sf a{text-decoration:none;display:inline-flex;align-items:center}
@@ -138,8 +146,8 @@ const DATA_SV=[
  {id:'smc',t:'Återställ SMC',d:'SMC styr fläktarna. Hjälper om de beter sig konstigt.',k:'set',steps:['Stäng av iMacen ( → <b>Stäng av</b>).','Dra ut strömsladden.','Vänta <b>15 sekunder</b>.','Sätt i sladden igen och vänta <b>5 sekunder</b>.','Starta datorn som vanligt.'],note:'Det är ofarligt. Inga filer eller inställningar försvinner.'}
 ]},
 {id:'apps',name:'Appar',ic:'apps',intro:'Program att ladda ner. Se till att du väljer versioner som fungerar på Catalina (10.15).',items:[
- {id:'tamer',t:'App Tamer',d:'Pausar eller stryper program i bakgrunden.',k:'app',facts:[['Kostar','Betalprogram, med provperiod'],['Catalina','Kräver en äldre version'],['Bäst för','Sätta tak på processoranvändningen']],steps:['Ladda ner en version som stöder macOS 10.15 från tillverkarens sida (titta efter äldre versioner).','Öppna App Tamer, och ge den behörighet om den ber om det.','Välj LibreWolf i listan och ställ in att den <b>stryps</b> när den ligger i bakgrunden, eller sätt ett tak, till exempel 30 %.'],url:'https://www.stclairsoft.com/AppTamer/',btn:'Öppna stclairsoft.com'},
- {id:'onyx',t:'OnyX',d:'Gratis underhållsverktyg: rensning, Spotlight, visuella effekter.',k:'app',facts:[['Kostar','Gratis'],['Catalina','Välj versionen för macOS 10.15'],['Bäst för','Rensa cacheminnen ibland']],steps:['Gå till sidan och ladda ner <b>OnyX för Catalina</b>.','Öppna den och låt den kontrollera startskivan.','Under <b>Underhåll</b>: kör standardrutinerna. Bygg om Spotlight-index om sökningen har varit långsam.','Stäng OnyX efteråt. Den behöver inte ligga igång.'],url:'https://www.titanium-software.fr/en/onyx.html',btn:'Öppna titanium-software.fr'},
+ {id:'tamer',t:'App Tamer',d:'Pausar eller stryper program i bakgrunden.',k:'app',facts:[['Kostar','Betalprogram, med provperiod'],['Catalina','Nuvarande version fungerar (10.13 och senare)'],['Bäst för','Sätta tak på processoranvändningen']],steps:['Ladda ner från tillverkarens sida eller med Terminal-kommandot nedan. Dra appen till Program.','Öppna App Tamer, och ge den behörighet om den ber om det.','Välj LibreWolf i listan och ställ in att den <b>stryps</b> när den ligger i bakgrunden, eller sätt ett tak, till exempel 30 %.'],url:'https://www.stclairsoft.com/AppTamer/',btn:'Öppna stclairsoft.com'},
+ {id:'onyx',t:'OnyX',d:'Gratis underhållsverktyg: rensning, Spotlight, visuella effekter.',k:'app',facts:[['Kostar','Gratis'],['Catalina','Version 3.8.7 för macOS 10.15'],['Bäst för','Rensa cacheminnen ibland']],steps:['Gå till sidan och ladda ner <b>OnyX för Catalina</b>.','Öppna den och låt den kontrollera startskivan.','Under <b>Underhåll</b>: kör standardrutinerna. Bygg om Spotlight-index om sökningen har varit långsam.','Stäng OnyX efteråt. Den behöver inte ligga igång.'],url:'https://www.titanium-software.fr/en/onyx.html',btn:'Öppna titanium-software.fr'},
  {id:'knock',t:'KnockKnock',d:'Visar alla bakgrundstjänster som startar automatiskt.',k:'app',facts:[['Kostar','Gratis'],['Alternativ','Lingon X (betal, enklare att stänga av saker i)'],['Bäst för','Hitta rester från gamla program']],steps:['Ladda ner och öppna KnockKnock.','Klicka på <b>Scan</b>.','Titta under <b>Launch Items</b> efter uppdaterare och hjälpprogram från program du inte använder längre.','Avinstallera de programmen ordentligt, eller ta bort tjänsten med Lingon X.'],note:'Rör bara saker från tredje part. Låt allt som börjar på <code>com.apple.</code> vara.',url:'https://objective-see.org/products/knockknock.html',btn:'Öppna objective-see.org',url2:'https://www.peterborgapps.com/lingon/',btn2:'Lingon X'},
  {id:'fan',t:'Macs Fan Control',d:'Visar temperaturer och vilken sensor som styr fläktarna.',k:'app',facts:[['Kostar','Gratis grundversion'],['Bäst för','Se om det är processor, grafik eller hårddisk som blir varm']],steps:['Ladda ner och installera.','Titta på temperaturerna medan du spelar en YouTube-video.','Om hårddiskfläkten (HDD) står på max fast hårddisken är sval kan du sätta den på <b>Sensor-based</b> eller ett fast varvtal.'],url:'https://crystalidea.com/macs-fan-control',btn:'Öppna crystalidea.com'},
  {id:'avoid',t:'Undvik CleanMyMac och MacKeeper',d:'Lovar mycket men lägger själva till bakgrundsprocesser.',k:'no',steps:['Om något av dem redan är installerat: avinstallera med deras egen avinstallerare.','Använd OnyX ibland i stället.']}
@@ -181,8 +189,8 @@ const DATA_EN=[
  {id:'smc',t:'Reset the SMC',d:'The SMC controls the fans. Helps if they behave oddly.',k:'set',steps:['Shut down the iMac ( → <b>Shut Down</b>).','Unplug the power cord.','Wait <b>15 seconds</b>.','Plug it back in and wait <b>5 seconds</b>.','Start the computer as usual.'],note:'It\'s harmless. No files or settings are lost.'}
 ]},
 {id:'apps',name:'Apps',ic:'apps',intro:'Programs to download. Make sure you pick versions that run on Catalina (10.15).',items:[
- {id:'tamer',t:'App Tamer',d:'Pauses or throttles programs running in the background.',k:'app',facts:[['Price','Paid, with a free trial'],['Catalina','Needs an older version'],['Best for','Capping CPU use']],steps:['Download a version that supports macOS 10.15 from the developer\'s site (look for older versions).','Open App Tamer and give it permission if it asks.','Pick LibreWolf in the list and set it to be <b>throttled</b> when in the background, or set a cap such as 30 %.'],url:'https://www.stclairsoft.com/AppTamer/',btn:'Open stclairsoft.com'},
- {id:'onyx',t:'OnyX',d:'Free maintenance tool: cleanup, Spotlight, visual effects.',k:'app',facts:[['Price','Free'],['Catalina','Pick the version for macOS 10.15'],['Best for','Clearing caches now and then']],steps:['Go to the site and download <b>OnyX for Catalina</b>.','Open it and let it check the startup disk.','Under <b>Maintenance</b>, run the default routines. Rebuild the Spotlight index if search has been slow.','Quit OnyX afterwards. It doesn\'t need to keep running.'],url:'https://www.titanium-software.fr/en/onyx.html',btn:'Open titanium-software.fr'},
+ {id:'tamer',t:'App Tamer',d:'Pauses or throttles programs running in the background.',k:'app',facts:[['Price','Paid, with a free trial'],['Catalina','Current version works (10.13 and later)'],['Best for','Capping CPU use']],steps:['Download it from the developer\'s site or with the Terminal command below. Drag the app to Applications.','Open App Tamer and give it permission if it asks.','Pick LibreWolf in the list and set it to be <b>throttled</b> when in the background, or set a cap such as 30 %.'],url:'https://www.stclairsoft.com/AppTamer/',btn:'Open stclairsoft.com'},
+ {id:'onyx',t:'OnyX',d:'Free maintenance tool: cleanup, Spotlight, visual effects.',k:'app',facts:[['Price','Free'],['Catalina','Version 3.8.7 for macOS 10.15'],['Best for','Clearing caches now and then']],steps:['Go to the site and download <b>OnyX for Catalina</b>.','Open it and let it check the startup disk.','Under <b>Maintenance</b>, run the default routines. Rebuild the Spotlight index if search has been slow.','Quit OnyX afterwards. It doesn\'t need to keep running.'],url:'https://www.titanium-software.fr/en/onyx.html',btn:'Open titanium-software.fr'},
  {id:'knock',t:'KnockKnock',d:'Shows every background service that starts automatically.',k:'app',facts:[['Price','Free'],['Alternative','Lingon X (paid, easier for turning things off)'],['Best for','Finding leftovers from old programs']],steps:['Download and open KnockKnock.','Click <b>Scan</b>.','Look under <b>Launch Items</b> for updaters and helpers from programs you no longer use.','Uninstall those programs properly, or remove the service with Lingon X.'],note:'Only touch third-party items. Leave anything starting with <code>com.apple.</code> alone.',url:'https://objective-see.org/products/knockknock.html',btn:'Open objective-see.org',url2:'https://www.peterborgapps.com/lingon/',btn2:'Lingon X'},
  {id:'fan',t:'Macs Fan Control',d:'Shows temperatures and which sensor drives the fans.',k:'app',facts:[['Price','Free basic version'],['Best for','Seeing whether CPU, graphics or hard drive gets hot']],steps:['Download and install it.','Watch the temperatures while playing a YouTube video.','If the hard drive (HDD) fan runs at max while the drive is cool, set it to <b>Sensor-based</b> or a fixed speed.'],url:'https://crystalidea.com/macs-fan-control',btn:'Open crystalidea.com'},
  {id:'avoid',t:'Avoid CleanMyMac and MacKeeper',d:'They promise a lot but add background processes of their own.',k:'no',steps:['If either is already installed, remove it with its own uninstaller.','Use OnyX now and then instead.']}
@@ -212,10 +220,19 @@ const DATA_EN=[
 ]}
 ];
 const UI={
- en:{title:'Speed up Catalina',h2:'A cooler, quieter iMac',lead:'Everything that makes a 2009 iMac running macOS Catalina smoother, sorted into categories. Click a button for instructions or a link, and tick off what you have done.',search:'Search',none:'No matches',count:(n,t)=>`${n} of ${t} done`,info:'Info',show:'Show',close:'Done',copy:'Copy',copied:'Copied',sel:'Select and copy',doneL:'Done',tag:{set:'Setting',app:'Download',adv:'Advanced',no:'Avoid'}},
- sv:{title:'Snabba upp Catalina',h2:'Svalare och tystare iMac',lead:'Allt som gör en iMac från 2009 med macOS Catalina smidigare, uppdelat i kategorier. Klicka på en knapp för instruktioner eller länk, och bocka av det du har gjort.',search:'Sök',none:'Inga träffar',count:(n,t)=>`${n} av ${t} klara`,info:'Info',show:'Visa',close:'Klar',copy:'Kopiera',copied:'Kopierad',sel:'Markera och kopiera',doneL:'Klar',tag:{set:'Inställning',app:'Ladda ner',adv:'Avancerat',no:'Undvik'}}
+ en:{title:'Speed up Catalina',h2:'A cooler, quieter iMac',lead:'Everything that makes a 2009 iMac running macOS Catalina smoother, sorted into categories. Click a button for instructions or a link, and tick off what you have done.',search:'Search',none:'No matches',count:(n,t)=>`${n} of ${t} done`,info:'Info',show:'Show',close:'Done',copy:'Copy',copied:'Copied',sel:'Select and copy',doneL:'Done',tag:{set:'Setting',app:'Download',adv:'Advanced',no:'Avoid'},imp:['','Small impact','Medium impact','Big impact'],term:'Install via Terminal',dmg:'A .dmg opens: drag the app to Applications.',ytnote:'yt-dlp and Deno (line 1 asks for your password). Get mpv itself from mpv.io.'},
+ sv:{title:'Snabba upp Catalina',h2:'Svalare och tystare iMac',lead:'Allt som gör en iMac från 2009 med macOS Catalina smidigare, uppdelat i kategorier. Klicka på en knapp för instruktioner eller länk, och bocka av det du har gjort.',search:'Sök',none:'Inga träffar',count:(n,t)=>`${n} av ${t} klara`,info:'Info',show:'Visa',close:'Klar',copy:'Kopiera',copied:'Kopierad',sel:'Markera och kopiera',doneL:'Klar',tag:{set:'Inställning',app:'Ladda ner',adv:'Avancerat',no:'Undvik'},imp:['','Liten effekt','Mellanstor effekt','Stor effekt'],term:'Installera via Terminalen',dmg:'En .dmg öppnas: dra appen till Program.',ytnote:'yt-dlp och Deno (rad 1 frågar efter ditt lösenord). Hämta själva mpv från mpv.io.'}
 };
 const TC={set:'',app:'app',adv:'adv',no:'no'};
+const IMP={motion:2,login:2,wall:1,spot:1,disk:3,smc:1,tamer:3,fan:2,avoid:2,knock:1,onyx:1,h264:3,q720:2,ubo:2,tabs:3,ipc:2,safari:2,rfp:1,mpv:3,stick:3,kiosk:1,dust:3,ssd:2,swift:3};
+const CMD={
+ tamer:'curl -L -o ~/Downloads/AppTamer.dmg https://www.stclairsoft.com/download/AppTamer-2.8.4.dmg && open ~/Downloads/AppTamer.dmg',
+ onyx:'curl -L -o ~/Downloads/OnyX.dmg https://www.titanium-software.fr/download/1015/OnyX.dmg && open ~/Downloads/OnyX.dmg',
+ knock:'curl -L -o ~/Downloads/KnockKnock.zip https://github.com/objective-see/KnockKnock/releases/download/v4.1.0/KnockKnock_4.1.0.zip && unzip -oq ~/Downloads/KnockKnock.zip -d /Applications && open /Applications/KnockKnock.app',
+ fan:'curl -L -o ~/Downloads/macsfancontrol.zip https://github.com/crystalidea/macs-fan-control/releases/latest/download/macsfancontrol.zip && unzip -oq ~/Downloads/macsfancontrol.zip -d /Applications && open "/Applications/Macs Fan Control.app"',
+ mpv:'sudo curl -L -o /usr/local/bin/yt-dlp https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos && sudo chmod a+x /usr/local/bin/yt-dlp\ncurl -fsSL https://deno.land/install.sh | sh'
+};
+const impIcon=v=>`<span class="imp ${['','l','m','h'][v]}" role="img" aria-label="${T.imp[v]}" title="${T.imp[v]}"><i></i><i></i><i></i></span>`;
 let lang='en';try{lang=localStorage.getItem('catlang')==='sv'?'sv':'en'}catch(e){}
 let DATA,all,T;
 let done={};try{done=JSON.parse(localStorage.getItem('catdone')||'{}')}catch(e){}
@@ -223,7 +240,8 @@ const save=()=>{try{localStorage.setItem('catdone',JSON.stringify(done))}catch(e
 const $=id=>document.getElementById(id);
 function setLang(l){
  lang=l;try{localStorage.setItem('catlang',l)}catch(e){}
- DATA=l==='sv'?DATA_SV:DATA_EN;T=UI[l];all=DATA.flatMap(c=>c.items.map(i=>({...i,cat:c})));
+ DATA=l==='sv'?DATA_SV:DATA_EN;T=UI[l];DATA.forEach(c=>c.items.sort((a,b)=>(IMP[b.id]||0)-(IMP[a.id]||0)));all=DATA.flatMap(c=>c.items.map(i=>({...i,cat:c})));
+ $('legend').innerHTML=[3,2,1].map(v=>`<span>${impIcon(v)}${T.imp[v]}</span>`).join('');
  document.documentElement.lang=l;document.title=T.title;$('h1').textContent=T.title;$('h2').textContent=T.h2;$('lead').textContent=T.lead;
  $('q').placeholder=T.search;$('q').setAttribute('aria-label',T.search);
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
@@ -236,7 +254,7 @@ function render(){
  const html=DATA.map(c=>{
   const items=c.items.filter(i=>!q||(i.t+' '+i.d).toLowerCase().includes(q));
   if(!items.length)return'';
-  return `<section id="${c.id}"><h3>${icon(c.ic,28)}${c.name}</h3><p>${c.intro}</p><div class="group">${items.map(i=>{const tl=T.tag[i.k],tc=TC[i.k];return `<div class="row${done[i.id]?' done':''}"><input type="checkbox" class="chk" data-chk="${i.id}" aria-label="${T.doneL}: ${i.t}"${done[i.id]?' checked':''}><div><div class="t">${i.t}<span class="tag ${tc}">${tl}</span></div><div class="d">${i.d}</div></div><button class="mbtn" data-open="${i.id}">${i.k==='app'?T.info:T.show}</button></div>`}).join('')}</div></section>`
+  return `<section id="${c.id}"><h3>${icon(c.ic,28)}${c.name}</h3><p>${c.intro}</p><div class="group">${items.map(i=>{const tl=T.tag[i.k],tc=TC[i.k];return `<div class="row${done[i.id]?' done':''}">${impIcon(IMP[i.id])}<input type="checkbox" class="chk" data-chk="${i.id}" aria-label="${T.doneL}: ${i.t}"${done[i.id]?' checked':''}><div><div class="t">${i.t}<span class="tag ${tc}">${tl}</span></div><div class="d">${i.d}</div></div><button class="mbtn" data-open="${i.id}">${i.k==='app'?T.info:T.show}</button></div>`}).join('')}</div></section>`
  }).join('');
  $('list').innerHTML=html||`<div class="none">${T.none}</div>`;
  const n=Object.keys(done).filter(k=>done[k]&&all.some(i=>i.id===k)).length;
@@ -248,18 +266,19 @@ let last=null;
 function open(id){
  const i=all.find(x=>x.id===id);if(!i)return;
  last=document.activeElement;
+ const codes=[];if(CMD[i.id])codes.push([T.term,CMD[i.id],i.id==='mpv'?T.ytnote:(CMD[i.id].includes('.dmg')?T.dmg:'')]);if(i.code)codes.push(['',i.code,'']);
  const links=[i.url&&`<a class="mbtn primary" href="${i.url}" target="_blank" rel="noopener">${i.btn} ↗</a>`,i.url2&&`<a class="mbtn" href="${i.url2}" target="_blank" rel="noopener">${i.btn2} ↗</a>`].filter(Boolean).join('');
- $('sheet').innerHTML=`<div class="sh">${icon(i.cat.ic,54)}<div><h4 id="stitle">${i.t}</h4><div class="d">${i.cat.name} · ${T.tag[i.k]}</div></div></div>
+ $('sheet').innerHTML=`<div class="sh">${icon(i.cat.ic,54)}<div><h4 id="stitle">${i.t}</h4><div class="d" style="display:flex;align-items:center;gap:6px">${impIcon(IMP[i.id])}${T.imp[IMP[i.id]]} · ${i.cat.name} · ${T.tag[i.k]}</div></div></div>
  <div class="sb"><p style="margin:4px 0 0">${i.d}</p>
  ${i.facts?`<dl class="facts">${i.facts.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}
  <ol>${i.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
- ${i.code?`<div class="code"><pre><code id="codetxt"></code></pre><button class="mbtn" id="copy">${T.copy}</button></div>`:''}
+ ${codes.map((c,n)=>`${c[0]?`<div class="clab">${c[0]}</div>`:''}<div class="code"><pre><code data-ct="${n}"></code></pre><button class="mbtn" data-copy="${n}">${T.copy}</button></div>${c[2]?`<div class="d">${c[2]}</div>`:''}`).join('')}
  ${i.note?`<div class="note">${i.note}</div>`:''}</div>
  <div class="sf">${links}<button class="mbtn" id="close">${T.close}</button></div>`;
- if(i.code)$('codetxt').textContent=i.code;
+ codes.forEach((c,n)=>{$('sheet').querySelector(`[data-ct="${n}"]`).textContent=c[1]});
  $('veil').classList.add('on');$('close').focus();
  $('close').onclick=close;
- if(i.code)$('copy').onclick=e=>{navigator.clipboard.writeText(i.code).then(()=>{e.target.textContent=T.copied}).catch(()=>{e.target.textContent=T.sel})};
+ $('sheet').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(codes[b.dataset.copy][1]).then(()=>{b.textContent=T.copied}).catch(()=>{b.textContent=T.sel})});
 }
 function close(){$('veil').classList.remove('on');last&&last.focus&&last.focus()}
 
@@ -272,7 +291,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const c=e.target.dataset.chk;if(c){done[c]=e.target.checked;save();render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('veil').classList.contains('on'))close()});
 $('q').addEventListener('input',()=>render());
-addEventListener('claude:export',e=>e.detail.setRows('#list',all.map(i=>({Kategori:i.cat.name,Åtgärd:i.t,Typ:T.tag[i.k],Beskrivning:i.d,Länk:i.url||'',Klar:done[i.id]?'Ja':'Nej'}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',all.map(i=>({Kategori:i.cat.name,Åtgärd:i.t,Typ:T.tag[i.k],Effekt:T.imp[IMP[i.id]],Terminal:CMD[i.id]||'',Beskrivning:i.d,Länk:i.url||'',Klar:done[i.id]?'Ja':'Nej'}))));
 setLang(lang);
 }
 </script>
