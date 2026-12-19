@@ -3,7 +3,7 @@
 Live: https://thermoptic.github.io – publiceras av GitHub Pages från `main` i https://github.com/Thermoptic/Thermoptic.github.io.
 
 ## Struktur
-- Statisk sida: bara `index.html` (inline CSS, ingen build, inget ramverk) plus `icon-thelastfolder.png`, `icon-hotlinedirectory.png`, `icon-hide-icons-plus.png`, `icon-tr3wave.png` och `icon-tidytiles.png` i rotmappen. Mappen `tr3wave/` är tr3waves egen produktsida (egen session, rör den inte härifrån)..
+- Statisk sida: bara `index.html` (inline CSS, ingen build, inget ramverk) plus `icon-thelastfolder.png`, `icon-hotlinedirectory.png`, `icon-hide-icons-plus.png`, `icon-tr3wave.png` och `icon-tidytiles.png` i rotmappen. Mappen `tr3wave/` är tr3waves egen produktsida (egen session, rör den inte härifrån).. Mappen `catalina/` är en fristående guide ("Speed up Catalina", engelska/svenska) för att optimera en gammal iMac med macOS Catalina; den länkas inte från portfolion.
 - Testa genom att öppna `index.html` direkt i webbläsaren.
 
 ## Design

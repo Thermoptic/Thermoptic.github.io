@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed up Catalina</title>
+<meta name="claude:search" content="A checklist for making an old iMac running macOS Catalina cooler and smoother, in English and Swedish. It looks like the Catalina System Preferences window, with category icons and rows whose buttons open step-by-step instructions or app info with download links. Items can be ticked off as done. Similar to a Mac tuning guide or optimization checklist.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe3e8,#1b1b1d);--win:light-dark(#ececec,#2a2a2c);--bar:light-dark(linear-gradient(#e8e8e8,#d6d6d6),linear-gradient(#3b3b3d,#323234));--card:light-dark(#fff,#323234);--ink:light-dark(#1d1d1f,#f2f2f4);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#48484a);--blue:#0a84ff;--btn:light-dark(#fff,#4a4a4c);--green:#30b14c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:13px/1.5 ui-monospace,Menlo,monospace}html{scroll-padding-top:72px}
+button{font:inherit;color:inherit}:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
+.window{background:var(--win);border-radius:12px;box-shadow:0 22px 70px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.12);overflow:hidden}
+.titlebar{background:var(--bar);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+.lights{display:flex;gap:8px}.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--card)}.seg button{border:0;background:none;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;min-height:28px}.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.titlebar h1{flex:1;text-align:center;font-size:13px;font-weight:600;margin:0;color:var(--ink)}
+.search{width:180px;border:1px solid var(--line);background:var(--card);border-radius:7px;padding:5px 10px;font-size:16px;color:var(--ink)}
+@media(max-width:560px){.search{width:110px}.titlebar h1{display:none}}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:26px 26px 22px;border-bottom:1px solid var(--line)}
+.hero svg{width:92px;height:92px}
+.hero h2{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--mute);max-width:62ch}
+.prog{margin-top:14px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.prog .track{flex:1;max-width:320px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .fill{height:100%;width:0;background:var(--green);transition:width .3s}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.hero h2{font-size:28px}}
+</style>
+<div class="wrap">
+<div class="window">
+<div class="titlebar">
+  <div class="lights"><i></i><i></i><i></i></div>
+  <h1 id="h1">Speed up Catalina</h1>
+  <div class="seg" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="sv" aria-pressed="false">SV</button></div>
+  <input class="search" id="q" type="search" placeholder="Search" aria-label="Search">
+</div>
+<div class="hero">
+  <svg viewBox="0 0 92 92" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa0a6"/><stop offset="1" stop-color="#5f6368"/></linearGradient></defs><rect x="6" y="6" width="80" height="80" rx="18" fill="url(#hg)"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><circle cx="46" cy="46" r="16"/><path d="M46 18v8M46 66v8M18 46h8M66 46h8M26 26l6 6M60 60l6 6M26 66l6-6M60 32l6-6"/></g></svg>
+  <div>
+    <h2 id="h2">A cooler, quieter iMac</h2>
+    <p id="lead">Everything that makes a 2009 iMac running macOS Catalina smoother, sorted into categories. Click a button for instructions or a link, and tick off what you have done.</p>
+    <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span id="count"></span></div>
+  </div>
+</div>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;padding:18px 20px;border-bottom:1px solid var(--line);background:light-dark(#f4f4f4,#2f2f31)}
+.cat{background:none;border:0;border-radius:10px;padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center;min-height:44px}
+.cat:hover{background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08))}
+.cat svg{width:48px;height:48px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+</style>
+<nav class="cats" id="cats" aria-label="Categories"></nav>
+
+<style>
+.sections{padding:10px 20px 26px}
+section{margin-top:22px}
+section h3{display:flex;align-items:center;gap:10px;font-size:20px;margin:0 0 4px;font-weight:700}
+section h3 svg{width:28px;height:28px}
+section>p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.done .t{color:var(--mute);text-decoration:line-through}
+.chk{appearance:none;width:22px;height:22px;border:1.5px solid light-dark(#b8b8bd,#6c6c70);border-radius:6px;margin:0;cursor:pointer;display:grid;place-items:center;background:var(--card)}
+.chk:checked{background:var(--blue);border-color:var(--blue)}
+.chk:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.t{font-weight:600}
+.d{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:1px;background:light-dark(#e8f1ff,#1f3550);color:light-dark(#0a5cc2,#8ec0ff)}
+.tag.app{background:light-dark(#e7f7ea,#1e3a25);color:light-dark(#1d7a33,#8fdc9f)}
+.tag.adv{background:light-dark(#fff1de,#4a3518);color:light-dark(#a35b00,#ffc477)}
+.tag.no{background:light-dark(#fde8e8,#4a1f1f);color:light-dark(#b42318,#ff9d94)}
+.mbtn{background:var(--btn);border:1px solid var(--line);border-radius:7px;padding:6px 14px;font-size:13px;cursor:pointer;min-height:36px;box-shadow:0 1px 1px rgba(0,0,0,.06);white-space:nowrap}
+.mbtn:hover{border-color:var(--blue)}
+.mbtn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.none{padding:30px;text-align:center;color:var(--mute)}
+</style>
+<div class="sections" id="list"></div>
+</div>
+</div>
+
+<style>
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;z-index:20;align-items:flex-start;justify-content:center;padding:40px 12px}
+.veil.on{display:flex}
+.sheet{background:var(--win);border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.15);width:min(560px,100%);max-height:calc(100vh - 80px);overflow:auto;animation:drop .22s ease-out}
+@keyframes drop{from{transform:translateY(-24px);opacity:0}to{transform:none;opacity:1}}
+.sh{display:flex;gap:14px;align-items:center;padding:20px 22px 8px}
+.sh svg{width:54px;height:54px;flex:none}
+.sh h4{margin:0;font-size:20px;line-height:1.2}
+.sh .d{margin-top:2px}
+.sb{padding:6px 22px 6px}
+.sb ol{padding-left:22px;margin:8px 0}.sb li{margin:6px 0}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:10px 0;font-size:14px}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.note{font-size:13px;background:light-dark(#fff7e6,#3a2f1a);border:1px solid light-dark(#f2d39b,#6b5427);border-radius:8px;padding:8px 12px;margin:10px 0}
+.code{position:relative;background:light-dark(#f5f5f7,#1f1f21);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0}
+.code pre{margin:0;padding-right:64px}
+.code button{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 10px;min-height:28px}
+.sf{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px 20px;flex-wrap:wrap}
+.sf a{text-decoration:none;display:inline-flex;align-items:center}
+kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--card)}
+</style>
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="sheet" id="sheet"></div></div>
+
+<script>
+{
+const IC={
+ sys:['#8e8e93','#5c5c61','<circle cx="24" cy="24" r="8"/><path d="M24 10v4M24 34v4M10 24h4M34 24h4M14 14l3 3M31 31l3 3M14 34l3-3M31 17l3-3"/>'],
+ care:['#ffb340','#f28b00','<path d="M14 34l12-12M26 22l4-8 6 6-8 4M12 36l4-4"/><circle cx="16" cy="32" r="3"/>'],
+ apps:['#5ac8fa','#0a7aff','<path d="M16 14h16l-2 22H18z"/><path d="M20 14a4 4 0 0 1 8 0"/>'],
+ addon:['#ff7a59','#e5482f','<path d="M18 14h6v-2a3 3 0 0 1 6 0v2h4v6h-2a3 3 0 0 0 0 6h2v8H18z"/>'],
+ web:['#7d7aff','#4b48d6','<circle cx="24" cy="24" r="12"/><path d="M12 24h24M24 12c-5 6-5 18 0 24M24 12c5 6 5 18 0 24"/>'],
+ tv:['#ff453a','#c41e14','<rect x="11" y="14" width="26" height="17" rx="3"/><path d="M19 36h10M22 21v6l5-3z"/>'],
+ hw:['#64d26e','#249a3a','<rect x="14" y="14" width="20" height="20" rx="3"/><path d="M19 10v4M24 10v4M29 10v4M19 34v4M24 34v4M29 34v4M10 19h4M10 29h4M34 19h4M34 29h4"/>'],
+ code:['#b07cff','#7a3fe0','<path d="M18 17l-7 7 7 7M30 17l7 7-7 7M27 13l-6 22"/>']
+};
+const icon=(k,s=48)=>{const[a,b,p]=IC[k];return `<svg viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true"><defs><linearGradient id="g${k}${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="10" fill="url(#g${k}${s})"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`};
+
+const DATA_SV=[
+{id:'sys',name:'Systeminställningar',ic:'sys',intro:'Små ändringar i Catalina som avlastar processor och grafikkort.',items:[
+ {id:'motion',t:'Minska rörelse och genomskinlighet',d:'Mindre animationer och effekter för det gamla grafikkortet.',k:'set',steps:['Klicka på  (äpplet) uppe till vänster och välj <b>Systeminställningar</b>.','Öppna <b>Hjälpmedel</b>.','Välj <b>Bildskärm</b> i listan till vänster.','Kryssa i <b>Minska rörelse</b> och <b>Minska genomskinlighet</b>.'],note:'Det syns direkt: menyer och Dock blir enfärgade, och fönster tonar in i stället för att glida.'},
+ {id:'wall',t:'Stillbild som skrivbordsbakgrund',d:'Dynamiska bakgrunder byter bild under dagen och kostar kraft.',k:'set',steps:['Öppna <b>Systeminställningar → Skrivbord och skärmsläckare</b>.','Under fliken <b>Skrivbord</b>, välj en bild under <b>Skrivbordsbilder</b> som inte heter "Dynamisk", eller en enfärgad under <b>Färger</b>.','Se till att <b>Byt bild</b> längst ner är urkryssat.']},
+ {id:'login',t:'Rensa inloggningsobjekt',d:'Färre program som startar automatiskt.',k:'set',steps:['Öppna <b>Systeminställningar → Användare och grupper</b>.','Klicka på ditt konto och sedan fliken <b>Inloggningsobjekt</b>.','Markera program du inte behöver direkt vid start och klicka på <b>–</b> (minus) under listan.'],note:'Programmen avinstalleras inte, de startar bara inte av sig själva längre.'},
+ {id:'spot',t:'Begränsa Spotlight',d:'Stoppa indexering av mappar du inte söker i.',k:'set',steps:['Öppna <b>Systeminställningar → Spotlight</b>.','Välj fliken <b>Integritet</b>.','Klicka på <b>+</b> och välj mappar som ändras ofta men som du aldrig söker i, till exempel byggmappar för kod och <b>Hämtade filer</b>.','Avmarkera gärna kategorier du inte använder under fliken <b>Sökresultat</b>.']}
+]},
+{id:'care',name:'Underhåll',ic:'care',intro:'Saker att kolla ibland.',items:[
+ {id:'disk',t:'Ha minst 15–20 % ledigt diskutrymme',d:'Annars jobbar processen "deleted" hela tiden med att rensa.',k:'set',steps:['Klicka på  → <b>Om den här datorn</b>.','Välj fliken <b>Lagring</b> och vänta tills stapeln är klar.','Klicka på <b>Hantera…</b> för att se vad som tar plats.','Töm papperskorgen och ta bort stora filer, gamla program och hämtade filer du inte behöver.'],note:'Har disken 500 GB bör minst 75–100 GB vara ledigt.'},
+ {id:'smc',t:'Återställ SMC',d:'SMC styr fläktarna. Hjälper om de beter sig konstigt.',k:'set',steps:['Stäng av iMacen ( → <b>Stäng av</b>).','Dra ut strömsladden.','Vänta <b>15 sekunder</b>.','Sätt i sladden igen och vänta <b>5 sekunder</b>.','Starta datorn som vanligt.'],note:'Det är ofarligt. Inga filer eller inställningar försvinner.'}
+]},
+{id:'apps',name:'Appar',ic:'apps',intro:'Program att ladda ner. Se till att du väljer versioner som fungerar på Catalina (10.15).',items:[
+ {id:'tamer',t:'App Tamer',d:'Pausar eller stryper program i bakgrunden.',k:'app',facts:[['Kostar','Betalprogram, med provperiod'],['Catalina','Kräver en äldre version'],['Bäst för','Sätta tak på processoranvändningen']],steps:['Ladda ner en version som stöder macOS 10.15 från tillverkarens sida (titta efter äldre versioner).','Öppna App Tamer, och ge den behörighet om den ber om det.','Välj LibreWolf i listan och ställ in att den <b>stryps</b> när den ligger i bakgrunden, eller sätt ett tak, till exempel 30 %.'],url:'https://www.stclairsoft.com/AppTamer/',btn:'Öppna stclairsoft.com'},
+ {id:'onyx',t:'OnyX',d:'Gratis underhållsverktyg: rensning, Spotlight, visuella effekter.',k:'app',facts:[['Kostar','Gratis'],['Catalina','Välj versionen för macOS 10.15'],['Bäst för','Rensa cacheminnen ibland']],steps:['Gå till sidan och ladda ner <b>OnyX för Catalina</b>.','Öppna den och låt den kontrollera startskivan.','Under <b>Underhåll</b>: kör standardrutinerna. Bygg om Spotlight-index om sökningen har varit långsam.','Stäng OnyX efteråt. Den behöver inte ligga igång.'],url:'https://www.titanium-software.fr/en/onyx.html',btn:'Öppna titanium-software.fr'},
+ {id:'knock',t:'KnockKnock',d:'Visar alla bakgrundstjänster som startar automatiskt.',k:'app',facts:[['Kostar','Gratis'],['Alternativ','Lingon X (betal, enklare att stänga av saker i)'],['Bäst för','Hitta rester från gamla program']],steps:['Ladda ner och öppna KnockKnock.','Klicka på <b>Scan</b>.','Titta under <b>Launch Items</b> efter uppdaterare och hjälpprogram från program du inte använder längre.','Avinstallera de programmen ordentligt, eller ta bort tjänsten med Lingon X.'],note:'Rör bara saker från tredje part. Låt allt som börjar på <code>com.apple.</code> vara.',url:'https://objective-see.org/products/knockknock.html',btn:'Öppna objective-see.org',url2:'https://www.peterborgapps.com/lingon/',btn2:'Lingon X'},
+ {id:'fan',t:'Macs Fan Control',d:'Visar temperaturer och vilken sensor som styr fläktarna.',k:'app',facts:[['Kostar','Gratis grundversion'],['Bäst för','Se om det är processor, grafik eller hårddisk som blir varm']],steps:['Ladda ner och installera.','Titta på temperaturerna medan du spelar en YouTube-video.','Om hårddiskfläkten (HDD) står på max fast hårddisken är sval kan du sätta den på <b>Sensor-based</b> eller ett fast varvtal.'],url:'https://crystalidea.com/macs-fan-control',btn:'Öppna crystalidea.com'},
+ {id:'avoid',t:'Undvik CleanMyMac och MacKeeper',d:'Lovar mycket men lägger själva till bakgrundsprocesser.',k:'no',steps:['Om något av dem redan är installerat: avinstallera med deras egen avinstallerare.','Använd OnyX ibland i stället.']}
+]},
+{id:'addon',name:'LibreWolf-tillägg',ic:'addon',intro:'Installeras från addons.mozilla.org. De fungerar i LibreWolf eftersom den bygger på Firefox.',items:[
+ {id:'h264',t:'h264ify',d:'Gör att YouTube skickar H.264, som grafikkortet avkodar. Störst effekt.',k:'app',facts:[['Kostar','Gratis'],['Alternativ','enhanced-h264ify, som även kan stänga av 60 fps']],steps:['Klicka på knappen nedan i LibreWolf.','Klicka på <b>Lägg till i Firefox</b> och sedan <b>Lägg till</b>.','Ladda om YouTube-flikar som redan är öppna.'],url:'https://addons.mozilla.org/firefox/addon/h264ify/',btn:'h264ify',url2:'https://addons.mozilla.org/firefox/addon/enhanced-h264ify/',btn2:'enhanced-h264ify'},
+ {id:'ubo',t:'uBlock Origin',d:'Blockerar reklam. Finns oftast redan i LibreWolf.',k:'app',facts:[['Kostar','Gratis'],['Kolla först','Menyn ☰ → Tillägg och teman']],steps:['Kolla om uBlock Origin redan finns under <b>☰ → Tillägg och teman</b>.','Om inte: installera via knappen nedan.'],url:'https://addons.mozilla.org/firefox/addon/ublock-origin/',btn:'uBlock Origin'},
+ {id:'q720',t:'Lås YouTube-kvaliteten på 720p',d:'Så att ingen råkar välja 4K.',k:'app',facts:[['Kostar','Gratis'],['Vad','Ett tillägg som väljer kvalitet automatiskt']],steps:['Sök på "YouTube quality" bland tilläggen via knappen nedan.','Välj ett populärt tillägg med bra betyg som låter dig välja standardkvalitet.','Ställ in <b>720p</b> i tilläggets inställningar.'],url:'https://addons.mozilla.org/firefox/search/?q=youtube%20quality',btn:'Sök tillägg'}
+]},
+{id:'web',name:'Webbläsaren',ic:'web',intro:'Inställningar i LibreWolf, och ett test mot Safari.',items:[
+ {id:'ipc',t:'Färre innehållsprocesser',d:'Lägre minnesanvändning.',k:'set',steps:['Skriv <code>about:config</code> i adressfältet och tryck på Retur.','Klicka på <b>Acceptera risken och fortsätt</b>.','Sök på <code>dom.ipc.processCount</code>.','Klicka på pennan och sätt värdet till <b>2</b>, <b>3</b> eller <b>4</b>.','Starta om LibreWolf.']},
+ {id:'tabs',t:'Få flikar och ladda vid klick',d:'Varje öppen flik kostar minne och processor.',k:'set',steps:['Stäng flikar du inte använder.','Under <b>☰ → Inställningar → Allmänt</b>, se till att flikar inte laddas förrän de väljs (det är normalt standard).','Stäng LibreWolf helt med <kbd>⌘</kbd><kbd>Q</kbd> när du inte använder den.']},
+ {id:'rfp',t:'Stäng av fingeravtrycksskyddet om sajter strular',d:'Bara om något inte fungerar.',k:'set',steps:['Öppna <code>about:config</code>.','Sök på <code>privacy.resistFingerprinting</code>.','Dubbelklicka så att den blir <b>false</b>.','Starta om LibreWolf.'],note:'Gör bara detta om en sajt inte fungerar. Det minskar skyddet mot spårning något.'},
+ {id:'safari',t:'Testa Safari mot LibreWolf',d:'Safari kan vara lättare för just YouTube på Catalina.',k:'set',steps:['Öppna <b>Aktivitetskontroll</b> (Program → Verktygsprogram).','Spela samma YouTube-video i 720p i helskärm i <b>Safari</b>. Notera <b>% processor</b>.','Gör samma sak i <b>LibreWolf</b> med h264ify.','Välj den som ger lägst siffra och flyter bäst.'],note:'Safari uppdateras inte längre på Catalina, så YouTube kan börja strula där på sikt.'}
+]},
+{id:'tv',name:'TV-lösningen',ic:'tv',intro:'Göra iMacen till en enkel YouTube-tv.',items:[
+ {id:'kiosk',t:'YouTube-ikon i Dockan',d:'Ett klick öppnar YouTube i helskärm. Stäng med ⌘Q.',k:'set',steps:['Öppna <b>Automator</b> (i Program).','Välj <b>Nytt dokument → Program</b>.','Sök på <b>Kör shell-skript</b> i listan och dra in det till höger.','Ersätt texten med raden nedan.','Spara (<kbd>⌘</kbd><kbd>S</kbd>) som <b>YouTube</b> i mappen Program.','Byt ikon: kopiera en YouTube-bild, markera appen i Finder, tryck <kbd>⌘</kbd><kbd>I</kbd>, klicka på den lilla ikonen uppe till vänster och tryck <kbd>⌘</kbd><kbd>V</kbd>.','Dra appen till Dockan.'],code:'/Applications/LibreWolf.app/Contents/MacOS/librewolf --kiosk https://www.youtube.com',note:'LibreWolf måste vara stängd när du klickar på ikonen, annars öppnas inte helskärmsläget. Gör en likadan för SVT Play med https://www.svtplay.se.'},
+ {id:'mpv',t:'mpv + yt-dlp',d:'Lägst belastning, men kräver Terminal. Inte barnvänligt.',k:'adv',facts:[['Kostar','Gratis'],['Svårighet','Avancerad'],['Tillägg','ff2mpv skickar en video från LibreWolf till mpv']],steps:['Installera mpv och yt-dlp. På Catalina kan installationen vara krånglig. Kontrollera att versionerna fungerar på 10.15.','yt-dlp behöver numera även Deno för YouTube.','Spela en video med kommandot nedan.','Uppdatera yt-dlp ofta med <code>yt-dlp -U</code>.'],code:'mpv --hwdec=auto --ytdl-format="bestvideo[vcodec^=avc1][height<=720]+bestaudio" https://www.youtube.com/watch?v=...',url:'https://mpv.io',btn:'mpv.io',url2:'https://github.com/yt-dlp/yt-dlp',btn2:'yt-dlp'},
+ {id:'stick',t:'Chromecast eller Fire TV Stick',d:'Det mest barnsäkra alternativet, cirka 400–600 kr.',k:'app',facts:[['Kostar','Cirka 400–600 kr'],['Fördel','Riktig fjärrkontroll, tyst, drar nästan ingen ström']],steps:['Köp en Chromecast med Google TV eller en Fire TV Stick.','Koppla in den i en tv eller skärm med HDMI.','Logga in i YouTube-appen med fjärrkontrollen.'],note:'iMacen från 2009 har ingen HDMI-ingång, så det här kräver en separat tv eller skärm.'}
+]},
+{id:'hw',name:'Hårdvara',ic:'hw',intro:'Det som oftast gör störst skillnad på en 15 år gammal dator.',items:[
+ {id:'dust',t:'Rengör från damm',d:'Troligen den största orsaken till att fläktarna låter.',k:'set',steps:['Stäng av och dra ut sladden.','Blås med tryckluft in i ventilationsspringan under skärmen och i springan baktill upptill. Korta stötar.','Håll fläktarna stilla om du kommer åt dem, så att de inte snurrar för fort.','För en grundlig rengöring måste glaset och skärmen av. Lämna in den eller följ en guide på iFixit.'],url:'https://www.ifixit.com/Device/iMac_Intel_21.5%22_EMC_2308',btn:'iFixit-guider'},
+ {id:'ssd',t:'Byt till SSD',d:'Mycket snabbare om den har en vanlig hårddisk.',k:'adv',facts:[['Kostar','Cirka 300–600 kr för en SATA-SSD'],['Svårighet','Skärmen måste av']],steps:['Kolla först: Om den här datorn → Systemrapport → <b>SATA</b>. Står det SSD har du redan en.','Köp en 2,5-tums SATA-SSD och en adapter till 3,5-tumsplatsen.','Lös temperatursensorn till hårddiskfläkten, eller använd Macs Fan Control.'],note:'Utan sensorn går hårddiskfläkten på max hela tiden. Det är ett känt problem på iMac från 2009.'}
+]},
+{id:'code',name:'Swift-byggen',ic:'code',intro:'För DeskbarCatalina-bygget som gick tungt.',items:[
+ {id:'swift',t:'Dela upp långa uttryck',d:'TaskbarContentView.swift rad 1630 och 1647.',k:'set',steps:['Öppna <code>TaskbarContentView.swift</code>.','Dela upp de långa summorna på rad 1630 och 1647 i flera <code>let</code>-rader.','Ange typen <code>CGFloat</code> på varje rad, som i exemplet.','Bygg igen. Typkontrollen går då på någon sekund.'],code:'let trayWidth: CGFloat = runningAppTrayView.minimumOverflowContentWidth()\nlet extra: CGFloat = …   // nästa del av summan\nlet total: CGFloat = trayWidth + extra'}
+]}
+];
+
+const DATA_EN=[
+{id:'sys',name:'System Preferences',ic:'sys',intro:'Small changes in Catalina that take load off the processor and graphics card.',items:[
+ {id:'motion',t:'Reduce motion and transparency',d:'Fewer animations and effects for the old graphics card.',k:'set',steps:['Click  (the Apple menu) in the top left and choose <b>System Preferences</b>.','Open <b>Accessibility</b>.','Choose <b>Display</b> in the list on the left.','Tick <b>Reduce motion</b> and <b>Reduce transparency</b>.'],note:'You see it right away: menus and the Dock become solid, and windows fade in instead of sliding.'},
+ {id:'wall',t:'Use a still desktop picture',d:'Dynamic wallpapers change through the day and cost power.',k:'set',steps:['Open <b>System Preferences → Desktop &amp; Screen Saver</b>.','On the <b>Desktop</b> tab, pick a picture under <b>Desktop Pictures</b> that isn\'t "Dynamic", or a solid one under <b>Colors</b>.','Make sure <b>Change picture</b> at the bottom is unticked.']},
+ {id:'login',t:'Clean up login items',d:'Fewer programs starting automatically.',k:'set',steps:['Open <b>System Preferences → Users &amp; Groups</b>.','Click your account, then the <b>Login Items</b> tab.','Select programs you don\'t need at startup and click <b>–</b> (minus) below the list.'],note:'The programs aren\'t uninstalled, they just stop starting on their own.'},
+ {id:'spot',t:'Limit Spotlight',d:'Stop indexing folders you never search in.',k:'set',steps:['Open <b>System Preferences → Spotlight</b>.','Choose the <b>Privacy</b> tab.','Click <b>+</b> and add folders that change often but that you never search, such as code build folders and <b>Downloads</b>.','Optionally untick categories you don\'t use on the <b>Search Results</b> tab.']}
+]},
+{id:'care',name:'Maintenance',ic:'care',intro:'Things to check now and then.',items:[
+ {id:'disk',t:'Keep at least 15–20 % free disk space',d:'Otherwise the "deleted" process keeps working to free up space.',k:'set',steps:['Click  → <b>About This Mac</b>.','Choose the <b>Storage</b> tab and wait for the bar to finish.','Click <b>Manage…</b> to see what takes up space.','Empty the Trash and remove large files, old apps and downloads you don\'t need.'],note:'On a 500 GB disk, keep at least 75–100 GB free.'},
+ {id:'smc',t:'Reset the SMC',d:'The SMC controls the fans. Helps if they behave oddly.',k:'set',steps:['Shut down the iMac ( → <b>Shut Down</b>).','Unplug the power cord.','Wait <b>15 seconds</b>.','Plug it back in and wait <b>5 seconds</b>.','Start the computer as usual.'],note:'It\'s harmless. No files or settings are lost.'}
+]},
+{id:'apps',name:'Apps',ic:'apps',intro:'Programs to download. Make sure you pick versions that run on Catalina (10.15).',items:[
+ {id:'tamer',t:'App Tamer',d:'Pauses or throttles programs running in the background.',k:'app',facts:[['Price','Paid, with a free trial'],['Catalina','Needs an older version'],['Best for','Capping CPU use']],steps:['Download a version that supports macOS 10.15 from the developer\'s site (look for older versions).','Open App Tamer and give it permission if it asks.','Pick LibreWolf in the list and set it to be <b>throttled</b> when in the background, or set a cap such as 30 %.'],url:'https://www.stclairsoft.com/AppTamer/',btn:'Open stclairsoft.com'},
+ {id:'onyx',t:'OnyX',d:'Free maintenance tool: cleanup, Spotlight, visual effects.',k:'app',facts:[['Price','Free'],['Catalina','Pick the version for macOS 10.15'],['Best for','Clearing caches now and then']],steps:['Go to the site and download <b>OnyX for Catalina</b>.','Open it and let it check the startup disk.','Under <b>Maintenance</b>, run the default routines. Rebuild the Spotlight index if search has been slow.','Quit OnyX afterwards. It doesn\'t need to keep running.'],url:'https://www.titanium-software.fr/en/onyx.html',btn:'Open titanium-software.fr'},
+ {id:'knock',t:'KnockKnock',d:'Shows every background service that starts automatically.',k:'app',facts:[['Price','Free'],['Alternative','Lingon X (paid, easier for turning things off)'],['Best for','Finding leftovers from old programs']],steps:['Download and open KnockKnock.','Click <b>Scan</b>.','Look under <b>Launch Items</b> for updaters and helpers from programs you no longer use.','Uninstall those programs properly, or remove the service with Lingon X.'],note:'Only touch third-party items. Leave anything starting with <code>com.apple.</code> alone.',url:'https://objective-see.org/products/knockknock.html',btn:'Open objective-see.org',url2:'https://www.peterborgapps.com/lingon/',btn2:'Lingon X'},
+ {id:'fan',t:'Macs Fan Control',d:'Shows temperatures and which sensor drives the fans.',k:'app',facts:[['Price','Free basic version'],['Best for','Seeing whether CPU, graphics or hard drive gets hot']],steps:['Download and install it.','Watch the temperatures while playing a YouTube video.','If the hard drive (HDD) fan runs at max while the drive is cool, set it to <b>Sensor-based</b> or a fixed speed.'],url:'https://crystalidea.com/macs-fan-control',btn:'Open crystalidea.com'},
+ {id:'avoid',t:'Avoid CleanMyMac and MacKeeper',d:'They promise a lot but add background processes of their own.',k:'no',steps:['If either is already installed, remove it with its own uninstaller.','Use OnyX now and then instead.']}
+]},
+{id:'addon',name:'LibreWolf add-ons',ic:'addon',intro:'Installed from addons.mozilla.org. They work in LibreWolf because it is built on Firefox.',items:[
+ {id:'h264',t:'h264ify',d:'Makes YouTube send H.264, which the graphics card decodes. Biggest effect.',k:'app',facts:[['Price','Free'],['Alternative','enhanced-h264ify, which can also turn off 60 fps']],steps:['Click the button below in LibreWolf.','Click <b>Add to Firefox</b>, then <b>Add</b>.','Reload any YouTube tabs that are already open.'],url:'https://addons.mozilla.org/firefox/addon/h264ify/',btn:'h264ify',url2:'https://addons.mozilla.org/firefox/addon/enhanced-h264ify/',btn2:'enhanced-h264ify'},
+ {id:'ubo',t:'uBlock Origin',d:'Blocks ads. Usually already included in LibreWolf.',k:'app',facts:[['Price','Free'],['Check first','Menu ☰ → Add-ons and themes']],steps:['Check whether uBlock Origin is already listed under <b>☰ → Add-ons and themes</b>.','If not, install it with the button below.'],url:'https://addons.mozilla.org/firefox/addon/ublock-origin/',btn:'uBlock Origin'},
+ {id:'q720',t:'Lock YouTube quality at 720p',d:'So nobody picks 4K by accident.',k:'app',facts:[['Price','Free'],['What','An add-on that picks the quality automatically']],steps:['Search for "YouTube quality" among the add-ons with the button below.','Pick a popular, well-rated add-on that lets you set a default quality.','Set it to <b>720p</b> in the add-on\'s settings.'],url:'https://addons.mozilla.org/firefox/search/?q=youtube%20quality',btn:'Search add-ons'}
+]},
+{id:'web',name:'Browser',ic:'web',intro:'Settings in LibreWolf, and a test against Safari.',items:[
+ {id:'ipc',t:'Fewer content processes',d:'Lower memory use.',k:'set',steps:['Type <code>about:config</code> in the address bar and press Return.','Click <b>Accept the Risk and Continue</b>.','Search for <code>dom.ipc.processCount</code>.','Click the pencil and set the value to <b>2</b>, <b>3</b> or <b>4</b>.','Restart LibreWolf.']},
+ {id:'tabs',t:'Few tabs, load on click',d:'Every open tab costs memory and CPU.',k:'set',steps:['Close tabs you aren\'t using.','Under <b>☰ → Settings → General</b>, make sure tabs don\'t load until selected (normally the default).','Quit LibreWolf fully with <kbd>⌘</kbd><kbd>Q</kbd> when you\'re not using it.']},
+ {id:'rfp',t:'Turn off fingerprinting protection if sites break',d:'Only if something doesn\'t work.',k:'set',steps:['Open <code>about:config</code>.','Search for <code>privacy.resistFingerprinting</code>.','Double-click it so it becomes <b>false</b>.','Restart LibreWolf.'],note:'Only do this if a site doesn\'t work. It slightly reduces tracking protection.'},
+ {id:'safari',t:'Test Safari against LibreWolf',d:'Safari may be lighter for YouTube on Catalina.',k:'set',steps:['Open <b>Activity Monitor</b> (Applications → Utilities).','Play the same YouTube video at 720p full screen in <b>Safari</b>. Note the <b>% CPU</b>.','Do the same in <b>LibreWolf</b> with h264ify.','Pick the one with the lowest number that plays smoothest.'],note:'Safari no longer gets updates on Catalina, so YouTube may start acting up there over time.'}
+]},
+{id:'tv',name:'TV setup',ic:'tv',intro:'Turning the iMac into a simple YouTube TV.',items:[
+ {id:'kiosk',t:'YouTube icon in the Dock',d:'One click opens YouTube full screen. Quit with ⌘Q.',k:'set',steps:['Open <b>Automator</b> (in Applications).','Choose <b>New Document → Application</b>.','Search for <b>Run Shell Script</b> in the list and drag it to the right.','Replace the text with the line below.','Save (<kbd>⌘</kbd><kbd>S</kbd>) as <b>YouTube</b> in the Applications folder.','Change the icon: copy a YouTube image, select the app in Finder, press <kbd>⌘</kbd><kbd>I</kbd>, click the small icon in the top left and press <kbd>⌘</kbd><kbd>V</kbd>.','Drag the app to the Dock.'],code:'/Applications/LibreWolf.app/Contents/MacOS/librewolf --kiosk https://www.youtube.com',note:'LibreWolf must be closed when you click the icon, otherwise full-screen mode won\'t start. Make another one the same way for other streaming sites.'},
+ {id:'mpv',t:'mpv + yt-dlp',d:'Lowest load, but needs Terminal. Not child-friendly.',k:'adv',facts:[['Price','Free'],['Difficulty','Advanced'],['Add-on','ff2mpv sends a video from LibreWolf to mpv']],steps:['Install mpv and yt-dlp. On Catalina installing can be fiddly. Check that the versions run on 10.15.','yt-dlp now also needs Deno for YouTube.','Play a video with the command below.','Update yt-dlp often with <code>yt-dlp -U</code>.'],code:'mpv --hwdec=auto --ytdl-format="bestvideo[vcodec^=avc1][height<=720]+bestaudio" https://www.youtube.com/watch?v=...',url:'https://mpv.io',btn:'mpv.io',url2:'https://github.com/yt-dlp/yt-dlp',btn2:'yt-dlp'},
+ {id:'stick',t:'Chromecast or Fire TV Stick',d:'The most child-proof option, roughly $40–60.',k:'app',facts:[['Price','Roughly $40–60'],['Upside','Real remote, silent, uses almost no power']],steps:['Buy a Chromecast with Google TV or a Fire TV Stick.','Plug it into a TV or monitor over HDMI.','Sign in to the YouTube app with the remote.'],note:'The 2009 iMac has no HDMI input, so this needs a separate TV or monitor.'}
+]},
+{id:'hw',name:'Hardware',ic:'hw',intro:'What usually makes the biggest difference on a 15-year-old computer.',items:[
+ {id:'dust',t:'Clean out the dust',d:'Probably the main reason the fans are loud.',k:'set',steps:['Shut down and unplug it.','Blow compressed air into the vent slot under the screen and the slot at the top rear. Short bursts.','Hold the fans still if you can reach them, so they don\'t overspin.','A thorough clean means removing the glass and display. Take it to a shop or follow an iFixit guide.'],url:'https://www.ifixit.com/Device/iMac_Intel_21.5%22_EMC_2308',btn:'iFixit guides'},
+ {id:'ssd',t:'Switch to an SSD',d:'Much faster if it still has a spinning hard drive.',k:'adv',facts:[['Price','Roughly $30–60 for a SATA SSD'],['Difficulty','The display has to come off']],steps:['Check first: About This Mac → System Report → <b>SATA</b>. If it says SSD, you already have one.','Buy a 2.5" SATA SSD and an adapter for the 3.5" bay.','Move the hard drive temperature sensor over, or use Macs Fan Control.'],note:'Without the sensor, the hard drive fan runs at max all the time. This is a known issue on the 2009 iMac.'}
+]},
+{id:'code',name:'Swift builds',ic:'code',intro:'For the DeskbarCatalina build that ran heavy.',items:[
+ {id:'swift',t:'Split up long expressions',d:'TaskbarContentView.swift lines 1630 and 1647.',k:'set',steps:['Open <code>TaskbarContentView.swift</code>.','Split the long sums on lines 1630 and 1647 into several <code>let</code> lines.','Give each line the type <code>CGFloat</code>, as in the example.','Build again. Type checking then takes a second or so.'],code:'let trayWidth: CGFloat = runningAppTrayView.minimumOverflowContentWidth()\nlet extra: CGFloat = …   // next part of the sum\nlet total: CGFloat = trayWidth + extra'}
+]}
+];
+const UI={
+ en:{title:'Speed up Catalina',h2:'A cooler, quieter iMac',lead:'Everything that makes a 2009 iMac running macOS Catalina smoother, sorted into categories. Click a button for instructions or a link, and tick off what you have done.',search:'Search',none:'No matches',count:(n,t)=>`${n} of ${t} done`,info:'Info',show:'Show',close:'Done',copy:'Copy',copied:'Copied',sel:'Select and copy',doneL:'Done',tag:{set:'Setting',app:'Download',adv:'Advanced',no:'Avoid'}},
+ sv:{title:'Snabba upp Catalina',h2:'Svalare och tystare iMac',lead:'Allt som gör en iMac från 2009 med macOS Catalina smidigare, uppdelat i kategorier. Klicka på en knapp för instruktioner eller länk, och bocka av det du har gjort.',search:'Sök',none:'Inga träffar',count:(n,t)=>`${n} av ${t} klara`,info:'Info',show:'Visa',close:'Klar',copy:'Kopiera',copied:'Kopierad',sel:'Markera och kopiera',doneL:'Klar',tag:{set:'Inställning',app:'Ladda ner',adv:'Avancerat',no:'Undvik'}}
+};
+const TC={set:'',app:'app',adv:'adv',no:'no'};
+let lang='en';try{lang=localStorage.getItem('catlang')==='sv'?'sv':'en'}catch(e){}
+let DATA,all,T;
+let done={};try{done=JSON.parse(localStorage.getItem('catdone')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('catdone',JSON.stringify(done))}catch(e){}};
+const $=id=>document.getElementById(id);
+function setLang(l){
+ lang=l;try{localStorage.setItem('catlang',l)}catch(e){}
+ DATA=l==='sv'?DATA_SV:DATA_EN;T=UI[l];all=DATA.flatMap(c=>c.items.map(i=>({...i,cat:c})));
+ document.documentElement.lang=l;document.title=T.title;$('h1').textContent=T.title;$('h2').textContent=T.h2;$('lead').textContent=T.lead;
+ $('q').placeholder=T.search;$('q').setAttribute('aria-label',T.search);
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ $('cats').innerHTML=DATA.map(c=>`<button class="cat" data-go="${c.id}">${icon(c.ic,48)}<span>${c.name}</span></button>`).join('');
+ render();
+}
+
+function render(){
+ const q=$('q').value.trim().toLowerCase();
+ const html=DATA.map(c=>{
+  const items=c.items.filter(i=>!q||(i.t+' '+i.d).toLowerCase().includes(q));
+  if(!items.length)return'';
+  return `<section id="${c.id}"><h3>${icon(c.ic,28)}${c.name}</h3><p>${c.intro}</p><div class="group">${items.map(i=>{const tl=T.tag[i.k],tc=TC[i.k];return `<div class="row${done[i.id]?' done':''}"><input type="checkbox" class="chk" data-chk="${i.id}" aria-label="${T.doneL}: ${i.t}"${done[i.id]?' checked':''}><div><div class="t">${i.t}<span class="tag ${tc}">${tl}</span></div><div class="d">${i.d}</div></div><button class="mbtn" data-open="${i.id}">${i.k==='app'?T.info:T.show}</button></div>`}).join('')}</div></section>`
+ }).join('');
+ $('list').innerHTML=html||`<div class="none">${T.none}</div>`;
+ const n=Object.keys(done).filter(k=>done[k]&&all.some(i=>i.id===k)).length;
+ $('count').textContent=T.count(n,all.length);
+ $('fill').style.width=(n/all.length*100)+'%';
+}
+
+let last=null;
+function open(id){
+ const i=all.find(x=>x.id===id);if(!i)return;
+ last=document.activeElement;
+ const links=[i.url&&`<a class="mbtn primary" href="${i.url}" target="_blank" rel="noopener">${i.btn} ↗</a>`,i.url2&&`<a class="mbtn" href="${i.url2}" target="_blank" rel="noopener">${i.btn2} ↗</a>`].filter(Boolean).join('');
+ $('sheet').innerHTML=`<div class="sh">${icon(i.cat.ic,54)}<div><h4 id="stitle">${i.t}</h4><div class="d">${i.cat.name} · ${T.tag[i.k]}</div></div></div>
+ <div class="sb"><p style="margin:4px 0 0">${i.d}</p>
+ ${i.facts?`<dl class="facts">${i.facts.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}
+ <ol>${i.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+ ${i.code?`<div class="code"><pre><code id="codetxt"></code></pre><button class="mbtn" id="copy">${T.copy}</button></div>`:''}
+ ${i.note?`<div class="note">${i.note}</div>`:''}</div>
+ <div class="sf">${links}<button class="mbtn" id="close">${T.close}</button></div>`;
+ if(i.code)$('codetxt').textContent=i.code;
+ $('veil').classList.add('on');$('close').focus();
+ $('close').onclick=close;
+ if(i.code)$('copy').onclick=e=>{navigator.clipboard.writeText(i.code).then(()=>{e.target.textContent=T.copied}).catch(()=>{e.target.textContent=T.sel})};
+}
+function close(){$('veil').classList.remove('on');last&&last.focus&&last.focus()}
+
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-open]');if(o)return open(o.dataset.open);
+ const lb=e.target.closest('[data-lang]');if(lb)return setLang(lb.dataset.lang);
+ const g=e.target.closest('[data-go]');if(g){$('q').value='';render();$(g.dataset.go)?.scrollIntoView({behavior:'smooth'});return}
+ if(e.target===$('veil'))close();
+});
+document.addEventListener('change',e=>{const c=e.target.dataset.chk;if(c){done[c]=e.target.checked;save();render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('veil').classList.contains('on'))close()});
+$('q').addEventListener('input',()=>render());
+addEventListener('claude:export',e=>e.detail.setRows('#list',all.map(i=>({Kategori:i.cat.name,Åtgärd:i.t,Typ:T.tag[i.k],Beskrivning:i.d,Länk:i.url||'',Klar:done[i.id]?'Ja':'Nej'}))));
+setLang(lang);
+}
+</script>
+</body>
+</html>
