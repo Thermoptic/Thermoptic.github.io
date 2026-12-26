@@ -650,6 +650,6 @@ dock.sync();
 icons();
 const asked = decodeURIComponent(location.hash.slice(1)); // …/tidepool/#loopce opens that app
 const known = (id) => APPS.some((a) => a.id === id) || ['settings', 'readme', 'about'].includes(id);
-setTimeout(() => open(known(asked) ? asked : APPS.length ? APPS[0].id : 'readme'), calm() ? 0 : 650);
+if (known(asked)) setTimeout(() => open(asked), calm() ? 0 : 650); // without a name in the address, every window starts closed
 addEventListener('hashchange', () => { const id = decodeURIComponent(location.hash.slice(1)); if (known(id)) open(id); });
 })();
