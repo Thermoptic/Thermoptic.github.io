@@ -38,21 +38,21 @@ window.APPS = [
     screenshots: ['pictures/loopce-keybinds.png', 'pictures/loopce-placements.png', 'pictures/loopce-themes.png']
   },
   {
-    id: 'porthole',
-    name: 'Porthole',
-    icon: 'icons/porthole.svg',
-    tagline: 'Keep an eye on another window.',
-    text: 'Porthole cuts out a small, live, round view of any window and floats it above the rest. Watch the export finish while you get on with something else.',
-    version: '0.9 beta',
-    date: 'November 2026',
-    os: 'macOS 11 Big Sur or later',
-    cpu: 'Intel only, for now',
-    size: '2.1 MB',
-    licence: 'MIT',
-    github: 'https://github.com/Thermoptic',
-    download: 'https://github.com/Thermoptic',
-    features: ['Shows any window, live and round', 'Stays on top of everything', 'Zooms with a scroll of the mouse', 'Fades when the pointer comes near', 'Closes with a double-click'],
-    news: [['0.9 beta', 'Fades when the pointer comes near.'], ['0.8 beta', 'First public test.']],
-    sample: true
+    id: 'deskbar',
+    name: 'DeskBar',
+    icon: 'icons/deskbar.png',
+    tagline: 'A Windows-style taskbar for macOS Catalina.',
+    text: 'DeskBar - Catalina Edition puts a taskbar along the bottom of the screen, with a Start button, a button for every window, a system tray and a clock. It is a port of DeskBar by Rajesh Goli to macOS 10.15, with many additions of its own.',
+    version: '0.7.0',
+    date: 'December 2026',
+    os: 'macOS 10.15 Catalina or later',
+    cpu: 'Intel',
+    size: '2.5 MB',
+    licence: 'MIT. Based on DeskBar by Rajesh Goli',
+    github: 'https://github.com/Thermoptic/DeskbarCatalina',
+    download: 'https://github.com/Thermoptic/DeskbarCatalina/raw/main/releases/DeskBar-Catalina-Edition-v0.7.0.zip',
+    features: ['A button for every window, with live previews', '11 themes and 4 layouts', 'A system tray with a sound panel and music controls', 'Fold-out widgets for screenshots, system load, commands and desktops', 'Quick Folders and a Downloads stack', 'Mouse shortcuts and an Option-Tab window switcher'],
+    news: [['0.7.0', 'Porcelain themes, a sound panel, a desktops widget and new screenshot clicks.']],
+    screenshots: ['pictures/deskbar-themes.png', 'pictures/deskbar-widgets.png']
   }
 ];
