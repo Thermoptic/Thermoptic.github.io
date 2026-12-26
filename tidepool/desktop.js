@@ -462,10 +462,10 @@ function load(file, done) {
 /* ---------- desktop icons ---------- */
 const desk = $('#desk');
 function icons() {
-  const list = APPS.map((a) => [a.id, a.name, a.icon]).concat([['readme', 'Read Me', 'icons/readme.svg']]);
-  desk.replaceChildren(...list.map(([id, name, icon]) => {
-    const e = h('button', { type: 'button', class: 'icon', 'data-id': id }, stand(icon), h('span', { class: 'label' }, name));
-    const start = () => { const r = $('img', e).getBoundingClientRect(); open(id, { x: r.left, y: r.top, w: r.width, h: r.height }); };
+  const list = APPS.map((a) => [a.id, a.name, a.icon]).concat([['readme', 'Read Me', 'icons/readme.svg']], (SITE.links || []).map((l) => ['link:' + l.url, l.name, l.icon, l.url]));
+  desk.replaceChildren(...list.map(([id, name, icon, url]) => {
+    const e = h('button', { type: 'button', class: 'icon', 'data-id': id, title: url }, stand(icon), h('span', { class: 'label' }, name));
+    const start = () => { if (url) return go(url); const r = $('img', e).getBoundingClientRect(); open(id, { x: r.left, y: r.top, w: r.width, h: r.height }); };
     let touch = false, moved = false;
     e.addEventListener('click', (ev) => { if (!moved && (touch || ev.detail === 0)) start(); });
     e.addEventListener('dblclick', () => { if (!touch) start(); });

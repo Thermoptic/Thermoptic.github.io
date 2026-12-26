@@ -18,6 +18,10 @@ window.SITE = {
     'Hello, and welcome to my desktop. I write small programs for the Mac, and this is where they live.',
     'Double-click an icon, or click one in the Dock, to see what it does and where to get it. Everything here moves: drag the windows, roll one into the Dock with the yellow button, and make the place your own in Settings.',
     'All the source code is on GitHub. If something breaks, tell me there.'
+  ],
+  // web links on the desktop, under Read Me; each opens in a new browser window or tab
+  links: [
+    { name: 'Thermapptic', url: 'https://thermoptic.github.io/', icon: 'icons/web.svg' }
   ]
 };
 
