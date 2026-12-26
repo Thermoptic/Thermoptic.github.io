@@ -136,7 +136,16 @@ ul.ticks li::before { content: ''; flex: none; width: 11px; height: 11px; border
 /* documents, about */
 .doc { min-height: 100%; padding: 26px 30px 34px; background: var(--field); font-size: 15px; line-height: 1.65; }
 .doc p { margin: 0 0 14px; max-width: 62ch; }
-.about { padding: 26px; text-align: center; } .about img { width: 96px; height: 96px; } .about h1 { font-size: 28px; margin: 6px 0; } .about p { margin: 0 0 12px; color: var(--soft); }
+.about { padding: 14px 18px 18px; text-align: center; font-size: 13px; line-height: 1.45; }
+.blob { display: block; width: 116px; height: 139px; margin: 0 auto; }
+.blob img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 4px 4px rgba(0,10,40,.42)); }
+.poked img { transform-origin: 50% 88%; animation: poke .9s ease-out; }
+@keyframes poke { 12% { transform: scale(1.16, .82); } 30% { transform: scale(.88, 1.13); } 48% { transform: scale(1.08, .93); } 66% { transform: scale(.96, 1.04); } 84% { transform: scale(1.02, .985); } }
+.mark { width: 188px; height: 41px; margin: 4px auto 0; background: var(--ink); -webkit-mask: url(icons/wordmark.svg) center / contain no-repeat; mask: url(icons/wordmark.svg) center / contain no-repeat; }
+.ver { min-height: 28px; padding: 0 10px; font-size: 12px; }
+.about dl { display: block; margin: 6px 0 14px; } .about dl div { margin-top: 2px; } .about dt, .about dd { display: inline; font-weight: 400; }
+.about .gel { min-height: 28px; padding: 2px 20px; }
+.about p { margin: 16px 0 0; font-size: 12px; line-height: 1.45; color: var(--soft); }
 
 /* settings */
 .tools { display: flex; justify-content: center; gap: 6px; padding: 8px; border-bottom: 1px solid var(--rule); }

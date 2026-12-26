@@ -131,6 +131,7 @@ function open(id, from) {
   put(w, r);
   wins.set(id, w);
   $('#desk').after(el);
+  if (def.ready) { def.ready(w); el.classList.remove('glide'); }
   focus(w);
   el.focus({ preventScroll: true });
   dock.sync();
@@ -368,8 +369,34 @@ function content(id) {
   if (a) return { title: a.name, icon: a.icon, app: a, w: 780, h: 580, body: appBody(a) };
   if (id === 'settings') return { title: 'Settings', icon: 'icons/settings.svg', w: 600, h: 570, body: settingsBody() };
   if (id === 'readme') return { title: 'Read Me', icon: 'icons/readme.svg', w: 500, h: 420, body: h('div', { class: 'doc' }, h('h1', {}, 'Read Me'), SITE.readme.map((t) => h('p', {}, t)), h('p', {}, h('a', { href: SITE.github, target: '_blank', rel: 'noopener' }, SITE.github.replace('https://', '')))) };
-  if (id === 'about') return { title: 'About ' + SITE.name, icon: 'icons/drop.svg', w: 340, h: 330, body: h('div', { class: 'about' }, h('img', { src: 'icons/drop.svg', alt: '' }), h('h1', {}, SITE.name), h('p', {}, APPS.length + (APPS.length === 1 ? ' app' : ' apps') + ' by ' + SITE.owner), h('p', {}, 'A small desktop, made to feel like the Mac did around 2001. Not made by or connected to Apple.')) };
+  if (id === 'about') return { title: 'About This Mac', icon: 'icons/drop.svg', w: 300, h: 420, body: aboutBody(), ready: snug };
   return null;
+}
+
+/* About This Mac, more or less */
+const VERSIONS = ['Version 10.2 and a half', 'Build 0C34N', 'Serial number: yes'];
+const FACTS = () => [
+  [['Memory', '2 GB, mostly of the summer of 2002'], ['Processor', '900 MHz PowerPuddle G4']],
+  [['Startup disk', 'Slightly damp'], ['Graphics', 'Millions of colours, nearly all of them teal'], ['Display', innerWidth + ' × ' + innerHeight + ', water resistant']],
+  [['Cooling', 'Yes, it is water'], ['Uptime', 'Since you got here'], ['Warranty', 'Evaporated'], ['Fish', '0 found (searching…)']]
+];
+const MORE = ['More Info…', 'Even More Info…', 'Less Info'];
+function aboutBody() {
+  let stage = 0, v = 0;
+  const facts = h('dl', { 'aria-live': 'polite' }), more = h('button', { type: 'button', class: 'gel', onclick: () => { stage = (stage + 1) % 3; fill(); const w = wins.get('about'); if (w) snug(w); } });
+  const fill = () => { facts.replaceChildren(...FACTS().slice(0, stage + 1).flat().map(([k, t]) => h('div', {}, h('dt', {}, k + ': '), h('dd', {}, t)))); more.textContent = MORE[stage]; };
+  const version = h('button', { type: 'button', class: 'ver', title: 'Go on, click it', onclick: () => { v = (v + 1) % VERSIONS.length; version.textContent = VERSIONS[v]; } }, VERSIONS[0]);
+  const drop = h('button', { type: 'button', class: 'blob', 'aria-label': 'Poke the drop', onclick: () => { drop.classList.remove('poked'); void drop.offsetWidth; drop.classList.add('poked'); } }, h('img', { src: 'icons/drop-large.svg', alt: '' }));
+  fill();
+  return h('div', { class: 'about' }, drop, h('h1', { class: 'mark', role: 'img', 'aria-label': 'Tidepool OS' }), version, facts, more,
+    h('p', {}, '™ & © ' + SITE.owner + ', 1983–2002, then a long nap, then 2026. Not made by Apple, who used real computers.'));
+}
+// makes a window exactly as tall as what is in it
+function snug(w) {
+  const r = place(w), a = area(), H = Math.min($('.bar', w.el).offsetHeight + $('.body', w.el).firstChild.offsetHeight, a.h - 8);
+  w.el.classList.add('glide');
+  put(w, { ...r, h: H, y: Math.max(a.y, Math.min(r.y, a.y + a.h - H - 4)) });
+  setTimeout(() => w.el.classList.remove('glide'), 340);
 }
 
 function tabset(list, cls) {
@@ -535,7 +562,7 @@ function tidy() {
 }
 const wallpaper = () => { open('settings'); wallTab(); };
 const entries = {
-  drop: () => [['About ' + SITE.name, () => open('about')], '-', ['Settings…', () => open('settings')], ['Change wallpaper…', wallpaper], '-', ['Restart', () => location.reload()]],
+  drop: () => [['About This Mac', () => open('about')], '-', ['Settings…', () => open('settings')], ['Change wallpaper…', wallpaper], '-', ['Restart', () => location.reload()]],
   first: () => active && active.app
     ? [['Download ' + active.title, () => go(active.app.download), !active.app.download], ['View on GitHub', () => go(active.app.github), !active.app.github], '-', ['Close ' + active.title, () => close(active)]]
     : [['Read Me', () => open('readme')], ['Clean up', tidy], '-', [SITE.owner + ' on GitHub', () => go(SITE.github)]],
@@ -586,7 +613,7 @@ addEventListener('contextmenu', (e) => {
   if (e.target !== desk) return;
   e.preventDefault();
   shut();
-  const menu = build([['Change wallpaper…', wallpaper], ['Settings…', () => open('settings')], '-', ['Clean up', tidy], ['About ' + SITE.name, () => open('about')]]);
+  const menu = build([['Change wallpaper…', wallpaper], ['Settings…', () => open('settings')], '-', ['Clean up', tidy], ['About This Mac', () => open('about')]]);
   menu.classList.add('free');
   document.body.append(menu);
   menu.style.left = Math.min(e.clientX, innerWidth - menu.offsetWidth - 6) + 'px';
