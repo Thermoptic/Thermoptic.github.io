@@ -21,13 +21,49 @@
        <path fill="#fff" opacity=".14" d="M-40 420C300 180 700 560 1640-60V-20C740 620 330 250-40 520z"/>
        <path fill="none" stroke="#fff" stroke-width="2" opacity=".6" d="M-40 640C300 340 680 800 1640 50M-40 660C320 350 700 830 1640 70"/>`),
 
-    dunes: ([a, b, c, d]) => svg(
-      grad('sky', [[0, a], [.7, b]], 'x1="0" y1="0" x2="0" y2="1"') + grad('d1', [[0, b], [1, c]], 'x1="0" y1="0" x2="0" y2="1"') +
-      grad('d2', [[0, c], [1, d]], 'x1="0" y1="0" x2="1" y2="1"') + grad('d3', [[0, '#fff', .55], [1, '#fff', 0]], 'x1="0" y1="0" x2="0" y2="1"'),
-      `<path fill="url(#sky)" d="M0 0h1600v1000H0z"/><circle cx="1180" cy="300" r="120" fill="#fff" opacity=".85"/><circle cx="1180" cy="300" r="190" fill="#fff" opacity=".16"/>
-       <path fill="url(#d1)" d="M0 560C300 440 520 480 760 570S1300 640 1600 470V1000H0z"/><path fill="url(#d3)" d="M0 560C300 440 520 480 760 570 560 540 300 520 0 700z"/>
-       <path fill="url(#d2)" d="M0 760C380 640 640 880 960 760S1400 600 1600 660V1000H0z"/><path fill="url(#d3)" opacity=".7" d="M960 760C1200 660 1400 600 1600 660V760C1380 690 1160 740 960 760z"/>
-       <path fill="${d}" d="M0 900C420 820 820 1000 1600 850V1000H0z"/>`),
+    // one drop, and the rings it leaves
+    drop: ([a, b, c, d]) => {
+      let s = '';
+      for (let i = 13; i > 0; i--) {
+        const r = 34 + i * 46 + i * i * 3.4, o = Math.max(.1, .95 - i * .066), w = 5 + i * 1.7;
+        s += `<ellipse cx="800" cy="650" rx="${r | 0}" ry="${r * .3 | 0}" stroke="${a}" stroke-width="${(w * 1.5).toFixed(1)}" opacity="${(o * .5).toFixed(2)}"/>` +
+          `<ellipse cx="800" cy="${(650 - w * .7).toFixed(1)}" rx="${r | 0}" ry="${r * .3 | 0}" stroke="url(#ri)" stroke-width="${(w * .7).toFixed(1)}" opacity="${o.toFixed(2)}"/>`;
+      }
+      return svg(grad('bg', [[0, a], [.28, b], [.52, c], [.8, b], [1, a]], 'x1="0" y1="0" x2="0" y2="1"') +
+        grad('ri', [[0, '#fff', .15], [.35, d], [.5, '#fff'], [.65, d], [1, '#fff', .15]], 'x1="0" y1="0" x2="1" y2="0"') +
+        grad('dr', [[0, d], [.45, b], [1, a]], 'x1="0" y1="0" x2="0" y2="1"') + grad('hi', [[0, '#fff', .95], [1, '#fff', .05]], 'x1="0" y1="0" x2="0" y2="1"') +
+        `<radialGradient id="su"><stop offset="0" stop-color="${d}" stop-opacity=".95"/><stop offset="1" stop-color="${d}" stop-opacity="0"/></radialGradient>` +
+        `<radialGradient id="gl" cx=".5" cy=".92" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="${d}" stop-opacity="0"/></radialGradient>`,
+      `<path fill="url(#bg)" d="M0 0h1600v1000H0z"/><ellipse cx="800" cy="450" rx="900" ry="230" fill="url(#su)" opacity=".75"/><g fill="none">${s}</g>
+       <ellipse cx="800" cy="650" rx="46" ry="13" fill="${a}" opacity=".55"/><ellipse cx="800" cy="647" rx="30" ry="7" fill="#fff" opacity=".7"/>
+       <g transform="translate(800 330)"><path id="d" fill="url(#dr)" stroke="${a}" stroke-width="2" d="M0-130C14-66 66-28 66 30A66 64 0 0 1-66 30C-66-28-14-66 0-130z"/><path fill="url(#gl)" d="M0-130C14-66 66-28 66 30A66 64 0 0 1-66 30C-66-28-14-66 0-130z"/><path fill="url(#hi)" d="M-3-96C-14-50-50-24-52 20-40 0-22-8-6-12-16-40-10-70-3-96z"/><ellipse cx="30" cy="38" rx="10" ry="17" transform="rotate(24 30 38)" fill="#fff" opacity=".75"/></g>`);
+    },
+
+    // sunlight on the bottom of shallow water: a net of light between rounded cells
+    shallows: ([a, b, c, d]) => {
+      const r = dice(4711), S = 118, C = 16, R = 11, pts = [];
+      for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) pts.push([(x - .5 + r() * .92) * S, (y - .5 + r() * .92) * S]);
+      const cells = (grow, dx, dy) => pts.map(([px, py], n) => {
+        let poly = [[px - 200, py - 200], [px + 200, py - 200], [px + 200, py + 200], [px - 200, py + 200]];
+        pts.forEach(([qx, qy], m) => {
+          if (m === n || Math.hypot(qx - px, qy - py) > 400) return;
+          const mx = (px + qx) / 2, my = (py + qy) / 2, side = (v) => (v[0] - mx) * (qx - px) + (v[1] - my) * (qy - py), out = [];
+          poly.forEach((v, i) => {
+            const w = poly[(i + 1) % poly.length], sv = side(v), sw = side(w);
+            if (sv <= 0) out.push(v);
+            if (sv * sw < 0) { const t = sv / (sv - sw); out.push([v[0] + (w[0] - v[0]) * t, v[1] + (w[1] - v[1]) * t]); }
+          });
+          poly = out;
+        });
+        if (poly.length < 3) return '';
+        const p = poly.map(([x, y]) => [px + (x - px) * grow + dx, py + (y - py) * grow + dy]), mid = (i) => { const u = p[i % p.length], v = p[(i + 1) % p.length]; return ((u[0] + v[0]) / 2).toFixed(0) + ' ' + ((u[1] + v[1]) / 2).toFixed(0); };
+        return 'M' + mid(0) + p.map((_, i) => { const q = p[(i + 1) % p.length]; return 'Q' + q[0].toFixed(0) + ' ' + q[1].toFixed(0) + ' ' + mid(i + 1); }).join('') + 'z';
+      }).join('');
+      return svg(grad('bg', [[0, d], [1, c]], 'x1="0" y1="0" x2="1" y2="1"') + '<linearGradient id="ce" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="1300" y2="1000">' + `<stop offset="0" stop-color="${c}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient>` +
+        `<radialGradient id="su" cx=".22" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
+        grad('dp', [[.3, a, 0], [1, a, .75]]),
+      `<path fill="url(#ce)" d="M0 0h1600v1000H0z"/><path fill="${d}" opacity=".3" fill-rule="evenodd" d="M0 0h1600v1000H0z${cells(.9, 26, 34)}"/><path fill="#fff" opacity=".3" fill-rule="evenodd" d="M0 0h1600v1000H0z${cells(.93, 0, 0)}"/><path fill="#fff" opacity=".6" fill-rule="evenodd" d="M0 0h1600v1000H0z${cells(1, 0, 0)}"/><path fill="url(#dp)" d="M0 0h1600v1000H0z"/><path fill="url(#su)" d="M0 0h1600v1000H0z"/>`);
+    },
 
     bubbles: ([a, b, c]) => {
       const r = dice(77);
@@ -42,18 +78,6 @@
       `<path fill="url(#bg)" d="M0 0h1600v1000H0z"/>${s}`);
     },
 
-    night: ([a, b, c, d]) => {
-      const r = dice(2001);
-      let s = '';
-      for (let i = 0; i < 150; i++) s += `<circle cx="${r() * 1600 | 0}" cy="${r() * 620 | 0}" r="${(.6 + r() * 1.7).toFixed(1)}" fill="#fff" opacity="${(.3 + r() * .7).toFixed(2)}"/>`;
-      let w = '';
-      for (let i = 0; i < 30; i++) { const y = 690 + i * i * .36, l = 60 + r() * 130 + i * 5; w += `<rect x="${(1090 - l / 2 + r() * 70 - 35) | 0}" y="${y | 0}" width="${l | 0}" height="${3 + i / 7 | 0}" rx="2" fill="#fff" opacity="${(.65 - i * .017).toFixed(2)}"/>`; }
-      return svg(grad('bg', [[0, a], [.55, b], [.68, c]], 'x1="0" y1="0" x2="0" y2="1"') + grad('se', [[0, c], [.35, b], [1, a]], 'x1="0" y1="0" x2="0" y2="1"') +
-        `<radialGradient id="mo"><stop offset="0" stop-color="${d}" stop-opacity=".8"/><stop offset="1" stop-color="${d}" stop-opacity="0"/></radialGradient>`,
-      `<path fill="url(#bg)" d="M0 0h1600v1000H0z"/>${s}<circle cx="1090" cy="330" r="330" fill="url(#mo)" opacity=".5"/><circle cx="1090" cy="330" r="82" fill="#fffbe8"/><circle cx="1066" cy="312" r="15" fill="#e6dfc4" opacity=".7"/><circle cx="1112" cy="352" r="22" fill="#e6dfc4" opacity=".6"/><circle cx="1100" cy="296" r="9" fill="#e6dfc4" opacity=".6"/>
-       <path fill="url(#se)" d="M0 680h1600v320H0z"/>${w}<path fill="${a}" d="M0 680C130 610 240 640 330 660S520 610 640 680z"/><path fill="${a}" opacity=".75" d="M1280 680C1370 636 1480 620 1600 640V680z"/>`);
-    },
-
     stripes: ([a, b]) => svg(
       grad('bg', [[0, a], [1, b]], 'x1="0" y1="0" x2="0" y2="1"') +
       '<pattern id="p" width="8" height="8" patternUnits="userSpaceOnUse"><path fill="#fff" opacity=".13" d="M0 0h8v4H0z"/></pattern>' +
@@ -65,10 +89,10 @@
     { id: 'swell', name: 'Swell', kind: 'swoosh', c: ['#1b4fa6', '#4a8ddd', '#a9d2f7', '#dff1ff'] },
     { id: 'dusk', name: 'Dusk', kind: 'swoosh', c: ['#4a1f7a', '#c2478c', '#ffb27a', '#ffe9c2'] },
     { id: 'kelp', name: 'Kelp', kind: 'swoosh', c: ['#0c5a4c', '#36a27a', '#c4ecaa', '#f2ffe0'] },
-    { id: 'graphite', name: 'Graphite', kind: 'swoosh', c: ['#3c444e', '#7d8792', '#c6ced6', '#f2f5f8'] },
+    { id: 'lagoon', name: 'Lagoon', kind: 'swoosh', c: ['#075b6b', '#12a3b2', '#a3e8e6', '#e6fffb'] },
     { id: 'bubbles', name: 'Bubbles', kind: 'bubbles', c: ['#0b5fb0', '#19a7c9', '#a5f0e6'] },
-    { id: 'dunes', name: 'Dunes', kind: 'dunes', c: ['#6fb4e0', '#fbe3b8', '#e3a45c', '#a65a2c'] },
-    { id: 'moonrise', name: 'Moonrise', kind: 'night', c: ['#071336', '#1c3f86', '#6f8fd0', '#b9cdfb'] },
+    { id: 'droplet', name: 'Droplet', kind: 'drop', c: ['#06566a', '#0fa5b4', '#7fdbe0', '#dcfbf8'] },
+    { id: 'shallows', name: 'Shallows', kind: 'shallows', c: ['#06647a', '#0fa5b4', '#5fd3d6', '#d8fff6'] },
     { id: 'stripes', name: 'Pinstripe', kind: 'stripes', c: ['#0a7f8d', '#45bfca'] }
   ].map((w) => ({ ...w, url: 'data:image/svg+xml,' + encodeURIComponent(draw[w.kind](w.c)) }));
 })();

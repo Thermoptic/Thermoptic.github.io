@@ -41,6 +41,8 @@ try {
   const old = JSON.parse(localStorage.getItem(KEY) || '{}');
   // the first version saved its defaults (Aqua on Swell) as if they had been chosen: let those follow the new ones
   if (!old.v) { if (old.accent === '#2f7de0') delete old.accent; if (old.wall === 'swell') delete old.wall; }
+  const swapped = { graphite: 'lagoon', dunes: 'droplet', moonrise: 'shallows' }; // wallpapers that have been replaced
+  if (swapped[old.wall]) old.wall = swapped[old.wall];
   set = { ...set, ...old };
 } catch (e) { /* storage is off: defaults are fine */ }
 let picture = '';
