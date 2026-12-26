@@ -1,7 +1,7 @@
 /* The --a… colours come from the accent picked in Settings (see paint() in desktop.js). */
 :root {
-  --a: #2f7de0; --a-hi: #e4f0ff; --a-lo: #a9cef7; --a-mid: #6eaef2; --a-glow: #cdeeff; --a-edge: #1c4a86; --a-ink: #0c2342;
-  --sel1: #3f7fd6; --sel2: #2560b6;
+  --a: #0fa5b4; --a-hi: #ddf2f4; --a-lo: #96d7de; --a-mid: #57c0cb; --a-glow: #caebee; --a-edge: #085b63; --a-ink: #032124;
+  --sel1: #0c818c; --sel2: #09656d;
   --face: #fff; --stripe: #f3f5f7; --bar1: rgba(255,255,255,.8); --bar2: rgba(224,228,233,.8); --rule: #9aa1a9;
   --ink: #111; --soft: #4b5158; --field: #fff; --line: #b8bec5; --edge: #6e7680;
   --gel1: #fff; --gel2: #f0f1f3; --gel3: #d5d9dd; --gel4: #f8f9fa; --gel-edge: #6d757e; --link: #0a4fb0;
@@ -16,7 +16,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
-body { font: 14px/1.5 var(--font); color: var(--ink); background: #2f6fc4; -webkit-text-size-adjust: 100%; }
+body { font: 14px/1.5 var(--font); color: var(--ink); background: #19a7c9; -webkit-text-size-adjust: 100%; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: default; border: 0; background: none; padding: 0; }
 a { color: var(--link); }

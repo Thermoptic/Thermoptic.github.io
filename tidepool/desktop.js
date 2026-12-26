@@ -34,13 +34,20 @@ const want = +new URLSearchParams(location.search).get('apps'); // ?apps=12 fill
 if (want > APPS.length) for (let i = APPS.length; i < Math.min(want, 40); i++) { const a = window.APPS[i % window.APPS.length]; APPS.push({ ...a, id: a.id + '-' + i, name: a.name + ' ' + (i + 1) }); }
 
 /* ---------- settings ---------- */
-const FRESH = { accent: '#2f7de0', skin: 'pinstripe', wall: 'swell', wallColor: '#4a7fc4', size: 68, mag: 60, places: {} };
+const FRESH = { accent: '#0fa5b4', skin: 'pinstripe', wall: 'bubbles', wallColor: '#4a7fc4', size: 68, mag: 60, places: {} };
 const KEY = 'tidepool';
-let set = { ...FRESH };
-try { set = { ...set, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) { /* storage is off: defaults are fine */ }
+let set = { ...FRESH, places: {} };
+try {
+  const old = JSON.parse(localStorage.getItem(KEY) || '{}');
+  // the first version saved its defaults (Aqua on Swell) as if they had been chosen: let those follow the new ones
+  if (!old.v) { if (old.accent === '#2f7de0') delete old.accent; if (old.wall === 'swell') delete old.wall; }
+  set = { ...set, ...old };
+} catch (e) { /* storage is off: defaults are fine */ }
 let picture = '';
 try { picture = localStorage.getItem(KEY + '-picture') || ''; } catch (e) { /* same */ }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(set)); } catch (e) { /* same */ } };
+const save = () => { try { const mine = { v: 2 }; // only what differs from the defaults
+  for (const k in set) if (set[k] !== FRESH[k]) mine[k] = set[k];
+  localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) { /* same */ } };
 
 const rgb = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
 const hex = (c) => '#' + c.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
