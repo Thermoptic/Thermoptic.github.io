@@ -78,13 +78,17 @@ img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 .bar span { padding: 0 90px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .win:not(.on) .bar span { opacity: .6; }
 .lights { position: absolute; left: 7px; display: flex; }
-.lights button { width: 22px; height: 30px; display: grid; place-items: center; }
-.lights i { width: 16px; height: 17px; padding-bottom: 1px; display: grid; place-items: center; font: 700 11px/1 Verdana, sans-serif; color: transparent; background: center / 100% 100% no-repeat; }
-.lights:hover i, .lights button:focus-visible i { color: rgba(0,0,0,.75); }
+.lights button { width: 22px; height: 30px; padding-top: 7px; display: grid; justify-items: center; align-items: start; }
+.lights i { width: 16px; height: 17.12px; display: block; background: center / 100% 100% no-repeat; }
+.lights svg { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .12s; }
+.lights path { fill: none; stroke: var(--sign); stroke-width: 12.5; stroke-linecap: round; }
+.lights .lo { stroke: rgba(255,255,255,.4); transform: translateY(6px); } .lights .c .lo { display: none; }
+.lights .c { --sign: #560000; } .lights .n { --sign: #5c2d00; } .lights .z { --sign: #143f00; }
+.lights button:hover svg, .lights button:focus-visible svg { opacity: 1; }
 .lights .c i { background-image: url(icons/light-red.svg); }
 .lights .n i { background-image: url(icons/light-amber.svg); }
 .lights .z i { background-image: url(icons/light-green.svg); }
-.win:not(.on) .lights:not(:hover) i { background-image: url(icons/light-grey.svg); }
+.win:not(.on) .lights button:not(:hover) i { background-image: url(icons/light-grey.svg); }
 .lights button:active i { filter: brightness(.7); }
 .body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; }
 .grip { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; touch-action: none; cursor: nwse-resize; background: linear-gradient(135deg, transparent 52%, var(--rule) 52% 56%, transparent 56% 66%, var(--rule) 66% 70%, transparent 70% 80%, var(--rule) 80% 84%, transparent 84%); }
@@ -200,7 +204,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .slide { grid-template-columns: 88px minmax(0, 1fr) 48px; }
 }
 @media (pointer: coarse) {
-  #menubar { height: 40px; } #desk { top: 40px; } .bar { height: 42px; } .lights button { width: 34px; height: 42px; } .bar span { padding: 0 112px; }
+  #menubar { height: 40px; } #desk { top: 40px; } .bar { height: 42px; } .lights button { width: 34px; height: 42px; padding-top: 13px; } .bar span { padding: 0 112px; }
   .menu button { min-height: 44px; } .gel { min-height: 44px; border-radius: 23px; } .tabs button { min-height: 44px; } .tabs { margin-bottom: -22px; } .pane { padding-top: 40px; }
   .grip { width: 34px; height: 34px; }
 }

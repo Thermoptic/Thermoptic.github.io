@@ -110,9 +110,10 @@ function open(id, from) {
   if (!def) return;
   const el = h('section', { class: 'win', tabindex: '-1', role: 'dialog', 'aria-label': def.title });
   w = { id, el, title: def.title, icon: def.icon, app: def.app };
-  const light = (c, label, sign, run) => h('button', { type: 'button', class: c, 'aria-label': label, onclick: run }, h('i', { 'aria-hidden': 'true' }, sign));
+  const light = (c, label, sign, run) => h('button', { type: 'button', class: c, 'aria-label': label, onclick: run },
+    h('i', { 'aria-hidden': 'true' }, svg(`<svg viewBox="0 0 100 107"><path class="lo" d="${sign}"/><path d="${sign}"/></svg>`))); // same grid as icons/light-*.svg: the middle is 50 50
   const bar = h('div', { class: 'bar' },
-    h('div', { class: 'lights' }, light('c', 'Close', '×', () => close(w)), light('n', 'Minimise', '−', () => minimise(w)), light('z', 'Zoom', '+', () => zoom(w))),
+    h('div', { class: 'lights' }, light('c', 'Close', 'M31.25 31.25L68.75 68.75M68.75 31.25L31.25 68.75', () => close(w)), light('n', 'Minimise', 'M28 50H72', () => minimise(w)), light('z', 'Zoom', 'M28 50H72M50 28V72', () => zoom(w))),
     h('span', {}, def.title));
   const grip = h('div', { class: 'grip' });
   el.append(bar, h('div', { class: 'body' }, def.body), grip);
