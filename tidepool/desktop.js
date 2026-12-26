@@ -24,6 +24,9 @@ function h(tag, props, ...kids) {
 }
 function svg(markup) { const d = document.createElement('div'); d.innerHTML = markup; return d.firstElementChild; } // only for the fixed drawings below
 
+// an icon standing on a small shadow, so that every app gets one without having it in the picture
+const stand = (src, alt) => h('span', { class: 'pic ground' }, h('img', { src, alt: alt || '' }));
+
 /* ---------- apps ---------- */
 const SITE = window.SITE;
 let APPS = window.APPS.slice();
@@ -253,7 +256,7 @@ const dock = (function () {
 
   function item(id, name, icon, run) {
     const mini = id.startsWith('mini:');
-    const pic = h('span', { class: 'pic' }, mini ? h('span', { class: 'tile' }, h('img', { src: icon, alt: '' })) : h('img', { src: icon, alt: '' }));
+    const pic = mini ? h('span', { class: 'pic' }, h('span', { class: 'tile' }, h('img', { src: icon, alt: '' }))) : stand(icon);
     const el = h('button', { type: 'button', class: 'di' + (mini ? ' mini' : ''), 'data-id': id, 'aria-label': (mini ? 'Bring back ' : '') + name }, pic, h('b', { 'aria-hidden': 'true' }, name));
     el.addEventListener('click', () => run(el));
     return { id, el, grow: 0, goal: 1, scale: 1 };
@@ -383,7 +386,7 @@ function appBody(a) {
   if (t) t.pane.className = 'pane';
   const link = (url, text, cls) => url && h('a', { class: 'gel ' + cls, href: url, target: '_blank', rel: 'noopener' }, text);
   return h('div', { class: 'app' },
-    h('div', { class: 'lead' }, h('img', { src: a.icon, alt: a.name + ' icon' }),
+    h('div', { class: 'lead' }, stand(a.icon, a.name + ' icon'),
       h('div', {}, h('h1', {}, a.name), h('p', { class: 'tag' }, a.tagline), h('p', { class: 'text' }, a.text),
         h('div', { class: 'acts' }, link(a.download, 'Download', 'main'), link(a.github, 'View on GitHub', '')))),
     t && t.bar, t && t.pane,
@@ -454,7 +457,7 @@ const desk = $('#desk');
 function icons() {
   const list = APPS.map((a) => [a.id, a.name, a.icon]).concat([['readme', 'Read Me', 'icons/readme.svg']]);
   desk.replaceChildren(...list.map(([id, name, icon]) => {
-    const e = h('button', { type: 'button', class: 'icon', 'data-id': id }, h('img', { src: icon, alt: '' }), h('span', {}, name));
+    const e = h('button', { type: 'button', class: 'icon', 'data-id': id }, stand(icon), h('span', { class: 'label' }, name));
     const start = () => { const r = $('img', e).getBoundingClientRect(); open(id, { x: r.left, y: r.top, w: r.width, h: r.height }); };
     let touch = false, moved = false;
     e.addEventListener('click', (ev) => { if (!moved && (touch || ev.detail === 0)) start(); });

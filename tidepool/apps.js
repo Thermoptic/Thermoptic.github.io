@@ -8,6 +8,7 @@
              screenshots (list of image files), sample (true = marked as a made-up app)
 
   Icons: square SVG or PNG with a transparent background, 512 px or larger, in icons/.
+  Leave out the shadow on the ground: the page draws one under every icon.
 */
 window.SITE = {
   name: 'Tidepool',
