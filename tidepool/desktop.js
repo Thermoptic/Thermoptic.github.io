@@ -98,8 +98,7 @@ function focus(w) {
 }
 function focusTop() {
   const next = [...wins.values()].filter((w) => !w.mini && !w.gone).sort((a, b) => b.el.style.zIndex - a.el.style.zIndex)[0];
-  active = active && active.gone ? null : active;
-  focus(next || null);
+  if (next) focus(next); else { if (active) active.el.classList.remove('on'); active = null; menubar(); }
   if (next) next.el.focus({ preventScroll: true });
 }
 
