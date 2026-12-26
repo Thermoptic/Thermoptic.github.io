@@ -69,6 +69,6 @@
     { id: 'bubbles', name: 'Bubbles', kind: 'bubbles', c: ['#0b5fb0', '#19a7c9', '#a5f0e6'] },
     { id: 'dunes', name: 'Dunes', kind: 'dunes', c: ['#6fb4e0', '#fbe3b8', '#e3a45c', '#a65a2c'] },
     { id: 'moonrise', name: 'Moonrise', kind: 'night', c: ['#071336', '#1c3f86', '#6f8fd0', '#b9cdfb'] },
-    { id: 'stripes', name: 'Pinstripe', kind: 'stripes', c: ['#5d86bd', '#8fb2dc'] }
+    { id: 'stripes', name: 'Pinstripe', kind: 'stripes', c: ['#0a7f8d', '#45bfca'] }
   ].map((w) => ({ ...w, url: 'data:image/svg+xml,' + encodeURIComponent(draw[w.kind](w.c)) }));
 })();
