@@ -81,8 +81,10 @@
     stripes: ([a, b]) => svg(
       grad('bg', [[0, a], [1, b]], 'x1="0" y1="0" x2="0" y2="1"') +
       '<pattern id="p" width="8" height="8" patternUnits="userSpaceOnUse"><path fill="#fff" opacity=".13" d="M0 0h8v4H0z"/></pattern>' +
-      '<radialGradient id="v" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>',
-      '<path fill="url(#bg)" d="M0 0h1600v1000H0z"/><path fill="url(#v)" d="M0 0h1600v1000H0z"/><path fill="url(#p)" d="M0 0h1600v1000H0z"/>')
+      '<radialGradient id="v" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+      // the vignette: nothing in the middle, 10% black in the corners
+      '<radialGradient id="vi" r=".71"><stop offset=".35" stop-opacity="0"/><stop offset=".7" stop-opacity=".035"/><stop offset="1" stop-opacity=".1"/></radialGradient>',
+      '<path fill="url(#bg)" d="M0 0h1600v1000H0z"/><path fill="url(#v)" d="M0 0h1600v1000H0z"/><path fill="url(#p)" d="M0 0h1600v1000H0z"/><path fill="url(#vi)" d="M0 0h1600v1000H0z"/>')
   };
 
   window.WALLPAPERS = [

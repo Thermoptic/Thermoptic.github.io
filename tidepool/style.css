@@ -16,7 +16,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
-body { font: 14px/1.5 var(--font); color: var(--ink); background: #19a7c9; -webkit-text-size-adjust: 100%; }
+body { font: 14px/1.5 var(--font); color: var(--ink); background: #28a0ac; -webkit-text-size-adjust: 100%; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: default; border: 0; background: none; padding: 0; }
 a { color: var(--link); }

@@ -34,7 +34,7 @@ const want = +new URLSearchParams(location.search).get('apps'); // ?apps=12 fill
 if (want > APPS.length) for (let i = APPS.length; i < Math.min(want, 40); i++) { const a = window.APPS[i % window.APPS.length]; APPS.push({ ...a, id: a.id + '-' + i, name: a.name + ' ' + (i + 1) }); }
 
 /* ---------- settings ---------- */
-const FRESH = { accent: '#0fa5b4', skin: 'pinstripe', wall: 'bubbles', wallColor: '#4a7fc4', size: 68, mag: 60, places: {} };
+const FRESH = { accent: '#0fa5b4', skin: 'pinstripe', wall: 'stripes', wallColor: '#4a7fc4', size: 68, mag: 60, places: {} };
 const KEY = 'tidepool';
 let set = { ...FRESH, places: {} };
 try {
