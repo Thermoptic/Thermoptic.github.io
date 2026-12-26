@@ -609,7 +609,7 @@ hang();
 menubar();
 dock.sync();
 icons();
-const asked = decodeURIComponent(location.hash.slice(1)); // …/tidepool/#marmalade opens that app
+const asked = decodeURIComponent(location.hash.slice(1)); // …/tidepool/#loopce opens that app
 const known = (id) => APPS.some((a) => a.id === id) || ['settings', 'readme', 'about'].includes(id);
 setTimeout(() => open(known(asked) ? asked : APPS.length ? APPS[0].id : 'readme'), calm() ? 0 : 650);
 addEventListener('hashchange', () => { const id = decodeURIComponent(location.hash.slice(1)); if (known(id)) open(id); });

@@ -22,22 +22,20 @@ window.SITE = {
 
 window.APPS = [
   {
-    id: 'marmalade',
-    name: 'Marmalade',
-    icon: 'icons/marmalade.svg',
-    tagline: 'Clipboard history that sticks.',
-    text: 'Marmalade keeps the last 200 things you copied in the menu bar. Click one, and it is ready to paste again. Text, links and images, all in one jar.',
-    version: '1.2',
+    id: 'loopce',
+    name: 'LoopCE',
+    icon: 'icons/loopce.png',
+    tagline: 'Loop, for those of us still on Catalina.',
+    text: 'Hold a key, move the pointer, and the window goes where you want it. LoopCE is an unofficial port of the window manager Loop, which needs macOS 13, to macOS 10.15, with a few extra toys. It is an early version, made and tried on macOS 11 and not yet tested on Catalina itself.',
+    version: '0.10.2',
     date: 'December 2026',
     os: 'macOS 10.15 Catalina or later',
-    cpu: 'Intel and Apple silicon',
-    size: '3.8 MB',
-    licence: 'MIT',
-    github: 'https://github.com/Thermoptic',
-    download: 'https://github.com/Thermoptic',
-    features: ['Keeps the last 200 things you copied', 'Handles text, links and images', 'Finds old copies as you type', 'Pins the ones you use every day', 'Forgets everything when you ask it to'],
-    news: [['1.2', 'Remembers images too.'], ['1.1', 'Pinned items stay at the top.'], ['1.0', 'First release.']],
-    sample: true
+    cpu: 'Intel',
+    licence: 'GNU GPL v3. Based on Loop 1.2.0 by Kai Azim and contributors',
+    github: 'https://github.com/Thermoptic/LoopCE',
+    download: 'https://github.com/Thermoptic/LoopCE/releases',
+    features: ['Moves and resizes windows from a radial menu or the keyboard', 'Saves exact positions and sizes, in pixels or percent', 'Keeps a strip of the screen free from windows', 'Has eight animated themes for the radial menu', 'Can maximize into only the space that no other window covers', 'Exports and imports settings, keybinds and placements'],
+    screenshots: ['pictures/loopce-keybinds.png', 'pictures/loopce-placements.png', 'pictures/loopce-themes.png']
   },
   {
     id: 'porthole',
