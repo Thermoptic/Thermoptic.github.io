@@ -5,7 +5,7 @@
   Needed:    id, name, icon, tagline, text
   Optional:  version, date, os, cpu, size, licence, github, download,
              features (list), news (list of [version, what changed]),
-             screenshots (list of image files), sample (true = marked as a made-up app)
+             screenshots (list of image files), shotsNote (a line under them), sample (true = marked as a made-up app)
 
   Icons: square SVG or PNG with a transparent background, 512 px or larger, in icons/.
   Leave out the shadow on the ground: the page draws one under every icon.
@@ -59,5 +59,21 @@ window.APPS = [
     features: ['A button for every window, with live previews', '11 themes and 4 layouts', 'A system tray with a sound panel and music controls', 'Fold-out widgets for screenshots, system load, commands and desktops', 'Quick Folders and a Downloads stack', 'Mouse shortcuts and an Option-Tab window switcher'],
     news: [['0.7.0', 'Porcelain themes, a sound panel, a desktops widget and new screenshot clicks.']],
     screenshots: ['pictures/deskbar-themes.png', 'pictures/deskbar-widgets.png']
+  },
+  {
+    id: 'notfinderce',
+    name: 'NotFinderCE',
+    icon: 'icons/notfinderce.png',
+    tagline: 'NotFinder, now on Catalina too.',
+    text: 'NotFinderCE is my port of the file manager NotFinder by PendelinP. The original needs macOS 12 or later and has no support for Catalina, so I made a fork of it and ported it to macOS 10.15. Now it runs there too. There is no ready-made download yet, but the GitHub page shows how to build it.',
+    version: '0.1.26',
+    date: 'December 2026',
+    os: 'macOS 10.15 Catalina',
+    cpu: 'Intel',
+    licence: 'MIT. A fork of NotFinder by Philipp Pendelin and contributors',
+    github: 'https://github.com/Thermoptic/NotFinderCE',
+    features: ['List, icon, column and gallery views', 'Tabs and split panes', 'Search, filtering and hidden files', 'Previews of images, PDFs, text and video', 'Copy, rename and move, with undo', 'Open With and Quick Look rebuilt for Catalina', 'A new Toggle Full Screen command (⌃⌘F)'],
+    screenshots: ['pictures/notfinderce-list.png', 'pictures/notfinderce-palette.png'],
+    shotsNote: 'The pictures show the original NotFinder.'
   }
 ];

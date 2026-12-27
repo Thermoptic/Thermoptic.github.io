@@ -416,7 +416,7 @@ function appBody(a) {
   const tabs = [];
   if (facts.length) tabs.push({ name: 'Details', body: () => h('dl', {}, facts.map(([k, v]) => [h('dt', {}, k + ':'), h('dd', {}, v)])) });
   if (a.features && a.features.length) tabs.push({ name: 'What it does', body: () => h('ul', { class: 'ticks' }, a.features.map((f) => h('li', {}, h('span', {}, f)))) });
-  if (a.screenshots && a.screenshots.length) tabs.push({ name: 'Pictures', body: () => h('div', { class: 'shots' }, a.screenshots.map((s, i) => h('img', { src: s, alt: a.name + ', picture ' + (i + 1), loading: 'lazy' }))) });
+  if (a.screenshots && a.screenshots.length) tabs.push({ name: 'Pictures', body: () => h('div', { class: 'shots' }, a.screenshots.map((s, i) => h('img', { src: s, alt: a.name + ', picture ' + (i + 1), loading: 'lazy' })), a.shotsNote && h('p', { class: 'note' }, a.shotsNote)) });
   if (a.news && a.news.length) tabs.push({ name: 'Versions', body: () => h('dl', {}, a.news.map(([v, t]) => [h('dt', {}, v), h('dd', {}, t)])) });
   const t = tabs.length ? tabset(tabs, 'tabs') : null;
   if (t) t.pane.className = 'pane';
