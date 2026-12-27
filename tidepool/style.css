@@ -91,7 +91,7 @@ img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 .win:not(.on) .lights button:not(:hover) i { background-image: url(icons/light-grey.svg); }
 .lights button:active i { filter: brightness(.7); }
 .body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; }
-.grip { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; touch-action: none; cursor: nwse-resize; background: linear-gradient(135deg, transparent 52%, var(--rule) 52% 56%, transparent 56% 66%, var(--rule) 66% 70%, transparent 70% 80%, var(--rule) 80% 84%, transparent 84%); }
+.grip { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; touch-action: none; cursor: nwse-resize; }
 .body::-webkit-scrollbar { width: 15px; height: 15px; }
 .body::-webkit-scrollbar-track { background: linear-gradient(90deg, #c9ced3, #f5f6f7 40%, #fff); box-shadow: inset 1px 0 0 #a3a9af; }
 .body::-webkit-scrollbar-thumb { border-radius: 8px; border: 1px solid var(--a-edge); background: linear-gradient(90deg, var(--a-lo), var(--a-hi) 30%, var(--a-mid) 52%, var(--a-glow)); }
